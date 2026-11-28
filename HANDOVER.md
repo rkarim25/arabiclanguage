@@ -1,7 +1,7 @@
 # Handover & Living Architecture — `rkarim25/arabiclanguage`
 
 **Live URL:** https://rkarim25.github.io/arabiclanguage/  
-**Last Updated:** 2026-11-27  
+**Last Updated:** 2026-11-28  
 **Primary Learner:** Reza Karim (`rkarim88@gmail.com`) — senior investment manager with a **young family** and **demanding job** who struggles with consistency · **Secondary Learner:** Saba Khan (`sabatarif.15@gmail.com`, additive-only rule)
 
 ## 0. The Headmaster Charter (Read First)
@@ -77,7 +77,17 @@
 
 ---
 
-## 2. Current Verified State (27 Nov 2026 — Friday Coach Check, Live Site & Speak with AI Prompt WW)
+## 2. Current Verified State (28 Nov 2026 — Saturday Coach Check, Live Site & Speak with AI Prompt XX)
+
+- **Telemetry & SRS Progress (`data:rkarim88@gmail.com` as of `2026-11-26T22:54:32Z`, computed at `2026-11-28T18:04Z`):** `4,524` total telemetry events (**`2/4` target active days** in capability ledger — Tue 2 completed batches, Wed morning `mood: "fine"`, plus Thu `17:02Z` Home `plan-gen`; **`4.5d` gap** since Tue morning ratings → **`🌱 Gentle Comeback (6 units)`** active today ahead of Sunday 29 Nov 07:00 UK Preply class); `1,280` tracked SRS cards (**`408` raw & alias-resolved 🟢 green** across 2+ days & `R ≥ 85%` incl. `101` raw / `111` adopted retired, **`718` 🟡 amber** after `58` more cooled below `85%` R, **`137` 🔴 red**, **`17` ⚪ grey**; **`918` raw / `921` adopted Box ≥ 2**). Zero new `#72+` pen notes (`71` total) or voice/Preply pastes in KV (`22` `img:` entries, latest `2026-11-14T07:13Z`).
+- **Capabilities & #1 Bottleneck Gap (`Practice.summarizeCapabilities`):**
+  - **Vocabulary & Qur'ān Top 151 Core:** `146/691` words held (`211` seen, `11` learning, `54` slips); `59/151` Core Qur'ān words held (**`40.0%`** Mushaf occurrences, `30,959` tokens; `325` `i+1` ayahs unlocked; `5/61` Salah ayahs held incl. `1:3` → Box 4 🟢); `1/17` Lesson Cards green (`lc:verb-tenses` → Box 3 🟢, `4/17` seen, `13` unseen incl. `lc:verb-patterns`, `lc:arabic-persons`, `lc:negation`, `lc:khutbah-roadmap`); `1/22` grammar rules solid (`nominal` 3/3 100%; `shakyPatterns`: `past vs present`, `sentences with no verb at all`); `0/60` Mosque/Khutbah cues seen; **`0` Qur'ān ear checks in 7d**.
+  - **#1 Gap:** **Past ↔ Present verb flips (`gt:tenses:2` `يَعْلَمُ` rated `no`, `gt:tenses:1` `قَالُوا` rated `maybe`) + `qc:116` `سَأَلَ` (rated `no`) + `37/43` held sentences passive-only (`2` proven active, `54` slips; Ch 4 `0/10`) + `0` Qur'ān ear checks in 7d (`4.5d` since Tue ratings):** Tonight's queued **Comeback Batch 1** (`6` review items, `100%` consolidation: `qc:6 إِنَّ`, `ph-talk:9 ما شاءَ الله`, `gt:tenses:2 يَعْلَمُ`, `ph-time:0 اليَوْم`, `cls:c-2026-08-30:37 السَّرِيرُ مُرِيحٌ.`, and `s:q:fatiha:3 مَٰلِكِ يَوْمِ ٱلدِّينِ`) wakes up cooled cards with zero backlog pressure.
+- **Speak with AI & Associated Docs Updated (Prompt XX — Saturday 28 Nov Pre-Sunday Comeback Unlock, Verb-Flip Reset & Cooled-Card Refresh):**
+  - Updated `chapters.html` (`buildChapterAiPrompt`), `class.html` (`buildClassAiPrompt`), `js/app.js` (`generateLearnerDossierMarkdown`), `SPEAK_WITH_AI.md` (Option C filled, Prompt XX current, Prompt WW archived), `LEARNER_CONTEXT.md`, `MASTER_PLAN.md`, and `HANDOVER.md`.
+- **Sunday Preply Lesson Check:** **Sunday 22 Nov 07:00 UK** (and Sun 15 Nov) classes remain unlogged (`classes.json` latest still `c-2026-10-11`, and tomorrow is **Sun 29 Nov 07:00 UK**); asking Reza first thing for any unlogged Sunday lesson notes/photos.
+
+### 2.0j. Earlier 27 Nov Snapshot (Friday Coach Check & Prompt WW)
 
 - **Telemetry & SRS Progress (`data:rkarim88@gmail.com` as of `2026-11-26T22:54:32Z`, computed at `2026-11-27T18:04Z`):** `4,524` total telemetry events (**`2/4` target active days** in capability ledger — Tue 2 completed batches, Wed morning `mood: "fine"`, plus Thu `17:02Z` Home `plan-gen`; **`3.5d` gap** since Tue morning ratings, 12h before Sat's `4.0d` comeback shift); `1,280` tracked SRS cards (**`456` raw / `466` alias-resolved 🟢 green** across 2+ days & `R ≥ 85%` incl. `101` raw / `111` adopted retired, **`670`/`660` 🟡 amber** incl. `455` cooled below `85%` R, **`137` 🔴 red**, **`17` ⚪ grey**; **`918` raw / `921` adopted Box ≥ 2**). Zero new `#72+` pen notes (`71` total) or voice/Preply pastes in KV (`22` `img:` entries, latest `2026-11-14T07:13Z`).
 - **Capabilities & #1 Bottleneck Gap (`Practice.summarizeCapabilities`):**
