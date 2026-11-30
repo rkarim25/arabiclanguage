@@ -137,6 +137,21 @@ async function initGoogleSignin() {
   }
 }
 
+function _formatCoachDate(raw) {
+  if (!raw) return "";
+  const s = String(raw).trim();
+  const d = new Date(s);
+  if (!isNaN(d.getTime()) && /T/.test(s)) {
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  }
+  return s;
+}
+function _renderCoachHtml(text) {
+  const safe = String(text == null ? "" : text)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return typeof enhanceInlineArabic === "function" ? enhanceInlineArabic(safe) : safe;
+}
+
 /* coach notes */
 async function loadCoach() {
   const card = document.getElementById("coachCard");
@@ -161,13 +176,13 @@ async function loadCoach() {
     const who = whoami();
     if (who) card.querySelector("h2").firstChild.textContent = `🧑‍🏫 Coach's notes for ${who.name} `;
     card.style.display = "block";
-    document.getElementById("coachDate").textContent = c.updated ? "· " + c.updated : "";
-    document.getElementById("coachNote").textContent = c.note;
+    document.getElementById("coachDate").textContent = c.updated ? "· " + _formatCoachDate(c.updated) : "";
+    document.getElementById("coachNote").innerHTML = _renderCoachHtml(c.note);
     const ul = document.getElementById("coachFocus");
     ul.innerHTML = "";
     (c.focus || []).forEach(f => {
       const li = document.createElement("li");
-      li.textContent = f;
+      li.innerHTML = _renderCoachHtml(f);
       ul.appendChild(li);
     });
     return;

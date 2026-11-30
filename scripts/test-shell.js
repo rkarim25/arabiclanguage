@@ -1142,6 +1142,14 @@ const bank = D("sentence-bank.json");
     "class.html submitPreplyLesson awaits forced autoSync(true)"
   );
 
+  const accountSrcNow = fs.readFileSync(path.join(ROOT, "js", "account.js"), "utf8");
+  yes(
+    /function _renderCoachHtml\b[\s\S]*replace\(\/&\/g,\s*"&amp;"\)[\s\S]*enhanceInlineArabic/.test(accountSrcNow) &&
+    /coachNote"\)\.innerHTML\s*=\s*_renderCoachHtml\(c\.note\)/.test(accountSrcNow) &&
+    /li\.innerHTML\s*=\s*_renderCoachHtml\(f\)/.test(accountSrcNow),
+    "js/account.js escapes HTML and isolates inline Arabic via enhanceInlineArabic in Coach's Note"
+  );
+
   const autoSyncBlockMatch = trackerSrcNow.match(/let _syncing =[\s\S]*?\n\}/);
   yes(!!autoSyncBlockMatch, "js/tracker.js exposes autoSync queue block");
   if (autoSyncBlockMatch) {
