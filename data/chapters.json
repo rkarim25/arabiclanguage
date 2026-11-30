@@ -6,6 +6,7 @@
    "title": "Chapter 1: Everyday Foundations",
    "surahId": "ikhlas",
    "grammar": {
+    "id": "nominal",
     "title": "The Nominal Sentence (الجُمْلَة الاسْمِيَّة)",
     "text": "Arabic has no verb for 'is' or 'are' in the present tense. Placing a subject next to an attribute completes the sentence: <b>اللَّهُ أَحَدٌ</b> means <i>Allah [is] One</i>; <b>أَنَا جَائِعٌ</b> means <i>I [am] hungry</i>."
    },
@@ -261,6 +262,7 @@
    "title": "Chapter 2: Wants, Needs & Requests",
    "surahId": "falaq",
    "grammar": {
+    "id": "tenses",
     "title": "Wanting: أُرِيدُ + Thing vs. أُرِيدُ أَنْ + Action",
     "text": "To want a thing, <b>أُرِيدُ</b> takes the noun directly: <b>أُرِيدُ فِنْجَانَ قَهْوَةٍ</b> = <i>I want a cup of coffee</i>. To want an action, bridge with <b>أَنْ</b> and the verb takes a soft -a ending: <b>أُرِيدُ أَنْ آكُلَ شَيْئًا</b> = <i>I want to eat something</i>. Needing uses إِلَى: <b>أَحْتَاجُ إِلَى هَذَا الكِتَابِ</b> = <i>I need this book</i>."
    },
@@ -318,8 +320,8 @@
      ],
      "pattern": "have",
      "frames": [
-      "have",
       "questions",
+      "have",
       "nominal"
      ]
     },
@@ -544,6 +546,7 @@
    "title": "Chapter 3: Hotel, Taxis & Travel",
    "surahId": "nas",
    "grammar": {
+    "id": "have",
     "title": "Having with 'Indi — and the Iḍāfa (مِفْتَاحُ الغُرْفَةِ)",
     "text": "Arabic expresses possession with the prepositional phrase <b>عِنْدِي</b> (literally 'at me / with me'). <b>عِنْدِي حَجْزٌ</b> = <i>I have a reservation</i>. To negate: <b>لَيْسَ عِنْدِي</b> or <b>مَا عِنْدِي</b> = <i>I do not have</i>. <br><br>And when two nouns glue together — <b>مِفْتَاحُ الغُرْفَةِ</b> (<i>the room key</i>) — that is the <b>إِضَافَة</b>, and the first noun <u>never</u> takes الـ. Saying <b>المِفْتَاح الغُرْفَة</b> is the classic slip: the الـ belongs only on the second word — مِفْتَاحُ السَّيَّارَةِ (the car key), بَابُ الفُنْدُقِ (the hotel door). One more: مِفْتَاح is masculine, so it is <b>هَذَا</b> مِفْتَاحُ الغُرْفَةِ, never هَذِهِ."
    },
@@ -665,7 +668,7 @@
     {
      "ar": "هَذِهِ أَمْتِعَتِي فِي السَّيَّارَةِ.",
      "en": "This is my luggage in the car.",
-     "tr": "hādhihi amtīʿatī fī s-sayyārah.",
+     "tr": "hādhihi amtiʿatī fī s-sayyārah.",
      "hint": "Luggage handling",
      "words": [
       [
@@ -769,9 +772,10 @@
        "is missing / lost"
       ]
      ],
-     "pattern": "tenses",
+     "pattern": "nominal",
      "frames": [
-      "tenses"
+      "pronouns",
+      "nominal"
      ]
     },
     {
@@ -838,6 +842,7 @@
    "title": "Chapter 4: Time, Routine & Actions",
    "surahId": "asr",
    "grammar": {
+    "id": "past-tu",
     "title": "Past ـتُ vs. Present أَـ (Verb Tense)",
     "text": "Past-tense 'I' verbs end in <b>ـتُ</b>: <b>قَرَأْتُ</b> = <i>I read (already done)</i>, <b>كَتَبْتُ</b> = <i>I wrote</i>. Present 'I' verbs start with <b>أَ</b>: <b>أَعْرِفُ</b> = <i>I know</i>. For the future just add <b>سَـ</b> to the present: <b>سَأَذْهَبُ</b> = <i>I will go</i>."
    },
@@ -1127,6 +1132,7 @@
    "title": "Chapter 5: Questions & Meeting People",
    "surahId": "kawthar",
    "grammar": {
+    "id": "questions",
     "title": "The Question Toolkit (أَدَوَات الاسْتِفْهَام)",
     "text": "<b>هَلْ</b> opens a yes/no question: <b>هَلْ يُمْكِنُ أَنْ تُسَاعِدَنِي؟</b> = <i>is it possible you help me?</i>. The others ask for information: <b>مَا</b> = <i>what</i> (مَا اسْمُكَ؟), <b>مِنْ أَيْنَ</b> = <i>from where</i> (مِنْ أَيْنَ أَنْتَ؟), and <b>كَيْفَ</b> = <i>how</i> (كَيْفَ الحَالُ؟)."
    },
@@ -1276,7 +1282,7 @@
        "and good health"
       ]
      ],
-     "pattern": "nominal",
+     "pattern": "lam-li",
      "frames": [
       "lam-li",
       "pronouns",
@@ -1400,11 +1406,11 @@
        "and His protection"
       ]
      ],
-     "pattern": "dual",
+     "pattern": "nominal",
      "frames": [
-      "dual",
-      "tenses",
-      "pronouns"
+      "idafa",
+      "pronouns",
+      "nominal"
      ]
     }
    ],
@@ -1416,6 +1422,7 @@
    "title": "Chapter 6: Home & Furniture",
    "surahId": "qadr",
    "grammar": {
+    "id": "plurals",
     "title": "Describing Rooms (Adjective Agreement)",
     "text": "Non-human plurals and feminine nouns take feminine singular adjectives: <b>غُرْفَةٌ جَمِيلَةٌ</b> (a beautiful room); <b>شُقَقٌ وَاسِعَةٌ</b> (spacious flats)."
    },
@@ -1579,14 +1586,14 @@
      ]
     },
     {
-     "ar": "عَلَى المَائِدَةِ كَرَاسِي كَثِيرَةٌ.",
+     "ar": "حَوْلَ المَائِدَةِ كَرَاسِي كَثِيرَةٌ.",
      "en": "Around the dining table are many chairs.",
-     "tr": "ʿalā l-māʾidati karāsiyyu kathīrah.",
+     "tr": "ḥawla l-māʾidati karāsī kathīrah.",
      "hint": "Dining area",
      "words": [
       [
-       "عَلَى",
-       "around / upon"
+       "حَوْلَ",
+       "around"
       ],
       [
        "المَائِدَةِ",
@@ -1728,6 +1735,7 @@
    "title": "Chapter 7: Shopping & The Market",
    "surahId": "quraysh",
    "grammar": {
+    "id": "demonstratives",
     "title": "This & That: هَذَا / هَذِهِ / ذَاكَ",
     "text": "Pointing words stand alone before an indefinite word: <b>هَذَا رَخِيصٌ وَذَاكَ غَالٍ</b> = <i>this is cheap and that is expensive</i>. Before a noun with الـ they mean 'this X': كَمْ سِعْرُ <b>هَذَا القَمِيصِ</b>؟ = <i>how much is this shirt?</i>. Feminine nouns take <b>هَذِهِ</b>: هَذِهِ النُّقُودُ = <i>this money</i>."
    },
@@ -1788,8 +1796,8 @@
      "pattern": "demonstratives",
      "frames": [
       "demonstratives",
-      "tenses",
-      "pronouns"
+      "pronouns",
+      "nominal"
      ]
     },
     {
@@ -1908,9 +1916,9 @@
      ],
      "pattern": "have",
      "frames": [
-      "have",
       "questions",
-      "tenses"
+      "have",
+      "nominal"
      ]
     },
     {
@@ -2020,9 +2028,8 @@
        "your business / trade"
       ]
      ],
-     "pattern": "have",
+     "pattern": "prep-pron",
      "frames": [
-      "have",
       "prep-pron",
       "tenses",
       "pronouns"
@@ -2037,6 +2044,7 @@
    "title": "Chapter 8: The Conversation Repair Kit",
    "surahId": "kafirun",
    "grammar": {
+    "id": "imperative",
     "title": "Polite Commands (فِعْل الأَمْر)",
     "text": "Command verbs are short and direct: <b>كَرِّرْ</b> = <i>repeat</i>, <b>تَكَلَّمْ</b> = <i>speak</i>, <b>اكْتُبْ</b> = <i>write</i>, <b>انْتَظِرْ</b> = <i>wait</i>. Soften any of them with مِنْ فَضْلِكَ or لَوْ سَمَحْتَ. To say what did NOT happen, use لَمْ + present verb: <b>لَمْ أَفْهَمْ</b> = <i>I did not understand</i>."
    },
@@ -2158,8 +2166,9 @@
        "you permit / please"
       ]
      ],
-     "pattern": "tenses",
+     "pattern": "imperative",
      "frames": [
+      "imperative",
       "tenses"
      ]
     },
@@ -2241,12 +2250,11 @@
        "your favor / please"
       ]
      ],
-     "pattern": "have",
+     "pattern": "imperative",
      "frames": [
-      "have",
+      "imperative",
       "prep-pron",
-      "pronouns",
-      "nominal"
+      "pronouns"
      ]
     },
     {
@@ -2333,6 +2341,7 @@
    "title": "Chapter 9: The Mosque & Worship",
    "surahId": "fatiha",
    "grammar": {
+    "id": "who-acts",
     "title": "We Did It: the ـنَا Ending",
     "text": "A past verb ending in <b>ـنَا</b> means 'we did it': <b>صَلَّيْنَا جَمَاعَةً</b> = <i>we prayed in congregation</i>. In du'ā formulas the ـكَ on the verb is 'you': <b>جَزَاكَ اللَّهُ خَيْرًا</b> = <i>may Allah reward you</i> — literally 'may Allah reward YOU with good'."
    },
@@ -2382,9 +2391,8 @@
        "for the adhan"
       ]
      ],
-     "pattern": "dual",
+     "pattern": "questions",
      "frames": [
-      "dual",
       "questions",
       "lam-li",
       "tenses"
@@ -2520,7 +2528,7 @@
        "for reading"
       ]
      ],
-     "pattern": "tenses",
+     "pattern": "lam-li",
      "frames": [
       "lam-li",
       "tenses"
@@ -2578,9 +2586,8 @@
        "with success"
       ]
      ],
-     "pattern": "have",
+     "pattern": "prep-pron",
      "frames": [
-      "have",
       "prep-pron",
       "tenses"
      ]
@@ -2624,18 +2631,19 @@
    "title": "Chapter 10: Days, Weeks & Plans",
    "surahId": "nasr",
    "grammar": {
+    "id": "kana",
     "title": "Time Phrases with فِي, and كَانَ for 'Was'",
-    "text": "<b>فِي</b> anchors a time of day: <b>فِي الصَّبَاحِ أَشْرَبُ الشَّايَ</b> = <i>in the morning I drink tea</i>. The present needs no 'is' (اليَوْمَ هُوَ يَوْمُ الجُمُعَةِ), but the past needs <b>كَانَ</b>: <b>أَمْسِ كَانَ يَوْمَ الخَمِيسِ</b> = <i>yesterday was Thursday</i>."
+    "text": "<b>فِي</b> anchors a time of day: <b>فِي الصَّبَاحِ أَشْرَبُ الشَّايَ</b> = <i>in the morning I drink tea</i>. The present needs no 'is' (اليَوْمُ هُوَ يَوْمُ الجُمُعَةِ), but the past needs <b>كَانَ</b>: <b>أَمْسِ كَانَ يَوْمَ الخَمِيسِ</b> = <i>yesterday was Thursday</i>."
    },
    "sentences": [
     {
-     "ar": "اليَوْمَ هُوَ يَوْمُ الجُمُعَةِ.",
+     "ar": "اليَوْمُ هُوَ يَوْمُ الجُمُعَةِ.",
      "en": "Today is Friday.",
-     "tr": "al-yawma huwa yawmu l-jumuʿah.",
+     "tr": "al-yawmu huwa yawmu l-jumuʿah.",
      "hint": "Day of the week",
      "words": [
       [
-       "اليَوْمَ",
+       "اليَوْمُ",
        "today"
       ],
       [
@@ -2717,7 +2725,7 @@
      "pattern": "have",
      "frames": [
       "have",
-      "tenses"
+      "nominal"
      ]
     },
     {
@@ -2815,16 +2823,15 @@
        "tea"
       ]
      ],
-     "pattern": "nominal",
+     "pattern": "tenses",
      "frames": [
-      "nominal",
       "tenses"
      ]
     },
     {
      "ar": "فِي المَسَاءِ أَقْرَأُ كِتَابًا.",
      "en": "In the evening I read a book.",
-     "tr": "fī l-masāʾi aqraʾu kitābā.",
+     "tr": "fī l-masāʾi aqraʾu kitāban.",
      "hint": "Evening routine",
      "words": [
       [

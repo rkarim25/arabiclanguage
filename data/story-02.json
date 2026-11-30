@@ -207,10 +207,9 @@
    "pattern": "dual",
    "frames": [
     "dual",
-    "have",
     "prep-pron",
-    "tenses",
-    "connectors"
+    "have",
+    "nominal"
    ]
   },
   {

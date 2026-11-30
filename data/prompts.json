@@ -253,7 +253,7 @@
    "pattern": "nominal",
    "frames": [
     "nominal",
-    "tenses",
+    "imperative",
     "pronouns"
    ]
   },
@@ -529,8 +529,8 @@
    ],
    "pattern": "have",
    "frames": [
-    "have",
     "questions",
+    "have",
     "nominal"
    ]
   },
@@ -607,8 +607,9 @@
    ],
    "pattern": "nominal",
    "frames": [
-    "pronouns",
-    "nominal"
+    "nominal",
+    "imperative",
+    "pronouns"
    ]
   },
   {
@@ -634,7 +635,6 @@
    "pattern": "imperative",
    "frames": [
     "imperative",
-    "tenses",
     "pronouns"
    ]
   },
@@ -648,6 +648,7 @@
    "pattern": "tenses",
    "frames": [
     "tenses",
+    "imperative",
     "pronouns"
    ]
   },
@@ -660,6 +661,7 @@
    ],
    "pattern": "negation",
    "frames": [
+    "imperative",
     "negation",
     "tenses",
     "pronouns"
@@ -700,8 +702,8 @@
    ],
    "pattern": "have",
    "frames": [
-    "have",
     "questions",
+    "have",
     "nominal"
    ]
   },
@@ -789,8 +791,8 @@
    "lesson": "Class — 30 Aug: the flat, the week, the family",
    "pattern": "have",
    "frames": [
-    "have",
     "negation",
+    "have",
     "nominal"
    ]
   },
@@ -802,8 +804,8 @@
    "lesson": "Class — 30 Aug: the flat, the week, the family",
    "pattern": "negation",
    "frames": [
-    "have",
     "negation",
+    "have",
     "nominal"
    ]
   },
@@ -901,8 +903,8 @@
    "lesson": "Class — 30 Aug: the flat, the week, the family",
    "pattern": "have",
    "frames": [
-    "have",
     "lam-li",
+    "have",
     "pronouns",
     "nominal"
    ]
@@ -1118,8 +1120,8 @@
    "lesson": "Class — 30 Aug: the flat, the week, the family",
    "pattern": "have",
    "frames": [
-    "have",
     "questions",
+    "have",
     "nominal"
    ]
   },
@@ -1321,22 +1323,26 @@
    "pattern": "inna",
    "frames": [
     "inna",
+    "imperative",
     "tenses",
     "idafa",
-    "pronouns"
+    "pronouns",
+    "who-acts"
    ]
   },
   {
    "en": "Align yourselves and move forward.",
    "ar": "اِعْتَدِلُوا وَتَقَدَّمُوا",
    "keys": [
-    "ev-masjid:1"
+    "ev-masjid:1",
+    "ev-masjid:4"
    ],
    "source": "built",
    "lesson": "Masjid and Haram",
    "heard": true,
-   "pattern": "tenses",
+   "pattern": "imperative",
    "frames": [
+    "imperative",
     "tenses",
     "who-acts"
    ]
@@ -1353,9 +1359,11 @@
    "pattern": "alladhina",
    "frames": [
     "alladhina",
+    "imperative",
     "ordinals",
     "tenses",
-    "connectors"
+    "connectors",
+    "who-acts"
    ]
   },
   {
@@ -1838,8 +1846,8 @@
    "pattern": "have",
    "frame": "have",
    "frames": [
-    "have",
     "negation",
+    "have",
     "nominal"
    ]
   },
@@ -1856,8 +1864,8 @@
    "frame": "have",
    "frames": [
     "have",
-    "tenses",
-    "idafa"
+    "idafa",
+    "nominal"
    ]
   },
   {
@@ -2294,8 +2302,8 @@
    "frame": "have",
    "frames": [
     "have",
-    "tenses",
-    "idafa"
+    "idafa",
+    "nominal"
    ]
   },
   {
@@ -2415,8 +2423,8 @@
    "frame": "have",
    "frames": [
     "have",
-    "tenses",
-    "plurals"
+    "plurals",
+    "nominal"
    ]
   },
   {
@@ -2873,8 +2881,8 @@
    "pattern": "nominal",
    "frame": "nominal",
    "frames": [
-    "nominal",
-    "tenses"
+    "pronouns",
+    "nominal"
    ]
   },
   {
@@ -3176,7 +3184,8 @@
    "pattern": "tenses",
    "frames": [
     "tenses",
-    "idafa"
+    "idafa",
+    "nominal"
    ]
   },
   {
@@ -3502,8 +3511,8 @@
    "frame": "plurals",
    "frames": [
     "have",
-    "tenses",
-    "plurals"
+    "plurals",
+    "nominal"
    ]
   },
   {
@@ -3537,7 +3546,8 @@
    "frame": "plurals",
    "frames": [
     "tenses",
-    "plurals"
+    "plurals",
+    "who-acts"
    ]
   },
   {
@@ -3973,6 +3983,74 @@
    "frames": [
     "kana",
     "gender"
+   ]
+  },
+  {
+   "en": "The stairs are in the house.",
+   "ar": "السُّلَّمُ فِي البَيْتِ.",
+   "tr": "as-sullamu fī l-bayt",
+   "keys": [
+    "ev-lesson-home:24",
+    "qc:5",
+    "fam-byt:0"
+   ],
+   "source": "core",
+   "lesson": "Class — 30 Aug (homograph-safe short sentence)",
+   "pattern": "nominal",
+   "frame": "nominal",
+   "frames": [
+    "nominal"
+   ]
+  },
+  {
+   "en": "I am not an angel.",
+   "ar": "لَسْتُ مَلَكًا.",
+   "tr": "lastu malakan",
+   "keys": [
+    "ev-lesson-divine:0"
+   ],
+   "source": "core",
+   "lesson": "Class — 30 Aug (homograph-safe short sentence)",
+   "pattern": "negation",
+   "frame": "negation",
+   "frames": [
+    "negation",
+    "nominal"
+   ]
+  },
+  {
+   "en": "Stand shoulder to shoulder in the row and close the gaps.",
+   "ar": "تَرَاصُّوا فِي الصَّفِّ وَسُدُّوا الفُرَجَ.",
+   "tr": "tarāṣṣū fī ṣ-ṣaffi wa-suddū l-furaj.",
+   "keys": [
+    "ev-masjid:10",
+    "ev-masjid:11"
+   ],
+   "source": "built",
+   "lesson": "Masjid and Haram",
+   "heard": true,
+   "pattern": "imperative",
+   "frames": [
+    "imperative",
+    "who-acts"
+   ]
+  },
+  {
+   "en": "Say Āmīn after Al-Fātiḥah.",
+   "ar": "قُولُوا آمِينَ بَعْدَ الفَاتِحَةِ.",
+   "tr": "qūlū āmīna baʿda l-fātiḥah.",
+   "keys": [
+    "ev-duas:17"
+   ],
+   "source": "built",
+   "lesson": "Masjid and Haram",
+   "heard": true,
+   "pattern": "imperative",
+   "frames": [
+    "imperative",
+    "connectors",
+    "plurals",
+    "who-acts"
    ]
   }
  ]

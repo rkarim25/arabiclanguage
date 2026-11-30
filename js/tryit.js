@@ -163,6 +163,8 @@
     if (!el) return;
     el.style.display = T.open === idx ? "block" : "none";
     el.innerHTML = T.open === idx ? panelHtml(idx) : "";
+    const row = T.cfg && typeof T.cfg.rowId === "function" ? document.getElementById(T.cfg.rowId(idx)) : null;
+    if (row) row.classList.toggle("tryit-open", T.open === idx && !(T.st[idx] && T.st[idx].revealed));
     const b = document.querySelector(`#${T.cfg.rowId(idx)} .tryit-badge`);
     if (b) b.classList.toggle("active", T.open === idx);
     if (T.open === idx) wireInput(idx);
@@ -358,6 +360,7 @@
         log: (typeof store !== "undefined" && store.get("ats-log", [])) || [],
         freq,
         homework: new Set((hw && !hwPast && hw.keys) || []),
+        grammarMap: (T.cfg && typeof T.cfg.grammarMap === "function" ? T.cfg.grammarMap() : (T.cfg && T.cfg.grammarMap) || root.GRAMMAR_MAP || null),
         size: opts.size || T.cfg.size || 10,
         relaxFrom: opts.loose ? 4 : 0,        // "say your day": his own sentences are the point, not the lexical gate
         boost: opts.boost || null,

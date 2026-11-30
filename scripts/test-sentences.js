@@ -69,6 +69,7 @@ yes(S.every(s => Array.isArray(s.words) && s.words.length), "every sentence list
   } catch (e) { bad("data/quran-sentences.json is missing — run scripts/import-quran-sentences.js"); }
   // built sentences: slot frames × hand-vetted fillers (scripts/gen-slots.js) — the frames file is the verified source
   try { D("generated-sentences.json").sentences.forEach(s => sources.add(norm(s.ar))); } catch (e) {}
+  D("chapters.json").chapters.forEach(c => (c.sentences || []).forEach(s => sources.add(norm(s.ar))));
 
   const orphans = S.filter(s => !sources.has(norm(s.ar)));
   yes(!orphans.length, `every sentence traces back to a verified source${orphans.length ? " — NOT: " + orphans.slice(0, 3).map(o => o.ar).join(" / ") : ""}`);
@@ -256,6 +257,102 @@ yes(S.every(s => Array.isArray(s.words) && s.words.length), "every sentence list
     const raw = fs.readFileSync(path.join(ROOT, "data", jf), "utf8");
     yes(!/[\u0656\u0657\u065E]/.test(raw), `${jf} uses standard Unicode tanwin (ٌ ً ٍ), never legacy KFGQPC U+0656/0657/065E glyphs`);
   }
+}
+
+/* ---------- M1.2 / M1.3 / M1.4: 0-based s:q:, clean tr, homograph isolation & enShort ---------- */
+{
+  const bySurahId = Object.fromEntries(verses.surahs.map(s => [s.id, s]));
+  const sqRows = S.filter(s => String(s.key || "").startsWith("s:q:"));
+  const sqAllValid = sqRows.every(s => {
+    const parts = s.key.split(":");
+    const sur = bySurahId[parts[2]];
+    const vi = Number(parts[3]);
+    if (!sur || !Number.isInteger(vi) || vi < 0 || vi >= sur.verses.length) return false;
+    const v = sur.verses[vi];
+    if (parts.length === 4) return norm(s.ar).replace(/\s+/g, "") === norm(v.ar).replace(/\s+/g, "");
+    return s.ref === v.ref;
+  });
+  yes(sqAllValid, `all ${sqRows.length} s:q: keys in sentence-bank.json align 0-based with verses.json`);
+
+  const filesToScan = ["quran.html", "chapters.html", "class.html", "index.html", "weekly.html", path.join("scripts", "gen-aliases.js")];
+  const stale1Based = filesToScan.filter(rel => /s:q:[^\n]*\b(vi|i|vIdx)\s*\+\s*1\b/.test(fs.readFileSync(path.join(ROOT, rel), "utf8")));
+  yes(stale1Based.length === 0, stale1Based.length ? `1-based s:q: found in: ${stale1Based.join(", ")}` : "zero 1-based s:q: indexing across UI and gen-aliases.js");
+
+  const badTr = S.filter(s => /\u2011|--/.test(s.tr || "") || (s.words || []).some(w => /\u2011|--/.test(w.tr || "")));
+  yes(badTr.length === 0, `zero double-hyphen / non-breaking-hyphen transliterations (${badTr.length} found)`);
+
+  const badPairs = [
+    ["qc:0", "qc:60"], ["qc:6", "qc:61"], ["qc:6", "ev-time:0"], ["qc:1", "qw:ikhlas:3:2"],
+    ["qc:7", "qw:kursi:0:48"], ["qc:46", "qw:nas:5:1"], ["ev-lesson-muawwidhatayn:1", "fam-flq:1"],
+    ["qw:falaq:0:3", "fam-flq:1"], ["qc:69", "qs:81:20:0"], ["qs:81:27:3", "qs:92:3:2"],
+    ["qs:78:17:2", "qw:kawthar:1:0"], ["qs:87:3:1", "qw:qadr:0:4"], ["fam-ktb:4", "qs:83:7:2"],
+    ["ev-haram:3", "qs:79:35:4"], ["ev-lesson-routine:19", "qs:81:16:1"], ["qc:77", "qs:92:17:1"]
+  ];
+  const homoLeak = S.some(s => (s.words || []).some(w => {
+    const ks = new Set(w.keys || []);
+    return badPairs.some(([a, b]) => ks.has(a) && ks.has(b));
+  }));
+  yes(!homoLeak, "no homograph minimal pair (including cross-الـ pairs) co-occurs inside any sentence word's keys[]");
+
+  const genuineAlPairs = [
+    ["qc:119", "qw:fatiha:3:2"], ["qc:51", "qw:fatiha:0:3"], ["qc:147", "qw:fatiha:1:0"],
+    ["ev-lesson-muawwidhatayn:1", "qw:falaq:0:3"], ["qw:fatiha:6:0", "qw:fatiha:5:1"]
+  ];
+  const genuineKept = genuineAlPairs.every(([a, b]) => S.some(s => (s.words || []).some(w => {
+    const ks = new Set(w.keys || []);
+    return ks.has(a) && ks.has(b);
+  })));
+  yes(genuineKept, "genuine الـ noun pairs stay linked inside sentence-bank word keys[] (din, rahim, hamd, falaq, sirat)");
+
+  const longVerses = verses.surahs.flatMap(s => s.verses.filter(v => (v.en || "").length >= 140));
+  const enShortOk = longVerses.every(v => typeof v.enShort === "string" && v.enShort.length > 0 && v.enShort.length < 90 && (v.en || "").length > 0);
+  const enEarUnique = verses.surahs.every(s => {
+    const ears = s.verses.map(v => (v.enShort || v.en || "").trim());
+    return new Set(ears).size === ears.length;
+  });
+  yes(enShortOk && enEarUnique, `all ${longVerses.length} long verses carry <90-char enShort (v.en preserved) with unique per-surah options`);
+
+  const quranSrc = fs.readFileSync(path.join(ROOT, "quran.html"), "utf8");
+  const gIdsMatch = quranSrc.match(/const QURAN_GRAMMAR_IDS = (\[[^\]]+\])/);
+  const validGIds = new Set(grammar.patterns.map(p => p.id));
+  const gIdsOk = gIdsMatch && JSON.parse(gIdsMatch[1]).every(id => validGIds.has(id));
+  yes(!!gIdsOk, "quran.html QURAN_GRAMMAR_IDS all exist in data/grammar.json");
+  yes(/if \(urlMode === "listen"\) renderListenTest\(s\)/.test(quranSrc), "quran.html routeQuran routes ?s=<surah>&mode=listen to renderListenTest");
+}
+
+/* ---------- M3: Chapters 1–10 in sentence-bank, chapters.html parity, 6 Mosque cues & frame fixes ---------- */
+{
+  const Frames = require(path.join(ROOT, "js", "frames.js"));
+  const chaptersData = D("chapters.json").chapters || [];
+  const chapHtml = fs.readFileSync(path.join(ROOT, "chapters.html"), "utf8");
+  const inlineMatch = chapHtml.match(/const CHAPTERS = (\[[\s\S]*?\n\]);/);
+  const inlineChaps = inlineMatch ? JSON.parse(inlineMatch[1]) : null;
+  yes(!!inlineChaps && JSON.stringify(inlineChaps) === JSON.stringify(chaptersData),
+    "data/chapters.json and chapters.html inline CHAPTERS are in exact JSON parity");
+
+  const bankByNorm = new Map(S.map(s => [norm(s.ar), s]));
+  const allChapSents = chaptersData.flatMap(c => c.sentences || []);
+  const chapInBank = allChapSents.every(s => bankByNorm.has(norm(s.ar)));
+  const chapPatOk = allChapSents.every(s => s.pattern === Frames.detect(s.ar).pattern);
+  yes(allChapSents.length === 100 && chapInBank && chapPatOk,
+    "all 100 chapter sentences exist in sentence-bank.json and match Frames.detect().pattern");
+
+  const mosqueCues = ["ev-masjid:0", "ev-masjid:1", "ev-masjid:4", "ev-masjid:6", "ev-masjid:10", "ev-duas:17"];
+  const mosqueCovered = mosqueCues.every(k => S.some(s => (s.teaches || []).includes(k) && (s.words || []).length <= 7));
+  yes(mosqueCovered, "all 6 single-word Mosque/Du'a cues are taught by <=7-word sentences in sentence-bank.json");
+
+  const aminLeak = S.some(s => (s.words || []).some(w => {
+    const ks = new Set(w.keys || []);
+    return ks.has("ev-duas:17") && (ks.has("qs:81:21:2") || ks.has("qs:95:3:2"));
+  }));
+  yes(!aminLeak, "ev-duas:17 (آمِينَ) never collides with qs:81:21:2 / qs:95:3:2 (أَمِين)");
+
+  const notDual = ["فِي أَمَانِ اللَّهِ وَحِفْظِهِ.", "مَتَى يُنَادَى لِلأَذَانِ؟", "إِنَّ اللَّهَ يَأْمُرُ بِالعَدْلِ وَالإِحْسَانِ"];
+  const notHave = ["بَارَكَ اللَّهُ لَكَ فِي تِجَارَتِكَ.", "اكْتُبْهَا لِي، مِنْ فَضْلِكَ.", "أَدْعُو اللَّهَ لَكَ بِالتَّوْفِيقِ."];
+  yes(notDual.every(ar => { const u = bankByNorm.get(norm(ar)); return u && u.pattern !== "dual" && !(u.frames || []).includes("dual"); }),
+    "chap:5:9, chap:9:1 & ev-khutba:19 are not tagged dual in sentence-bank.json");
+  yes(notHave.every(ar => { const u = bankByNorm.get(norm(ar)); return u && u.pattern !== "have" && !(u.frames || []).includes("have"); }),
+    "chap:7:9, chap:8:6 & chap:9:8 are not tagged have in sentence-bank.json");
 }
 
 console.log(fails ? `\n${fails} FAILED` : "\nALL TESTS PASS");

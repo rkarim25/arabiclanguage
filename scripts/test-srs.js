@@ -148,5 +148,267 @@ console.log("\n-- the 12 Oct audit: no compounding, local days, a backlog thrott
   const batch = SRS.buildBatch(pool, { size: 10, srs, now });
   yes(batch.filter(x => /^n/.test(x.key)).length === 1, `with 25 due, a batch carries ONE new card, not three (${batch.filter(x => /^n/.test(x.key)).length})`);
 }
+
+console.log("\n-- M1.2 & M1.3: s:q: tail-key preservation & homograph-safe aliases --");
+{
+  const fs = require("fs");
+  const ROOT = path.join(__dirname, "..");
+  const aliases = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "aliases.json"), "utf8"));
+  SRS.setAliases(aliases.groups);
+
+  // Tail-key adoption preserves legacy 1-based last-verse cards
+  const migSrs = {
+    "s:q:fatiha:7": { box: 3, due: T0 + 7 * DAY, u: T0 },
+    "s:q:kursi:1": { box: 2, due: T0 + 3 * DAY, u: T0 }
+  };
+  SRS.adoptAliases(migSrs);
+  yes(migSrs["s:q:fatiha:6"] && migSrs["s:q:fatiha:6"].box === 3 &&
+      migSrs["s:q:kursi:0"] && migSrs["s:q:kursi:0"].box === 2,
+    "adoptAliases preserves legacy 1-based tail keys (s:q:fatiha:7 -> :6, s:q:kursi:1 -> :0)");
+
+  const verses = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "verses.json"), "utf8"));
+  const singleVerseSurahs = new Set((verses.surahs || []).filter(s => (s.verses || []).length === 1).map(s => s.id));
+  const groupList = Object.values(aliases.groups);
+  const no01Collision = groupList.every(g => {
+    const z = g.find(k => /^s:q:([^:]+):0$/.test(k));
+    if (!z) return true;
+    const sur = z.split(":")[2];
+    if (singleVerseSurahs.has(sur)) return true; // 1-verse surah bridges legacy 1-based tail :1 -> :0
+    return !g.includes(`s:q:${sur}:1`);
+  });
+  yes(no01Collision, "no multi-verse surah alias group merges s:q:<surah>:0 with s:q:<surah>:1");
+
+  // Minimal-pair non-collision checks
+  const shareGroup = (a, b) => (SRS.aliasOf(a) || []).includes(b);
+  const minimalPairs = [
+    ["qc:0", "qc:60"],
+    ["qc:6", "qc:61"],
+    ["qc:6", "qc:66"],
+    ["qc:6", "ev-time:0"],
+    ["qc:1", "qw:ikhlas:3:2"],
+    ["ev-lesson-muawwidhatayn:10", "ev-lesson-divine:0"],
+    ["ev-lesson-muawwidhatayn:10", "qw:fatiha:3:0"],
+    ["qc:62", "qc:93"],
+    ["qc:62", "fam-3lm:2"],
+    ["qc:110", "qc:143"],
+    ["fam-ktb:0", "fam-ktb:2"],
+    ["fam-ktb:0", "fam-ktb:4"],
+    ["ev-lesson-routine:0", "qc:70"],
+    ["ev-people:1", "ev-people:2"],
+    ["fam-dhhb:0", "fam-dhhb:4"],
+    // Cross-الـ homograph pairs (M1 Iteration 2 regression)
+    ["qc:7", "qw:kursi:0:48"],
+    ["qc:46", "qw:nas:5:1"],
+    ["ev-lesson-muawwidhatayn:1", "fam-flq:1"],
+    ["qw:falaq:0:3", "fam-flq:1"],
+    ["qc:69", "qs:81:20:0"],
+    ["qs:81:27:3", "qs:92:3:2"],
+    ["qs:78:17:2", "qw:kawthar:1:0"],
+    ["qs:87:3:1", "qw:qadr:0:4"],
+    ["fam-ktb:4", "qs:83:7:2"],
+    ["ev-haram:3", "qs:79:35:4"],
+    ["ev-lesson-routine:19", "qs:81:16:1"],
+    ["qc:77", "qs:92:17:1"]
+  ];
+  const badPair = minimalPairs.find(([a, b]) => shareGroup(a, b));
+  yes(!badPair, badPair ? `minimal pair collided: ${badPair[0]} vs ${badPair[1]}` : `all ${minimalPairs.length} semantic minimal pairs stay strictly separate in aliases.json`);
+
+  // Same-word aliases remain preserved (including genuine الـ pairs)
+  yes(shareGroup("qc:1", "qw:fatiha:0:1") &&
+      shareGroup("qc:20", "fam-qwl:4") &&
+      shareGroup("qc:20", "qw:ikhlas:0:0") &&
+      shareGroup("ev-lesson-muawwidhatayn:10", "qw:nas:1:0") &&
+      shareGroup("qc:119", "qw:fatiha:3:2") &&
+      shareGroup("qc:51", "qw:fatiha:0:3") &&
+      shareGroup("qc:147", "qw:fatiha:1:0") &&
+      shareGroup("ev-lesson-muawwidhatayn:1", "qw:falaq:0:3") &&
+      shareGroup("qw:fatiha:6:0", "qw:fatiha:5:1"),
+    "true same-word and genuine الـ aliases remain linked (din, rahim, hamd, falaq, sirat)");
+
+  // js/app.js vocKey keeps all minimal pairs distinct across vocab sources (>710 unique)
+  const appSrc = fs.readFileSync(path.join(ROOT, "js", "app.js"), "utf8");
+  const vocM = appSrc.match(/function vocKey\(s\) \{[\s\S]*?\n\}/);
+  yes(!!vocM, "js/app.js defines vocKey()");
+  if (vocM) {
+    const vocKeyFn = new Function(vocM[0] + "\nreturn vocKey;")();
+    const D = f => JSON.parse(fs.readFileSync(path.join(ROOT, "data", f), "utf8"));
+    const uniq = new Set();
+    D("classes.json").classes.forEach(c => (c.vocabulary || []).forEach(v => uniq.add(vocKeyFn(v.ar))));
+    D("quran-core.json").words.forEach(w => uniq.add(vocKeyFn(w.ar)));
+    D("everyday.json").groups.forEach(g => g.members.forEach(m => uniq.add(vocKeyFn(m.ar))));
+    D("families.json").families.forEach(f => f.members.forEach(m => uniq.add(vocKeyFn(m.ar))));
+    yes(uniq.size > 710, `vocKey preserves minimal pairs across vocab pool (${uniq.size} > 710 unique items)`);
+  }
+
+  // js/app.js pageWordKey resolves inflected nouns & lemmas while blocking vocalized homograph fallbacks
+  const regBlockM = appSrc.match(/let _pageWordKeys[\s\S]*?function pageWordKey\(disp\) \{[\s\S]*?\n\}/);
+  const normM = appSrc.match(/function normalizeAr\(s\) \{[\s\S]*?\n\}/);
+  const stripM = appSrc.match(/function stripTashkeel\(s\) \{[\s\S]*?\n\}/) || appSrc.match(/const stripTashkeel = [^;]+;/);
+  if (vocM && regBlockM && normM && stripM) {
+    const srsObj = {};
+    const api = new Function("getSrs", "store", "logEvent", `
+      ${stripM[0]}
+      ${normM[0]}
+      ${vocM[0]}
+      ${regBlockM[0]}
+      return { registerWordKeys, pageWordKey };
+    `)(() => srsObj, { set: () => {} }, () => {});
+    const wkMap = {
+      "الله": "qc:1",
+      "علي": "qc:7",
+      "جنة": "qc:46",
+      "وجد": "qc:114",
+      "اسمع": "ev-commands:5",
+      "حمد": "qc:147",
+      "دين": "qc:119",
+      "رحيم": "qc:51"
+    };
+    const vocMap = {
+      "اللَّه": "qc:1",
+      "مِن": "qc:0",
+      "مَن": "qc:60",
+      "عَلَى": "qc:7",
+      "جَنَّة": "qc:46",
+      "وَجَدَ": "qc:114",
+      "اِسْمَع": "ev-commands:5",
+      "مَلَك": "ev-lesson-divine:0",
+      "سُلَّم": "ev-lesson-home:24",
+      "مَلِك": "ev-lesson-muawwidhatayn:10",
+      "رَحِيم": "qc:51",
+      "حَمْد": "qc:147",
+      "دِين": "qc:119",
+      "الفَلَق": "ev-lesson-muawwidhatayn:1"
+    };
+    api.registerWordKeys(wkMap, vocMap);
+    const fn = api.pageWordKey;
+    yes(fn("مَلَكًا") === "ev-lesson-divine:0" && fn("السُّلَّمُ") === "ev-lesson-home:24" &&
+        fn("مَلِكِ") === "ev-lesson-muawwidhatayn:10" &&
+        fn("مِنْ") === "qc:0" && fn("مَنْ") === "qc:60" && fn("من") === null,
+      "pageWordKey resolves case/tanwin/sun-shadda inflections (مَلَكًا, السُّلَّمُ, مَلِكِ, مِنْ, مَنْ) without homograph leak");
+    yes(fn("ٱلرَّحِيمِ") === "qc:51" && fn("ٱلۡحَمۡدُ") === "qc:147" &&
+        fn("ٱلدِّينِ") === "qc:119" && fn("ٱلۡفَلَقِ") === "ev-lesson-muawwidhatayn:1",
+      "pageWordKey resolves vocalized inflected Qur'an lemmas (ٱلرَّحِيمِ, ٱلۡحَمۡدُ, ٱلدِّينِ, ٱلۡفَلَقِ)");
+    yes(fn("ٱلۡعَلِيُّ") === null && fn("ٱلۡجِنَّةِ") === null && fn("لَهُ") === null &&
+        fn("وَجَدٌّ") === null && fn("أَسْمَعُ") === null,
+      "pageWordKey returns null on non-matching vocalized homographs (ٱلۡعَلِيُّ, ٱلۡجِنَّةِ, لَهُ, وَجَدٌّ, أَسْمَعُ)");
+  }
+
+  // wkMap builders & _wordKeyFor fallbacks across HTML pages never strip ال from الله into "له"
+  for (const htmlFile of ["index.html", "words.html", "quran.html", "audio.html", "sentences.html", "chapters.html"]) {
+    const src = fs.readFileSync(path.join(ROOT, htmlFile), "utf8");
+    yes(/=== "الله"/.test(src), `${htmlFile} guards "الله" before stripping ال in wkMap builder`);
+    yes(/registerWordKeys\(\s*wkMap\s*,\s*vocMap\s*,\s*(ambigNorms|AMBIGUOUS_NORMS|Q_AMBIGUOUS_NORMS)\s*\)/.test(src),
+      `${htmlFile} passes vocMap and ambigNorms to registerWordKeys`);
+    if (/_wordKeyFor\(/.test(src)) {
+      yes(!/_wordKeyFor\(\s*normalizeAr\(ar\)\.replace\(\s*\/\^ال\//.test(src),
+        `${htmlFile} does not use unguarded _wordKeyFor(normalizeAr(ar).replace(/^ال/, "")) fallback`);
+    }
+  }
+
+  // sentences.html & chapters.html registerWordKeys builders protect tw: homographs and isolate pageWordKey
+  if (vocM && regBlockM && normM && stripM) {
+    const D = f => JSON.parse(fs.readFileSync(path.join(ROOT, "data", f), "utf8"));
+    const clsData = D("classes.json"), qcData = D("quran-core.json"), evData = D("everyday.json"), famData = D("families.json");
+    const runPageBuilderCheck = (label, buildFn) => {
+      const srsObj = {
+        "tw:من": { box: 2, u: 100 },
+        "tw:علي": { box: 2, u: 100 },
+        "tw:جنة": { box: 2, u: 100 },
+        "tw:ملك": { box: 2, u: 100 },
+        "tw:له": { box: 2, u: 100 }
+      };
+      const api = new Function("getSrs", "store", "logEvent", `
+        ${stripM[0]}
+        ${normM[0]}
+        ${vocM[0]}
+        ${regBlockM[0]}
+        return { registerWordKeys, pageWordKey, normalizeAr, vocKey };
+      `)(() => srsObj, { set: () => {} }, () => {});
+      const { wkMap, vocMap, ambigNorms } = buildFn(api);
+      api.registerWordKeys(wkMap, vocMap, ambigNorms);
+      const fn = api.pageWordKey;
+      yes(!!srsObj["tw:من"] && !!srsObj["tw:علي"] && !!srsObj["tw:جنة"] && !!srsObj["tw:ملك"] && !!srsObj["tw:له"],
+        `${label}: registerWordKeys does NOT adopt/delete tw:من, tw:علي, tw:جنة, tw:ملك, or tw:له`);
+      yes(fn("ٱلۡعَلِيُّ") === null && fn("ٱلۡجِنَّةِ") === null && fn("لَهُ") === null &&
+          fn("وَجَدٌّ") === null && fn("أَسْمَعُ") === null && fn("من") === null &&
+          fn("علي") === null && fn("جنة") === null && fn("ملك") === null && fn("له") === null,
+        `${label}: pageWordKey returns null on vocalized & unvocalized homographs`);
+      yes(fn("مَلَكًا") === "ev-lesson-divine:0" && fn("السُّلَّمُ") === "ev-lesson-home:24" &&
+          fn("مَلِكِ") === "ev-lesson-muawwidhatayn:10" && fn("مِنْ") === "qc:0" && fn("مَنْ") === "qc:60" &&
+          fn("ٱلۡحَمۡدُ") === "qc:147" && fn("ٱلدِّينِ") === "qc:119" &&
+          (fn("ٱلرَّحِيمِ") === "fam-rhm:3" || fn("ٱلرَّحِيمِ") === "qc:51"),
+        `${label}: pageWordKey resolves real inflected lemmas & Qur'an words (مَلَكًا, السُّلَّمُ, مَلِكِ, مِنْ, مَنْ, ٱلرَّحِيمِ, ٱلۡحَمۡدُ, ٱلدِّينِ)`);
+    };
+
+    runPageBuilderCheck("sentences.html", api => {
+      const normVocs = new Map();
+      const trackNorm = ar => {
+        const raw = api.normalizeAr(ar || "");
+        const bare = raw === "الله" ? raw : raw.replace(/^ال/, "");
+        const vk = api.vocKey(ar);
+        if (!bare || !vk) return;
+        if (!normVocs.has(bare)) normVocs.set(bare, new Set());
+        normVocs.get(bare).add(vk);
+      };
+      (clsData.classes || []).forEach(c => (c.vocabulary || []).forEach(v => trackNorm(v.ar)));
+      (qcData.words || []).forEach(w => trackNorm(w.ar));
+      (evData.groups || []).forEach(g => (g.members || []).forEach(m => trackNorm(m.ar)));
+      (famData.families || []).forEach(f => (f.members || []).forEach(m => trackNorm(m.ar)));
+      const ambigNorms = new Set([...normVocs.entries()].filter(([, s]) => s.size > 1).map(([b]) => b));
+      const wkMap = {}, vocMap = {};
+      const regW = (k, ar) => {
+        if (!k || !ar) return;
+        const n = api.normalizeAr(ar);
+        const bare = n === "الله" ? n : n.replace(/^ال/, "");
+        if (bare && !ambigNorms.has(bare) && !wkMap[bare]) wkMap[bare] = k;
+        const vk = api.vocKey(ar);
+        if (vk && !vocMap[vk]) vocMap[vk] = k;
+      };
+      (clsData.classes || []).forEach(c => (c.vocabulary || []).forEach(v => regW(v.key, v.ar)));
+      (qcData.words || []).forEach((w, i) => regW(`qc:${i}`, w.ar));
+      (evData.groups || []).forEach(g => (g.members || []).forEach((m, i) => regW(`ev-${g.id}:${i}`, m.ar)));
+      (famData.families || []).forEach(f => (f.members || []).forEach((m, i) => regW(`fam-${f.id}:${i}`, m.ar)));
+      return { wkMap, vocMap, ambigNorms };
+    });
+
+    runPageBuilderCheck("chapters.html", api => {
+      const normVocs = new Map();
+      const trackNorm = ar => {
+        const raw = api.normalizeAr(ar || "");
+        const bare = raw === "الله" ? raw : raw.replace(/^ال/, "");
+        const vk = api.vocKey(ar);
+        if (!bare || !vk) return;
+        if (!normVocs.has(bare)) normVocs.set(bare, new Set());
+        normVocs.get(bare).add(vk);
+      };
+      (qcData.words || []).forEach(w => trackNorm(w.ar));
+      (evData.groups || []).forEach(g => (g.members || []).forEach(m => trackNorm(m.ar)));
+      (famData.families || []).forEach(f => (f.members || []).forEach(m => trackNorm(m.ar)));
+      const ambigNorms = new Set([...normVocs.entries()].filter(([, s]) => s.size > 1).map(([b]) => b));
+      const wkMap = {}, vocMap = {};
+      const addWk = (k, ar) => {
+        if (!k || !ar) return;
+        const rawN = api.normalizeAr(ar);
+        const n = rawN === "الله" ? rawN : rawN.replace(/^ال/, "");
+        if (n && !ambigNorms.has(n) && !wkMap[n]) wkMap[n] = k;
+        const vk = api.vocKey(ar);
+        if (vk && !vocMap[vk]) vocMap[vk] = k;
+      };
+      (qcData.words || []).forEach((w, i) => addWk(`qc:${i}`, w.ar));
+      (evData.groups || []).forEach(g => (g.members || []).forEach((m, i) => addWk(`ev-${g.id}:${i}`, m.ar)));
+      (famData.families || []).forEach(f => (f.members || []).forEach((m, i) => addWk(`fam-${f.id}:${i}`, m.ar)));
+      return { wkMap, vocMap, ambigNorms };
+    });
+  }
+
+  // index.html qPatIds uses canonical "tenses" instead of stale "past-present"
+  const idxSrc = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const qpM = idxSrc.match(/const qPatIds = new Set\((\[[^\]]+\])\)/);
+  const gramData = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "grammar.json"), "utf8"));
+  const validGram = new Set(gramData.patterns.map(p => p.id));
+  yes(qpM && JSON.parse(qpM[1]).includes("tenses") && !JSON.parse(qpM[1]).includes("past-present") &&
+      JSON.parse(qpM[1]).every(id => validGram.has(id)),
+    "index.html qPatIds uses canonical grammar IDs including 'tenses'");
+}
 console.log(fails ? `\n${fails} FAILED` : "\nALL TESTS PASS");
 process.exit(fails ? 1 : 0);

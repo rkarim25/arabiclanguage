@@ -8,8 +8,8 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>Practice — Arabic العربية</title>
-  <link rel="stylesheet" href="css/fonts.css?v=mx2wkws1">
-  <link rel="stylesheet" href="css/style.css?v=mx2wkws1">
+  <link rel="stylesheet" href="css/fonts.css?v=mx33ihl6">
+  <link rel="stylesheet" href="css/style.css?v=mx33ihl6">
   <style>
     .s-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1.5px solid var(--border-strong); }
     .s-header h1 { border-bottom: 0; padding-bottom: 0; margin: 0; }
@@ -83,6 +83,7 @@
     .s-col-dock { grid-column: 4; display: inline-flex; align-items: center; gap: 6px; justify-self: end; justify-content: flex-end; }
     .s-row-extras { grid-column: 2 / -1; display: flex; flex-direction: column; gap: 5px; padding-top: 4px; }
     .s-card > .tryit { grid-column: 2 / -1; }
+    .s-card.tryit-open .s-col-answer, .s-card.tryit-open .s-row-extras { display: none; }
     #homeChapStrip:not(:empty) { margin-top: 16px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1.5px solid var(--border-strong); }
 
     .s-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -301,20 +302,20 @@
   <p id="packLine" style="font-size:12px;color:var(--muted);text-align:center;margin:14px 0 0">📥 Loading offline audio pack…</p>
 </main>
 
-<script src="js/progress-model.js?v=mx2wkws1"></script>
-<script src="js/curriculum.js?v=mx2wkws1"></script>
-<script src="js/srs.js?v=mx2wkws1"></script>
-<script src="js/frames.js?v=mx2wkws1"></script>
-<script src="js/freetry.js?v=mx2wkws1"></script>
-<script src="js/practice.js?v=mx2wkws1"></script>
-<script src="js/lesson-cards.js?v=mx2wkws1"></script>
-<script src="js/match.js?v=mx2wkws1"></script>
-<script src="js/errors.js?v=mx2wkws1"></script>
-<script src="js/tryit.js?v=mx2wkws1"></script>
-<script src="js/app.js?v=mx2wkws1"></script>
-<script src="js/tracker.js?v=mx2wkws1"></script>
-<script src="js/plan.js?v=mx2wkws1"></script>
-<script src="js/account.js?v=mx2wkws1"></script>  <!-- after tracker.js: plan.js wraps logEvent, which tracker.js defines -->
+<script src="js/progress-model.js?v=mx33ihl6"></script>
+<script src="js/curriculum.js?v=mx33ihl6"></script>
+<script src="js/srs.js?v=mx33ihl6"></script>
+<script src="js/frames.js?v=mx33ihl6"></script>
+<script src="js/freetry.js?v=mx33ihl6"></script>
+<script src="js/practice.js?v=mx33ihl6"></script>
+<script src="js/lesson-cards.js?v=mx33ihl6"></script>
+<script src="js/match.js?v=mx33ihl6"></script>
+<script src="js/errors.js?v=mx33ihl6"></script>
+<script src="js/tryit.js?v=mx33ihl6"></script>
+<script src="js/app.js?v=mx33ihl6"></script>
+<script src="js/tracker.js?v=mx33ihl6"></script>
+<script src="js/plan.js?v=mx33ihl6"></script>
+<script src="js/account.js?v=mx33ihl6"></script>  <!-- after tracker.js: plan.js wraps logEvent, which tracker.js defines -->
 <script>
 renderNav("home");
 trackPage("home");
@@ -373,6 +374,7 @@ function isBatchSessionFresh(data, now) {
   return true;
 }
 let REVEALED = new Set();
+let BULK_REVEALED = new Set();
 let BATCH_RATED = new Set();
 let BATCH_DONE_LOGGED = false;
 let IS_ADAPTIVE_PRACTICE = true;
@@ -381,7 +383,11 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 let currentFilter = "balanced";
 let bankFilter = "all";
 let promptDirection = "en-first";
-let practiceViewMode = (typeof store !== "undefined" && store.get("ats-practice-view", "read") === "quiz") ? "quiz" : "read";
+const _isSabaProfile = typeof planProfile === "function" && planProfile().gender === "f";
+const _savedPracticeView = typeof store !== "undefined" ? store.get("ats-practice-view", null) : null;
+let practiceViewMode = (_savedPracticeView === "read" || _savedPracticeView === "quiz")
+  ? _savedPracticeView
+  : (_isSabaProfile ? "read" : "quiz");
 let audioIdx = 0;
 const BATCH_SIZE = 10;
 
@@ -437,7 +443,23 @@ function allPracticeItems() {
     }
 
     // Core 151 Qur'ānic Frequency index (gives every matching word its exact rank & Mushaf count)
+    const normVocs = new Map();
+    const trackNorm = ar => {
+      const raw = normalizeAr(ar || "");
+      const bare = raw === "الله" ? raw : raw.replace(/^ال/, "");
+      const vk = typeof vocKey === "function" ? vocKey(ar) : bare;
+      if (!bare || !vk) return;
+      if (!normVocs.has(bare)) normVocs.set(bare, new Set());
+      normVocs.get(bare).add(vk);
+    };
+    (clsRes.classes || []).forEach(c => (c.vocabulary || []).forEach(v => trackNorm(v.ar)));
+    QURAN_CORE_LIST.forEach(w => trackNorm(w.ar));
+    (evRes.groups || []).forEach(g => (g.members || []).forEach(m => trackNorm(m.ar)));
+    (famRes.families || []).forEach(f => (f.members || []).forEach(m => trackNorm(m.ar)));
+    const ambigNorms = new Set([...normVocs.entries()].filter(([, s]) => s.size > 1).map(([b]) => b));
+
     const qcByNorm = new Map();
+    const qcByVoc = new Map();
     QURAN_CORE_LIST.forEach((w, i) => {
       const n = normalizeAr(w.ar);
       if (!n) return;
@@ -447,9 +469,11 @@ function allPracticeItems() {
         qcFreq: w.n || 0,
         qcPillar: (window.Practice && Practice.classifyQuranWord) ? Practice.classifyQuranWord(w.ar, w.en, i) : "noun"
       };
-      if (!qcByNorm.has(n)) qcByNorm.set(n, meta);
-      const bare = n.replace(/^ال/, "");
-      if (bare && !qcByNorm.has(bare)) qcByNorm.set(bare, meta);
+      const vk = typeof vocKey === "function" ? vocKey(w.ar) : "";
+      if (vk && !qcByVoc.has(vk)) qcByVoc.set(vk, meta);
+      const bare = n === "الله" ? n : n.replace(/^ال/, "");
+      if (!ambigNorms.has(bare) && !qcByNorm.has(n)) qcByNorm.set(n, meta);
+      if (bare && !ambigNorms.has(bare) && !qcByNorm.has(bare)) qcByNorm.set(bare, meta);
     });
 
     // Vocabulary pool with exact SRS keys matching words.html
@@ -457,11 +481,13 @@ function allPracticeItems() {
     const addWord = (k, ar, en, tr, note, src, root, extra) => {
       if (!k || !ar || !en) return;
       const n = normalizeAr(ar);
+      const bare = n === "الله" ? n : n.replace(/^ال/, "");
+      const vk = typeof vocKey === "function" ? vocKey(ar) : n;
       if (!WORD_GLOSS_BY_NORM.has(n)) WORD_GLOSS_BY_NORM.set(n, en);
-      if (seenWords.has(n)) return;
-      seenWords.add(n);
+      if (seenWords.has(vk)) return;
+      seenWords.add(vk);
       const fam = famLookup(ar);
-      const qcMeta = qcByNorm.get(n) || qcByNorm.get(n.replace(/^ال/, "")) || {};
+      const qcMeta = (vk && qcByVoc.get(vk)) || (!ambigNorms.has(bare) && (qcByNorm.get(n) || qcByNorm.get(bare))) || {};
       PRACTICE_WORDS.push(Object.assign({
         key: k, ar, en, tr: tr || "", note: note || "", src, root: root || (fam ? fam.root : ""), fam
       }, qcMeta, extra || {}));
@@ -471,14 +497,18 @@ function allPracticeItems() {
     (evRes.groups || []).forEach(g => (g.members || []).forEach((m, i) => addWord(`ev-${g.id}:${i}`, m.ar, m.en, m.tr, m.note, "everyday")));
     (famRes.families || []).forEach(f => (f.members || []).forEach((m, i) => addWord(`fam-${f.id}:${i}`, m.ar, m.en, "", `Root: ${f.root}`, "root", f.root)));
 
-    // Register canonical word keys so _wordKeyFor() resolves sentence words & adopts tw: twins automatically
+    // Register canonical word keys so _wordKeyFor() / pageWordKey() resolves sentence words & adopts tw: twins automatically
     if (typeof registerWordKeys === "function" && PRACTICE_WORDS.length) {
       const wkMap = {};
+      const vocMap = {};
       PRACTICE_WORDS.forEach(w => {
-        const n = normalizeAr(w.ar).replace(/^ال/, "");
-        if (n && !wkMap[n]) wkMap[n] = w.key;
+        const rawN = normalizeAr(w.ar);
+        const n = rawN === "الله" ? rawN : rawN.replace(/^ال/, "");
+        if (n && !ambigNorms.has(n) && !wkMap[n]) wkMap[n] = w.key;
+        const vk = typeof vocKey === "function" ? vocKey(w.ar) : "";
+        if (vk && !vocMap[vk]) vocMap[vk] = w.key;
       });
-      registerWordKeys(wkMap);
+      registerWordKeys(wkMap, vocMap, ambigNorms);
     }
 
     // Grammar pool + inline rule lookup map matching grammar.html
@@ -537,13 +567,14 @@ function allPracticeItems() {
     allPracticeItems().forEach(it => { if (it && it.key && !KEY_ITEM_MAP.has(it.key)) KEY_ITEM_MAP.set(it.key, it); });
     Object.values(SURAH_MAP).forEach(sur => {
       (sur.verses || []).forEach((v, vi) => {
-        const aKey = "s:q:" + sur.id + ":" + (vi + 1);
+        const aKey = "s:q:" + sur.id + ":" + vi;
         const wPairs = (v.words || []).map(w => [w[0], w[2] || w[1] || ""]);
-        const wKeys = (v.words || []).map((_, wi) => ["qw:" + sur.id + ":" + vi + ":" + wi]);
+        const qwList = (v.words || []).map((_, wi) => "qw:" + sur.id + ":" + vi + ":" + wi);
+        const wKeys = qwList.map(qk => [qk]);
         if (!KEY_ITEM_MAP.has(aKey)) {
           KEY_ITEM_MAP.set(aKey, {
             key: aKey, kind: "quran", track: "quran", src: "quran",
-            ar: v.ar, en: v.en, tr: v.tr || "", words: wPairs, wk: wKeys,
+            ar: v.ar, en: v.en, enShort: v.enShort || null, tr: v.tr || "", words: wPairs, wk: wKeys, wordKeys: qwList,
             ref: v.ref || (sur.n + ":" + (vi + 1)), surah: sur.nameEn ? sur.nameEn.split("—")[0].trim() : sur.name,
             surahId: sur.id, note: "Surah " + (sur.nameEn ? sur.nameEn.split("—")[0].trim() : sur.name) + " (" + (v.ref || (sur.n + ":" + (vi + 1))) + ")"
           });
@@ -570,6 +601,7 @@ function allPracticeItems() {
       items: () => ACTIVE_SENTENCES,
       rowId: idx => "scard-" + idx,
       pool: () => MASTER_SENTENCES,
+      grammarMap: () => GRAMMAR_MAP,
       size: BATCH_SIZE,
       onVerdict: (it, g, idx, how, meta) => rateSentence(it.key, g, idx, how, meta),
       onFreeDone: (okN, n) => {
@@ -601,6 +633,7 @@ function allPracticeItems() {
       onFree: (list, meta) => {
         stopAudio();
         REVEALED.clear();
+        BULK_REVEALED.clear();
         BATCH_RATED.clear();
         BATCH_DONE_LOGGED = false;
         IS_ADAPTIVE_PRACTICE = false;
@@ -611,8 +644,9 @@ function allPracticeItems() {
         if (t) t.textContent = meta.title || `✨ Free try — level ${meta.theta}`;
         const lg = document.getElementById("srsLegend");
         const gf = meta.grammar && meta.grammar.focus ? meta.grammar.focus : null;
+        const gfName = gf ? ((GRAMMAR_MAP[gf] && GRAMMAR_MAP[gf].shortName) || gf) : null;
         const gp = gf && meta.grammar.profile[gf];
-        const gTxt = gf ? (gp && gp.unseen ? `new grammar this time: ${gf}` : `grammar focus: ${gf}${gp && gp.passRate != null ? ` (you pass ${gp.passRate}%)` : ""}`) : "";
+        const gTxt = gf ? (gp && gp.unseen ? `new grammar this time: ${gfName}` : `grammar focus: ${gfName}${gp && gp.passRate != null ? ` (you pass ${gp.passRate}%)` : ""}`) : "";
         if (lg) lg.innerHTML = `<span class="srs-legend"><span class="leg">built from what you hold · aimed at about 3 in 4 right${gTxt ? " · " + gTxt : ""} · ${meta.mix.retry ? meta.mix.retry + " retry · " : ""}${meta.mix.grammar || 0} grammar · ${meta.mix.stretch} stretch · ${meta.mix.consolidate} consolidate · ${meta.candidates} qualified${meta.tries ? " · level from " + meta.tries + " of your tries" : " · first session: starting level"}</span></span>`;
         render10Cards();
       },
@@ -800,6 +834,7 @@ function restoreNonAdaptiveBatchSession() {
       if (arBtn) arBtn.classList.toggle("active", promptDirection === "ar-first");
     }
     REVEALED = new Set(data.revealed || []);
+    BULK_REVEALED.clear();
     BATCH_RATED = new Set(data.rated || []);
     BATCH_DONE_LOGGED = !!data.doneLogged;
     ACTIVE_SENTENCES = restored;
@@ -973,6 +1008,7 @@ function restorePracticeBatchFromSession() {
     CURRENT_BATCH_CREATED_AT = data.createdAt || data.savedAt || nowTs;
     CURRENT_BATCH_LAST_ACTIVE_AT = data.lastActiveAt || data.savedAt || nowTs;
     REVEALED = new Set(data.revealed || []);
+    BULK_REVEALED.clear();
     BATCH_RATED = new Set(data.rated || []);
     BATCH_DONE_LOGGED = !!data.doneLogged;
     ACTIVE_SENTENCES = restoredItems;
@@ -1025,6 +1061,7 @@ function loadPracticeBatch(explicitBatchNum) {
   const fb = document.getElementById("focusBanner");
   if (fb) { fb.style.display = "none"; fb.innerHTML = ""; }
   REVEALED.clear();
+  BULK_REVEALED.clear();
   BATCH_RATED.clear();
   BATCH_DONE_LOGGED = false;
   IS_ADAPTIVE_PRACTICE = true;
@@ -1057,7 +1094,7 @@ function loadPracticeBatch(explicitBatchNum) {
     exclude: SESSION_COOLDOWN,
     easyDay: easy,
     FreeTry: window.FreeTry || null,
-    wordKeyFor: ar => (typeof _wordKeyFor === "function" && ar) ? _wordKeyFor(normalizeAr(ar).replace(/^ال/, "")) : null
+    wordKeyFor: ar => (typeof pageWordKey === "function" && ar) ? pageWordKey(ar) : ((typeof _wordKeyFor === "function" && ar) ? _wordKeyFor((n => n === "الله" ? n : n.replace(/^ال/, ""))(normalizeAr(ar))) : null)
   });
 
   CURRENT_BUILT_BATCH = built;
@@ -1509,7 +1546,7 @@ function loadFocusedPracticeFromUrl(searchStr) {
   if (qpillarParam) {
     if (qpillarParam === "structures") {
       const qCards = PRACTICE_LESSON_CARDS.filter(c => c.category === "quran");
-      const qPatIds = new Set(["inna", "alladhina", "idafa", "pronouns", "negation", "past-present", "imperative"]);
+      const qPatIds = new Set(["inna", "alladhina", "idafa", "pronouns", "negation", "tenses", "imperative"]);
       const qGrams = PRACTICE_GRAMMAR.filter(g => qPatIds.has(g.patId));
       list = rankFocusItems(qCards.concat(qGrams), srs, now, 12, false);
       title = "🧱 Practice — Qur'ān Structures & Moulds";
@@ -1627,7 +1664,7 @@ function loadFocusedPracticeFromUrl(searchStr) {
     const pool = [];
     if (sur) {
       (sur.verses || []).forEach((_, vi) => {
-        const ak = "s:q:" + sur.id + ":" + (vi + 1);
+        const ak = "s:q:" + sur.id + ":" + vi;
         const it = KEY_ITEM_MAP.get(ak);
         if (it) pool.push(it);
       });
@@ -1765,6 +1802,7 @@ function loadFocusedPracticeFromUrl(searchStr) {
   stopAudio();
   if (window.TryIt) TryIt.endFree();
   REVEALED.clear();
+  BULK_REVEALED.clear();
   BATCH_RATED.clear();
   BATCH_DONE_LOGGED = false;
   IS_ADAPTIVE_PRACTICE = false;
@@ -1812,6 +1850,7 @@ function load10Sentences() {
   if (window.TryIt) TryIt.endFree();
   { const lg = document.getElementById("srsLegend"); if (lg && window.SRS) lg.innerHTML = SRS.legendHtml(); }
   REVEALED.clear();
+  BULK_REVEALED.clear();
   BATCH_RATED.clear();
   BATCH_DONE_LOGGED = false;
   IS_ADAPTIVE_PRACTICE = false;
@@ -1848,6 +1887,7 @@ function redoBatch() {
   stopAudio();
   if (window.TryIt) TryIt.endFree();
   REVEALED.clear();
+  BULK_REVEALED.clear();
   BATCH_RATED.clear();
   BATCH_DONE_LOGGED = false;
   clearPracticeScrollSpot();
@@ -1916,7 +1956,8 @@ function playChipAudio(idx, wIdx, encodedWord) {
 
 /* one card's HTML. revealCard swaps ONLY this card in place */
 function cardHtml(s, idx) {
-  const isEnFirst = promptDirection === "en-first";
+  const isQuranCard = s.kind === "quran" || s.track === "quran";
+  const isEnFirst = isQuranCard ? false : (promptDirection === "en-first");
   const isReadView = practiceViewMode === "read";
   const isRevealed = REVEALED.has(idx);
   const isOpen = isReadView || isRevealed;
@@ -2088,6 +2129,9 @@ function cardHtml(s, idx) {
         <div class="s-col-answer">
           ${!isOpen ? `
             <div class="s-ans-row ${isEnFirst ? '' : 'en-side'}">
+              ${isEnFirst && (s.kind === "sentence" || s.kind === "grammar")
+                ? `<button type="button" class="book-cue ar-side" style="border-color:var(--accent);color:var(--accent);font-weight:600" onclick="event.stopPropagation(); TryIt.toggle(${idx})">🎯 Say / Write it</button>`
+                : ''}
               <button type="button" class="book-cue ${isEnFirst ? 'ar-side' : ''}" onclick="event.stopPropagation(); revealCard(${idx})">
                 ${isEnFirst ? 'Show Arabic →' : 'Show meaning →'}
               </button>
@@ -2180,7 +2224,10 @@ function revealCard(idx) {
 }
 
 function revealAllCards() {
-  ACTIVE_SENTENCES.forEach((_, idx) => REVEALED.add(idx));
+  ACTIVE_SENTENCES.forEach((_, idx) => {
+    if (!REVEALED.has(idx)) BULK_REVEALED.add(idx);
+    REVEALED.add(idx);
+  });
   render10Cards();
   if (IS_ADAPTIVE_PRACTICE) savePracticeBatchSession(true);
   else saveNonAdaptiveBatchSession(true);
@@ -2269,14 +2316,41 @@ function rateSentence(key, g, cardIdx, how, meta) {
       store,
       logEvent,
       normalizeAr,
-      wordKeyFor: ar => (typeof _wordKeyFor === "function" && ar) ? _wordKeyFor(normalizeAr(ar).replace(/^ال/, "")) : null,
+      wordKeyFor: ar => (typeof pageWordKey === "function" && ar) ? pageWordKey(ar) : ((typeof _wordKeyFor === "function" && ar) ? _wordKeyFor((n => n === "الله" ? n : n.replace(/^ال/, ""))(normalizeAr(ar))) : null),
       chapters: CHAPTERS_LIST,
       via: "practice",
       meta
     });
     nc = res ? res.nc : SRS.rate(key, g);
-    if ((s.kind === "quran" || s.track === "quran") && promptDirection === "ar-first" && g !== "retire") {
-      logEvent({ e: "alisten-grade", key, ok: g === "yes" || g === "solid", src: "practice-quran", t: Date.now() });
+    const isReadView = practiceViewMode === "read";
+    const isQuranCard = s.kind === "quran" || s.track === "quran";
+    const isEarGrade = isQuranCard && g !== "retire" && (
+      how === "ear" || (how !== "typed" && !isReadView && !s._autoReveal && !BULK_REVEALED.has(cardIdx))
+    );
+    if (isEarGrade) {
+      const ok = g === "yes" || g === "solid";
+      const srsNow = getSrs();
+      const nowTs = Date.now();
+      if (how !== "ear") {
+        const tryItEarMic = how === "mic" && typeof TryIt !== "undefined" && typeof TryIt.state === "function" && TryIt.state().st && TryIt.state().st[cardIdx] && TryIt.state().st[cardIdx].ear;
+        if (!tryItEarMic) logEvent({ e: "alisten-grade", key, ok, src: "practice-quran", t: nowTs });
+      }
+      const qm = /^s:q:([^:]+):(\d+)/.exec(key);
+      if (qm) {
+        const qwPref = `qw:${qm[1]}:${qm[2]}:`;
+        let ownQw = [];
+        if (Array.isArray(s.wk) && s.wk.length) {
+          ownQw = s.wk.map(arr => Array.isArray(arr) ? arr.find(wk => wk.startsWith(qwPref)) : null).filter(Boolean);
+        }
+        if (!ownQw.length && Array.isArray(s.wordKeys)) {
+          ownQw = s.wordKeys.filter(wk => wk.startsWith(qwPref));
+        }
+        [...new Set(ownQw)].forEach(wk => {
+          if (ok || (srsNow[wk] && srsNow[wk].u)) {
+            logEvent({ e: "alisten-grade", key: wk, ok, src: "practice-quran", t: nowTs });
+          }
+        });
+      }
     }
     autoSync();
   } else {
@@ -2620,7 +2694,7 @@ function rateMasterSentence(key, g) {
   if (s && window.Practice && typeof Practice.syncVerdict === "function") {
     const res = Practice.syncVerdict({
       item: s, key, grade: g, srsApi: SRS, getSrs, store, logEvent, normalizeAr,
-      wordKeyFor: ar => (typeof _wordKeyFor === "function" && ar) ? _wordKeyFor(normalizeAr(ar).replace(/^ال/, "")) : null,
+      wordKeyFor: ar => (typeof pageWordKey === "function" && ar) ? pageWordKey(ar) : ((typeof _wordKeyFor === "function" && ar) ? _wordKeyFor((n => n === "الله" ? n : n.replace(/^ال/, ""))(normalizeAr(ar))) : null),
       chapters: CHAPTERS_LIST, via: "master-bank"
     });
     nc = res ? res.nc : SRS.rate(key, g);

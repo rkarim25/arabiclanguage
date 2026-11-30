@@ -39,7 +39,7 @@
   const SETS = {
     question: new Set(["هل", "ما", "ماذا", "من", "اين", "متى", "كيف", "كم", "لماذا", "اي", "اية", "بكم", "لمن"]),
     neg: new Set(["لا", "ما", "لم", "لن", "ليس", "ليست", "لست", "لسنا", "ليسوا", "غير"]),
-    demo: new Set(["هذا", "هذه", "ذلك", "تلك", "هؤلاء", "هذان", "هاتان"]),
+    demo: new Set(["هذا", "هذه", "ذلك", "ذاك", "تلك", "هؤلاء", "هذان", "هاتان"]),
     kana: new Set(["كان", "كانت", "كانوا", "كنت", "كنا", "يكون", "تكون", "اكون", "نكون", "يكن", "تكن"]),
     alladhina: new Set(["الذين", "الذي", "التي", "اللاتي", "اللواتي", "اللذان", "اللتان"]),
     wujud: new Set(["يوجد", "توجد", "يوجدان"]),
@@ -48,7 +48,8 @@
       "انظر", "انظري", "اسمع", "اسمعي", "تفضل", "تفضلي", "تفضلوا",
       "خذ", "خذي", "خذني", "خذنا", "توقف", "توقفي", "انتظر", "انتظري", "تعال", "تعالي", "اجلس", "اجلسي", "قم", "قومي", "اعطني", "اعطيني",
       "ساعدني", "ساعديني", "اتبع", "ادخل", "اخرج", "كل", "كلي", "اشرب", "اشربي", "اكتب", "اكتبي", "افتح", "افتحي", "اغلق", "انتبه", "اتقوا",
-      "هيا", "نزل", "نزلي", "اتصل", "ارجع", "ادع", "اذكر", "اعبد", "اعبدوا", "صل", "صلوا", "قولوا", "اسجد", "امش", "امشي", "اذهبوا", "اسكت", "اسكتي", "انتظروا"]),
+      "هيا", "نزل", "نزلي", "اتصل", "ارجع", "ادع", "اذكر", "اعبد", "اعبدوا", "صل", "صلوا", "قولوا", "اسجد", "امش", "امشي", "اذهبوا", "اسكت", "اسكتي", "انتظروا",
+      "تكلم", "تكلمي", "تكلموا", "كرر", "كرري", "كرروا", "اعد", "قف", "قفي", "قفوا", "اعتدلوا", "سووا"]),
     ordinal: new Set(["اول", "الاول", "اولى", "الاولى", "ثان", "ثاني", "الثاني", "ثانية", "الثانية", "ثالث", "الثالث", "ثالثة", "الثالثة",
       "رابع", "الرابع", "رابعة", "الرابعة", "خامس", "الخامس", "خامسة", "الخامسة", "سادس", "السادس", "سادسة", "السادسة",
       "سابع", "السابع", "سابعة", "السابعة", "ثامن", "الثامن", "ثامنة", "الثامنة", "تاسع", "التاسع", "تاسعة", "التاسعة", "عاشر", "العاشر", "عاشرة", "العاشرة",
@@ -67,14 +68,15 @@
       "اب", "ابي", "ابوك", "ابوه", "اخ", "اخي", "اخوك", "اخت", "اختي", "اختك", "اخته", "اسم", "اسمي", "اسمك", "اسمه", "ارض", "اسبوع", "امس", "اسرة", "اسرتي", "اصدقاء",
       "اصدقائي", "اصدقائه", "اطباق", "اعناب", "ايمان", "انسان", "اذان", "اذن", "اكل", "ابواب", "اثاث", "ايضا", "الان", "احد", "الله", "اللهم",
       "اربع", "اربعة", "تسع", "تسعة", "ثمان", "ثماني", "ثمانية", "اثنان", "اثنين", "اثنتان", "اول", "اولى", "اخر", "اخرى", "ايام", "اسماء", "ابناء", "اخوة", "اخوات",
-      "الاثنين", "الثلاثاء", "الاربعاء", "الخميس", "الجمعة", "السبت", "الاحد", "ارائك", "اريكة", "تعبان", "تعبانة", "تمام", "تقريبا"]),
+      "الاثنين", "الثلاثاء", "الاربعاء", "الخميس", "الجمعة", "السبت", "الاحد", "ارائك", "اريكة", "تعبان", "تعبانة", "تمام", "تقريبا",
+      "امان", "حفظ", "حفظه", "توفيق", "سفر", "سفري", "اكبر", "اصغر", "اجمل", "احسن", "افضل", "اكثر", "تاخير", "كراسي", "تاجر", "تاجرة", "سيارة"]),
     particles: new Set(["في", "من", "الى", "على", "عن", "مع", "هل", "لا", "ما", "ثم", "و", "ان", "اذا", "يا", "كم", "اين", "متى", "كيف", "لماذا",
       "ماذا", "بعد", "قبل", "عند", "تحت", "فوق", "امام", "خلف", "بين", "حول", "كل", "بعض", "غير", "الا", "لم", "لن", "ليس", "قد", "لقد", "سوف",
       "او", "لكن", "ولكن", "لان", "حتى", "منذ", "ايضا", "جدا", "فقط", "هنا", "هناك", "الان", "اليوم", "غدا", "امس", "صباحا", "مساء", "ليلا",
       "دائما", "احيانا", "كثيرا", "قليلا", "مبكرا", "متاخرا", "معا", "نعم", "طبعا", "شكرا", "عفوا", "بخير", "اهلا", "مرحبا", "لو", "اما", "بل"]),
   };
   const PREP_PRON = /^(ل|ب|في|على|علي|من|عن|الى|الي|مع|لد|لدي|حول|بين|عند)(ه|ها|هم|هن|ك|كم|كن|ي|نا|ني|كما|هما)$/;
-  const PRESENT = /^(سَ|سَي|سَأ|سَن|سَت|يَ|تَ|أَ|نَ|يُ|تُ|أُ|نُ)/;
+  const PRESENT = /^(سَي|سَأ|سَن|سَت|يَ|تَ|أَ|نَ|يُ|تُ|أُ|نُ)/;
   const DUAL_END = /(َانِ|َيْنِ)$/;
   const PAST_TU = /ْتُ$/;
   const dropWF = t => (t.length > 3 && /^[وف]/.test(t)) ? t.slice(1) : t;   // وَكَانَتْ → كانت, فَقَالَ → قال
@@ -123,10 +125,13 @@
       // prefix + a three-letter root at least — except a short jussive after لم/لن/لا/ما (لَمْ أَنَمْ) or a hollow verb ending in ـُ (أَصِلُ)
       if (us.length < 4 && !(us.length === 3 && !SETS.nouns.has(us) && (/ُ$/.test(t) || (i > 0 && ["لم", "لن", "لا", "ما", "ان", "سوف"].includes(bs[i - 1]))))) return false;
       if (SETS.pron.has(u) || SETS.particles.has(u) || SETS.question.has(u) || SETS.demo.has(u) || SETS.nouns.has(u) || SETS.nouns.has(us)) return false;
+      if (/^(وَ|فَ)?(سَ)?[يتنأ]َا/.test(t) || /^(وَ|فَ)?س[يتأن]ّ/.test(t)) return false;            // no present/future verb begins يَا/تَا/نَا/أَا or سَيَّ/سَتَّ
       if (/^ال/.test(uh) || /[ًٌٍ]$/.test(t) || /ة[ً-ْ]*$/.test(t)) return false;   // definite, tanwīn or ة = a noun
-      if (/(َاتٍ|َاتٌ|َاتِ|َاتُ|تِي)$/.test(t)) return false;                                            // feminine plural, "my …"
+      if (/(َاتٍ|َاتٌ|َاتِ|َاتُ|تِي|َيْنِ)$/.test(t)) return false;                                     // feminine plural, "my …", dual oblique
+      if (/^(وَ|فَ)?[أن][َُ].*َانِ$/.test(t)) return false;                                            // 1st-person أ/ن cannot take dual verb ending ـَانِ
+      if (/َانِ$/.test(t) && (SETS.nouns.has(us.slice(0, -2)) || (/تان$/.test(us) && (SETS.nouns.has(us.slice(0, -3)) || SETS.nouns.has(us.slice(0, -3) + "ة"))))) return false; // dual nouns like يَوْمَانِ، يَدَانِ، تَمْرَتَانِ
       // اِشْرَبْ (drink!) vs أَشْرَبُ (I drink): the imperative starts with a plain alif or ends in sukūn
-      if (SETS.imperative.has(u) && (/^ا/.test(t) || /ْ$/.test(t) || !/[ً-ْ]/.test(t))) return false;
+      if (SETS.imperative.has(u) && (/^ا/.test(t) || /ْ$/.test(t) || !/[ً-ْ]/.test(t) || /^تَعَال/.test(t) || (/ُواْ?$/.test(t.replace(/ّ/g, "")) && !(i > 0 && ["لم", "لن", "ان", "كي", "لكي", "حتى"].includes(bs[i - 1]))))) return false;
       if (isPastShape(t, us)) return false;                                                            // أَخْرَجَ is past, not present
       return true;
     };
@@ -136,20 +141,41 @@
     const nounTu = /(بيت|وقت|بنت|اخت|موت|صوت|زيت|ست|نعت|سمت)$/;
     if (raw.some((t, i) => PAST_TU.test(t) && t.length > 4 && !/^(و|ف)?ال/.test(b[i]) && !SETS.nouns.has(bs[i]) && !nounTu.test(bs[i]))) frames.add("past-tu");
     if (any(SETS.kana)) frames.add("kana");
-    if (raw.some((t, i) => DUAL_END.test(t) && t.length > 5 && !SETS.particles.has(b[i]) && !SETS.nouns.has(b[i]) && !/^(الذ|اللذ|اللت)/.test(b[i]))) frames.add("dual");   // الاثْنَيْنِ is Monday
+    const NON_DUAL = new Set(["امان", "اذان", "احسان", "الوان", "انسان", "شيطان", "مكان", "زمان", "لسان", "بيان", "قران", "ايمان", "ميزان", "برهان", "سلطان", "رمضان", "شعبان", "بنيان", "حيوان", "بستان", "ميدان", "اسنان", "جيران", "بلدان", "فنجان", "فستان", "دكان", "عنوان", "غفران", "شكران", "طغيان", "دخان", "اثنان", "اثنين", "الاثنين"]);
+    const DUAL_PREP = new Set(["في", "من", "الى", "على", "عن", "مع", "عند", "بين", "قبل", "بعد", "حول", "دون", "نحو"]);
+    const isDualTok = (t, i) => {
+      if (!DUAL_END.test(t) || t.length <= 5 || SETS.particles.has(b[i]) || SETS.nouns.has(b[i]) || /^(الذ|اللذ|اللت)/.test(b[i])) return false;
+      const stem = b[i].replace(/^(و|ف)?(ب|ل|ك)?(ال|لل)?/, "");
+      if (NON_DUAL.has(b[i]) || NON_DUAL.has(stem)) return false;
+      if (/َانِ$/.test(t)) {
+        if (isPresent(t, i)) return false;
+        if (/^(و|ف)?(ب|ك)ال/.test(b[i]) || /^(و|ف)?لل/.test(b[i])) return false;
+        if (i > 0 && DUAL_PREP.has(bs[i - 1])) return false;
+        if (i > 1 && /^[وف]/.test(b[i]) && (/[ٍِ]$/.test(raw[i - 1]) || /^(و|ف)?(ب|ك)ال/.test(b[i - 1]) || /^(و|ف)?لل/.test(b[i - 1]))) return false;
+        if (i + 1 < b.length && /^(ال|الله)/.test(b[i + 1])) return false;
+      }
+      return true;
+    };
+    if (raw.some((t, i) => isDualTok(t, i))) frames.add("dual");   // الاثْنَيْنِ is Monday
     if (any(SETS.alladhina)) frames.add("alladhina");
     if (raw.some(t => /^(وَ|فَ)?(إِنَّ|إِنِّي|إِنَّا|إِنَّهُ|إِنَّكَ|إِنَّكُمْ|إِنَّنِي|أَنَّ|أَنَّهُ|أَنَّهَا|أَنِّي|لَكِنَّ|لِأَنَّ|لِأَنِّي|لِأَنَّهُ|لِأَنَّنِي|لِأَنَّهَا|لَعَلَّ|كَأَنَّ)/.test(t))) frames.add("inna");
     if (any(SETS.wujud)) frames.add("wujud");
     {
-      // an imperative ends in sukūn (قُلْ، تَفَضَّلْ), or ِي / ُوا for her / them, or carries a pronoun (خُذْنِي);
+      // an imperative ends in sukūn (قُلْ، تَفَضَّلْ), or ِي / ُوا for her / them, or carries a pronoun (خُذْنِي، اكْتُبْهَا);
       // the same root's past tense ends in a fatha (أَخْرَجَ) — the vowels decide; unvowelled text is trusted
-      const impShape = t => !/[ً-ْ]/.test(t) || /ْ$/.test(t) || /ِ$/.test(t) || /(ِي|ُوا|ُواْ|نِي|نَا)$/.test(t) || /^(هَيَّا|تَفَضَّل)/.test(t);   // اِمْشِ ends in a kasra
-      const f0 = bs[0] || "";
-      const impOk = (f0 === "كل" ? /ْ$/.test(raw[0]) || raw[0] === "كل" : true) && impShape(raw[0] || "");
-      if ((SETS.imperative.has(f0) && impOk) || (b.length > 1 && (first === "يا" || first === "لو") && SETS.imperative.has(bs[1]) && impShape(raw[1]))) frames.add("imperative");
+      const impShape = t => {
+        const s = t.replace(/ّ/g, "");
+        return !/[ً-ْ]/.test(s) || /ْ$/.test(s) || /ِ$/.test(s) || /(ِي|ُوا|ُواْ|نِي|نَا|هَا|هُ|هُمْ|كَ|كِ|كُمْ)$/.test(s) || /^(هَيَّا|تَفَضَّل|تَعَالَ)/.test(s);
+      };
+      const isImpTok = (t, u) => {
+        if (!t) return false;
+        const uBase = u.replace(/(ها|هم|هن|كما|كم|كن|ني|نا|ه|ك)$/, "");
+        const okLex = SETS.imperative.has(u) || (uBase !== u && SETS.imperative.has(uBase) && (/^ا/.test(t) || /ْ(هَا|هُ|هُمْ|هُنَّ|كَ|كِ|كُمْ|نِي|نَا)$/.test(t)));
+        return okLex && (u === "كل" ? /ْ$/.test(t) || t === "كل" : true) && impShape(t);
+      };
+      if (isImpTok(raw[0], bs[0] || "") || (b.length > 1 && (first === "يا" || first === "لو") && isImpTok(raw[1], bs[1] || ""))) frames.add("imperative");
     }
     if (any(SETS.ordinal)) frames.add("ordinals");
-    if (bs.some(t => /^(عند|لد)(ي|ك|كم|كن|ه|ها|هم|هن|نا)$/.test(t) || (/^ل(ي|ك|ه|ها|نا|كم|هم)$/.test(t) && b.length <= 6))) frames.add("have");
     {
       // ما at the front is a question only with a ؟ or before a pronoun / demonstrative; otherwise it negates a verb
       const negAt = (t, i) => {
@@ -170,8 +196,13 @@
     // word opening لل- is always the preposition swallowing the article (26 Oct, his own md:23)
     if (bs.some(t => /^لل./.test(t))) frames.add("lam-li");
     const present = raw.some((t, i) => isPresent(t, i));
-    const past = any(SETS.pastVerb) || frames.has("past-tu") || raw.some((t, i) => isPastShape(t, bs[i]));
+    const pastVerbMatch = b.some((t, i) => (SETS.pastVerb.has(t) || SETS.pastVerb.has(bs[i])) && !/[ًٌٍ]$/.test(raw[i]));
+    const past = pastVerbMatch || frames.has("past-tu") || raw.some((t, i) => isPastShape(t, bs[i]));
     if (present || past) frames.add("tenses");
+    if (bs.some(t => /^(عند|لد)(ي|ك|كم|كن|ه|ها|هم|هن|نا)$/.test(t)) ||
+      (!present && !past && !frames.has("imperative") && b.length <= 6 && bs.some(t => /^ل(ي|ك|ه|ها|نا|كم|هم)$/.test(t)))) {
+      frames.add("have");
+    }
 
     // ---- looser reads: exercised, never explained from here ----
     if (any(SETS.connector) || raw.some((t, i) => i > 0 && /^(فَ|وَ)/.test(t) && (isPresent(t.slice(2), i) || SETS.pastVerb.has(bs[i])))) frames.add("connectors");
@@ -189,7 +220,7 @@
     if (raw.some((t, i) => /(ُونَ|ِينَ|َاتٌ|َاتٍ|َاتِ|َاتُ)$/.test(t) && t.length > 5 && !SETS.alladhina.has(b[i]))) frames.add("plurals");
     if (bs.some(t => /^(ثلاث|اربع|خمس|ست|سبع|ثماني|تسع|عشر)(ة)?$/.test(t))) frames.add("plurals");
     // who-acts: a we/they verb form
-    if (raw.some((t, i) => (/^(وَ|فَ)?نَ/.test(t) && isPresent(t, i)) || /ُوا$/.test(t) || (/ُونَ$/.test(t) && isPresent(t, i)))) frames.add("who-acts");
+    if (raw.some((t, i) => (/^(وَ|فَ)?نَ/.test(t) && isPresent(t, i)) || /ُوا$/.test(t.replace(/ّ/g, "")) || (/ُونَ$/.test(t.replace(/ّ/g, "")) && isPresent(t, i)))) frames.add("who-acts");
     // gender: an adjective agreeing in ة right after a feminine noun
     if (raw.some((t, i) => /ة[ً-ْ]*$/.test(t) && raw[i + 1] && /ة[ً-ْ]*$/.test(raw[i + 1]) && !SETS.particles.has(b[i + 1]))) frames.add("gender");
     // verbless sentence = nominal (two or more content words and no verb at all)

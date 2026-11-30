@@ -336,7 +336,7 @@
 
   let _refreshQueued = false;
   function refreshDots(rootEl) {
-    if (typeof document === "undefined" || !document.querySelectorAll) return;
+    if (typeof document === "undefined" || !document || !document.querySelectorAll) return;
     const scope = rootEl || document;
     const nodes = scope.querySelectorAll(".m-dot[data-mkey]");
     const now = Date.now();

@@ -15,8 +15,8 @@
   </script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
   <title>Sentences — Arabic</title>
-  <link rel="stylesheet" href="css/fonts.css?v=mx2wkws1">
-  <link rel="stylesheet" href="css/style.css?v=mx2wkws1">
+  <link rel="stylesheet" href="css/fonts.css?v=mx33ihl6">
+  <link rel="stylesheet" href="css/style.css?v=mx33ihl6">
   <style>
     .s-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border-strong); padding-bottom: 5px; }
     .s-header h1 { border-bottom: 0; padding-bottom: 0; margin: 0; }
@@ -131,16 +131,16 @@
   </div>
 </main>
 
-<script src="js/progress-model.js?v=mx2wkws1"></script>
-<script src="js/curriculum.js?v=mx2wkws1"></script>
-<script src="js/srs.js?v=mx2wkws1"></script>
-<script src="js/frames.js?v=mx2wkws1"></script>
-<script src="js/practice.js?v=mx2wkws1"></script>
-<script src="js/lesson-cards.js?v=mx2wkws1"></script>
-<script src="js/app.js?v=mx2wkws1"></script>
-<script src="js/tracker.js?v=mx2wkws1"></script>
-<script src="js/plan.js?v=mx2wkws1"></script>
-<script src="js/account.js?v=mx2wkws1"></script>
+<script src="js/progress-model.js?v=mx33ihl6"></script>
+<script src="js/curriculum.js?v=mx33ihl6"></script>
+<script src="js/srs.js?v=mx33ihl6"></script>
+<script src="js/frames.js?v=mx33ihl6"></script>
+<script src="js/practice.js?v=mx33ihl6"></script>
+<script src="js/lesson-cards.js?v=mx33ihl6"></script>
+<script src="js/app.js?v=mx33ihl6"></script>
+<script src="js/tracker.js?v=mx33ihl6"></script>
+<script src="js/plan.js?v=mx33ihl6"></script>
+<script src="js/account.js?v=mx33ihl6"></script>
 <script>
 renderNav("sentences");
 trackPage("sentences");
@@ -209,19 +209,37 @@ let allTblTrVisible = false;
       if (typeof Practice.buildGrammarMap === "function") GRAMMAR_MAP = Practice.buildGrammarMap(GRAMMAR_PATTERNS);
     }
 
+    const normVocs = new Map();
+    const trackNorm = ar => {
+      const raw = normalizeAr(ar || "");
+      const bare = raw === "الله" ? raw : raw.replace(/^ال/, "");
+      const vk = typeof vocKey === "function" ? vocKey(ar) : bare;
+      if (!bare || !vk) return;
+      if (!normVocs.has(bare)) normVocs.set(bare, new Set());
+      normVocs.get(bare).add(vk);
+    };
+    (clsRes.classes || []).forEach(c => (c.vocabulary || []).forEach(v => trackNorm(v.ar)));
+    (qCoreRes.words || []).forEach(w => trackNorm(w.ar));
+    (evRes.groups || []).forEach(g => (g.members || []).forEach(m => trackNorm(m.ar)));
+    (famRes.families || []).forEach(f => (f.members || []).forEach(m => trackNorm(m.ar)));
+    const ambigNorms = new Set([...normVocs.entries()].filter(([, s]) => s.size > 1).map(([b]) => b));
+
     const wkMap = {};
+    const vocMap = {};
     const regW = (k, ar, en) => {
       if (!k || !ar) return;
       const n = normalizeAr(ar);
       if (en && !WORD_GLOSS_BY_NORM.has(n)) WORD_GLOSS_BY_NORM.set(n, en);
-      const bare = n.replace(/^ال/, "");
-      if (bare && !wkMap[bare]) wkMap[bare] = k;
+      const bare = n === "الله" ? n : n.replace(/^ال/, "");
+      if (bare && !ambigNorms.has(bare) && !wkMap[bare]) wkMap[bare] = k;
+      const vk = typeof vocKey === "function" ? vocKey(ar) : "";
+      if (vk && !vocMap[vk]) vocMap[vk] = k;
     };
     (clsRes.classes || []).forEach(c => (c.vocabulary || []).forEach(v => regW(v.key, v.ar, v.en)));
     (qCoreRes.words || []).forEach((w, i) => regW(`qc:${i}`, w.ar, w.en));
     (evRes.groups || []).forEach(g => (g.members || []).forEach((m, i) => regW(`ev-${g.id}:${i}`, m.ar, m.en)));
     (famRes.families || []).forEach(f => (f.members || []).forEach((m, i) => regW(`fam-${f.id}:${i}`, m.ar, m.en)));
-    if (typeof registerWordKeys === "function") registerWordKeys(wkMap);
+    if (typeof registerWordKeys === "function") registerWordKeys(wkMap, vocMap, ambigNorms);
 
     const seen = new Set();
     const add = (key, ar, en, tr, hint, words, src, track, note, extra) => {
@@ -562,7 +580,7 @@ function rateMasterSentence(key, g) {
   if (s && window.Practice && typeof Practice.syncVerdict === "function") {
     const res = Practice.syncVerdict({
       item: s, key, grade: g, srsApi: SRS, getSrs, store, logEvent, normalizeAr,
-      wordKeyFor: ar => (typeof _wordKeyFor === "function" && ar) ? _wordKeyFor(normalizeAr(ar).replace(/^ال/, "")) : null,
+      wordKeyFor: ar => (typeof pageWordKey === "function" && ar) ? pageWordKey(ar) : ((typeof _wordKeyFor === "function" && ar) ? _wordKeyFor((n => n === "الله" ? n : n.replace(/^ال/, ""))(normalizeAr(ar))) : null),
       chapters: CHAPTERS_LIST, via: "master-bank"
     });
     nc = res ? res.nc : SRS.rate(key, g);

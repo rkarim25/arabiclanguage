@@ -1296,8 +1296,8 @@
         {
           "rung": 3,
           "en": "Around the table are many chairs for the guests.",
-          "ar": "عَلَى المَائِدَةِ كَرَاسِي كَثِيرَةٌ لِلضُّيُوفِ.",
-          "tr": "ʿalā l-māʾidati karāsī kathīratun li-ḍ-ḍuyūf",
+          "ar": "حَوْلَ المَائِدَةِ كَرَاسِي كَثِيرَةٌ لِلضُّيُوفِ.",
+          "tr": "ḥawla l-māʾidati karāsī kathīratun li-ḍ-ḍuyūf",
           "swap": "+ for the guests"
         }
       ],
@@ -2095,8 +2095,8 @@
         {
           "rung": 1,
           "en": "Today is Monday.",
-          "ar": "اليَوْمَ هُوَ يَوْمُ الاثْنَيْنِ.",
-          "tr": "al-yawma huwa yawmu l-ithnayn",
+          "ar": "اليَوْمُ هُوَ يَوْمُ الاثْنَيْنِ.",
+          "tr": "al-yawmu huwa yawmu l-ithnayn",
           "swap": "Friday → Monday"
         },
         {
@@ -2109,8 +2109,8 @@
         {
           "rung": 3,
           "en": "Today is Friday, and we pray in the mosque.",
-          "ar": "اليَوْمَ يَوْمُ الجُمُعَةِ، وَنُصَلِّي فِي المَسْجِدِ.",
-          "tr": "al-yawma yawmu l-jumuʿah, wa-nuṣallī fī l-masjid",
+          "ar": "اليَوْمُ يَوْمُ الجُمُعَةِ، وَنُصَلِّي فِي المَسْجِدِ.",
+          "tr": "al-yawmu yawmu l-jumuʿah, wa-nuṣallī fī l-masjid",
           "swap": "+ and we pray"
         }
       ],
@@ -2155,8 +2155,8 @@
         {
           "rung": 3,
           "en": "Tomorrow I have a lesson with the teacher at seven.",
-          "ar": "غَدًا عِنْدِي دَرْسٌ مَعَ الأُسْتَاذِ فِي السَّاعَةِ السَّابِعَةِ.",
-          "tr": "ghadan ʿindī darsun maʿa l-ustādhi fī s-sāʿati s-sābiʿah",
+          "ar": "غَدًا عِنْدِي دَرْسٌ مَعَ الأُسْتَاذِ السَّاعَةَ السَّابِعَةَ.",
+          "tr": "ghadan ʿindī darsun maʿa l-ustādhi s-sāʿata s-sābiʿah",
           "swap": "+ at seven"
         }
       ],
@@ -2224,8 +2224,8 @@
         {
           "rung": 3,
           "en": "In the morning I drink tea, then I go to work.",
-          "ar": "فِي الصَّبَاحِ أَشْرَبُ الشَّايَ ثُمَّ أَذْهَبُ إِلَى العَمَلِ.",
-          "tr": "fī ṣ-ṣabāḥi ashrabu sh-shāya thumma adh-habu ilā l-ʿamal",
+          "ar": "صَبَاحًا أَشْرَبُ الشَّايَ ثُمَّ أَذْهَبُ إِلَى العَمَلِ.",
+          "tr": "ṣabāḥan ashrabu sh-shāya thumma adhhabu ilā l-ʿamal",
           "swap": "+ then I go to work"
         }
       ],
@@ -2316,8 +2316,8 @@
         {
           "rung": 3,
           "en": "See you next week, God willing.",
-          "ar": "إِلَى اللِّقَاءِ فِي الأُسْبُوعِ القَادِمِ إِنْ شَاءَ اللَّهُ.",
-          "tr": "ilā l-liqāʾi fī l-usbūʿi l-qādimi in shāʾa llāh",
+          "ar": "إِلَى اللِّقَاءِ الأُسْبُوعَ القَادِمَ إِنْ شَاءَ اللَّهُ.",
+          "tr": "ilā l-liqāʾi l-usbūʿa l-qādima in shāʾa llāh",
           "swap": "+ God willing"
         }
       ]

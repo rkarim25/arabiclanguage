@@ -974,7 +974,7 @@ const bank = D("sentence-bank.json");
   const weeklySrcNow = fs.readFileSync(path.join(ROOT, "weekly.html"), "utf8");
   const swSrcNow = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
   yes(/max-width:\s*1080px/.test(cssSrcNow) && /--font-serif/.test(cssSrcNow), "Wikipedia Vector 2022 reading measure uses 1080px container and serif article headings");
-  yes(/#ffffff/i.test(cssSrcNow) && /#202122/i.test(cssSrcNow) && /#3366cc/i.test(cssSrcNow) && /setPracticeViewMode/.test(indexSrcNow) && /"ats-practice-view",\s*"read"/.test(indexSrcNow), "Wikipedia reading palette (#ffffff/#202122/#3366cc) and default Read mode on Practice");
+  yes(/#ffffff/i.test(cssSrcNow) && /#202122/i.test(cssSrcNow) && /#3366cc/i.test(cssSrcNow) && /setPracticeViewMode/.test(indexSrcNow) && /store\.get\("ats-practice-view",\s*null\)/.test(indexSrcNow) && /_isSabaProfile\s*\?\s*"read"\s*:\s*"quiz"/.test(indexSrcNow), "Wikipedia reading palette (#ffffff/#202122/#3366cc) with recall-first Quiz default for Reza and Read default for Saba");
   yes(/@media print/.test(weeklySrcNow) && /@page\s*\{\s*size:\s*A4\s+portrait;\s*margin:\s*0/.test(weeklySrcNow) && /wk-print-shell/.test(weeklySrcNow) && /window\.print\(\)/.test(weeklySrcNow) && /#notePen/.test(weeklySrcNow) && /reciteVerse\(/.test(weeklySrcNow) && /LessonCards\.renderBodyHtml/.test(weeklySrcNow), "weekly.html renders personalized printable A4 booklet without browser timestamp headers, keeping Alafasy audio & Lesson Cards");
   yes(/"weekly\.html"/.test(swSrcNow) && /"weekly\.html"/.test(planSrcNow), "weekly.html is precached in sw.js and listed in PLAN_BAR_QUIET");
   yes(/weekly\.html/.test(indexSrcNow) && /weekly\.html/.test(chapsSrcNow) && /weekly\.html/.test(quranSrcNow) && /weekly\.html/.test(teacherSrcNow), "Practice, Chapters, Qur'an and Teacher tabs link to weekly.html");
@@ -1150,6 +1150,120 @@ const bank = D("sentence-bank.json");
     "js/account.js escapes HTML and isolates inline Arabic via enhanceInlineArabic in Coach's Note"
   );
 
+  // M3.2 regression guards: plain-English Coach's Note, prompt hygiene, everyday.json, mnemonics & families
+  let famCheckPromise = Promise.resolve();
+  {
+    const vm = require("vm");
+    const stripFn = appSrcNow.match(/function stripTashkeel\([\s\S]*?\n\}/);
+    const normFn = appSrcNow.match(/function normalizeAr\([\s\S]*?\n\}/);
+    const mnemFn = appSrcNow.match(/function mnemFor\(ar\)[\s\S]*?\n\}/);
+    const famLoadFn = appSrcNow.match(/function loadFamIdx\(\)[\s\S]*?\n\}/);
+    const famLookupFn = appSrcNow.match(/function famLookup\(word\)[\s\S]*?\n\}/);
+
+    // 1. tracker.js plain-English nextAction & weakSpots (zero raw keys, zero bucket slugs, HTML stripped)
+    const weakM = trackerSrcNow.match(/const _FRIENDLY_BUCKET =[\s\S]*?^function weakSpots\(limit\)[\s\S]*?\n\}/m);
+    const analyzeM = trackerSrcNow.match(/function analyzeLearnerProgress\(\)[\s\S]*?\n\}/);
+    yes(!!(weakM && analyzeM), "js/tracker.js exposes _friendlyBucket/_friendlyWordLabel, weakSpots() and analyzeLearnerProgress()");
+    if (weakM && analyzeM) {
+      const makeCtx = (logRows) => {
+        const ctx = {
+          LOG_KEY: "ats-log",
+          store: { get: (k, d) => (k === "ats-log" ? logRows : d) },
+          getSrs: () => ({})
+        };
+        vm.runInNewContext(`${weakM[0]}\n${analyzeM[0]}\nthis.weakSpots = weakSpots; this.analyzeLearnerProgress = analyzeLearnerProgress;`, ctx);
+        return ctx;
+      };
+      const now = Date.now();
+      const c1 = makeCtx([{ e: "vocab-rate", key: "ev-time:0", ar: "الآنَ", bucket: "weak", t: now }]);
+      const r1 = c1.analyzeLearnerProgress();
+      yes(r1.nextAction.includes("الآنَ") && !/ev-time:0|\bweak\b|\blearning\b/i.test(r1.nextAction),
+        "tracker.js nextAction renders Arabic word from Practice shape (ar) in plain English without key or bucket slug");
+
+      const c2 = makeCtx([{ e: "vocab-rate", key: "ev-time:0", bucket: "learning", t: now }]);
+      const r2 = c2.analyzeLearnerProgress();
+      const w2 = c2.weakSpots(5);
+      yes(!/ev-time:0|\bweak\b|\blearning\b/i.test(r2.nextAction) && !w2.some(([, v]) => /ev-time:0|\bweak\b|\blearning\b/i.test(v && v.label || "")),
+        "tracker.js never falls back to raw SRS key when wordAr/ar is missing");
+
+      const c3 = makeCtx([{ e: "test-item", ok: false, question: "<b class='arabic'>مَا اسْمُكَ؟</b>", t: now }]);
+      const r3 = c3.analyzeLearnerProgress();
+      yes(r3.nextAction.includes("مَا اسْمُكَ؟") && !/<[^>]+>/.test(r3.nextAction),
+        "tracker.js strips HTML tags from test-item question in nextAction");
+    }
+
+    // 2. Emitters & Tutor Prompt Hygiene
+    yes(/function rateMasterWord\([\s\S]*?wordAr:/.test(wordsSrcNow) &&
+      /function rateCoreQuranWord\([\s\S]*?bucket:[\s\S]*?wordAr:/.test(quranSrcNow),
+      "words.html rateMasterWord emits wordAr and quran.html rateCoreQuranWord emits bucket + wordAr");
+    const chapPromptM = chapSrcNow.match(/function buildChapterAiPrompt\(chap\)[\s\S]*?\n\}/);
+    const classPromptM = classSrcNow.match(/function buildClassAiPrompt\(cls\)[\s\S]*?\n\}/);
+    const dossierM = appSrcNow.match(/function generateLearnerDossierMarkdown\(currentContext\)[\s\S]*?\n\}/);
+    const staleOrKeyRe = /Prompt YY|29 Nov|Comeback Batch|\b(?:gt|qc|ev|ph|cls|lc|s:vb|md):[a-z0-9_-]+/i;
+    yes(!!(chapPromptM && classPromptM && dossierM) &&
+      !staleOrKeyRe.test(chapPromptM[0]) && !staleOrKeyRe.test(classPromptM[0]) && !staleOrKeyRe.test(dossierM[0]),
+      "buildChapterAiPrompt, buildClassAiPrompt & generateLearnerDossierMarkdown contain zero stale dates, Prompt YY, or raw SRS keys");
+
+    // 3. everyday.json & EVERYDAY_LIST
+    const evData = D("everyday.json");
+    const timeGrp = (evData.groups || []).find(g => g.id === "time");
+    yes(!!(timeGrp && timeGrp.members[0] && timeGrp.members[0].ar === "الآنَ"),
+      "everyday.json ev-time:0 carries full fatḥah tashkeel (الآنَ)");
+    const evListM = appSrcNow.match(/const EVERYDAY_LIST = \[[\s\S]*?\];/);
+    yes(!!evListM && (evData.groups || []).every(g => new RegExp(`id:\\s*"${g.id}"`).test(evListM[0])),
+      "js/app.js EVERYDAY_LIST covers all 31 groups in data/everyday.json (including numbers-big & duas)");
+    const normEv = s => String(s).replace(/[ً-ٰـۖ-ۭ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/[^؀-ۿ\s]/g, "").replace(/\s+/g, " ").trim();
+    const seenEn = new Map();
+    let dupEn = null;
+    (evData.groups || []).forEach(g => (g.members || []).forEach(m => {
+      const k = String(m.en || "").trim().toLowerCase();
+      const n = normEv(m.ar);
+      if (seenEn.has(k) && seenEn.get(k) !== n) dupEn = `${k}: ${seenEn.get(k)} vs ${n}`;
+      seenEn.set(k, n);
+    }));
+    yes(!dupEn, `no two distinct Arabic words in everyday.json share an identical EN gloss${dupEn ? " (" + dupEn + ")" : ""}`);
+
+    // 4. mnemonics.json & mnemFor (100% quran-core coverage + homograph isolation)
+    const mnemData = D("mnemonics.json");
+    const qCoreData = D("quran-core.json");
+    yes(!!(stripFn && normFn && mnemFn), "js/app.js exposes stripTashkeel, normalizeAr & mnemFor");
+    if (stripFn && normFn && mnemFn) {
+      const mCtx = { MNEM: mnemData };
+      vm.runInNewContext(`${stripFn[0]}\n${normFn[0]}\n${mnemFn[0]}\nthis.mnemFor = mnemFor;`, mCtx);
+      const uncovered = (qCoreData.words || []).filter(w => !mCtx.mnemFor(w.ar));
+      yes(uncovered.length === 0, `mnemFor covers 151/151 quran-core.json words (${uncovered.length} uncovered)`);
+      yes(mCtx.mnemFor("مِنْ") !== mCtx.mnemFor("مَنْ") && mCtx.mnemFor("أَنْ") !== mCtx.mnemFor("إِنَّ"),
+        "mnemFor keeps vocalized homograph pairs (مِنْ/مَنْ, أَنْ/إِنَّ) distinct");
+    }
+
+    // 5. families.json & famLookup (schema integrity + >= 6 root links per chapter 1..10)
+    const famData = D("families.json");
+    const famsOk = (famData.families || []).every(f =>
+      f.id && f.root && f.rootTr && f.theme && Array.isArray(f.members) && f.members.length > 0 &&
+      f.members.every(m => m.ar && m.tr && m.en) && !(Array.isArray(f.quran) && f.quran.length === 0)
+    );
+    yes(famsOk, `all ${(famData.families || []).length} root families have valid metadata, members & non-empty quran arrays`);
+    if (stripFn && normFn && famLoadFn && famLookupFn) {
+      const fCtx = {
+        fetch: () => Promise.resolve({ json: () => Promise.resolve(famData) })
+      };
+      vm.runInNewContext(`${stripFn[0]}\n${normFn[0]}\nlet _famIdx = null, _famIdxLoading = null, _famList = [];\n${famLoadFn[0]}\n${famLookupFn[0]}\nthis.loadFamIdx = loadFamIdx; this.famLookup = famLookup;`, fCtx);
+      famCheckPromise = fCtx.loadFamIdx().then(() => {
+        const chaps = D("chapters.json").chapters || [];
+        const counts = chaps.map(c => {
+          const ids = new Set();
+          (c.sentences || []).forEach(s => (s.words || []).forEach(w => {
+            const f = fCtx.famLookup(w[0]);
+            if (f) ids.add(f.id);
+          }));
+          return { num: c.num, n: ids.size };
+        });
+        const low = counts.filter(x => x.n < 6);
+        yes(low.length === 0, `every chapter 1..10 reaches >= 6 root family links (${counts.map(x => `Ch${x.num}:${x.n}`).join(", ")})`);
+      });
+    }
+  }
+
   const autoSyncBlockMatch = trackerSrcNow.match(/let _syncing =[\s\S]*?\n\}/);
   yes(!!autoSyncBlockMatch, "js/tracker.js exposes autoSync queue block");
   if (autoSyncBlockMatch) {
@@ -1170,7 +1284,7 @@ const bank = D("sentence-bank.json");
     const p2 = testAutoSync(true);
     releaseFirst();
     yes(typeof p2.then === "function", "js/tracker.js autoSync(true) returns a promise when queued behind an active sync");
-    Promise.all([p1, p2]).then(([r1, r2]) => {
+    Promise.all([p1, p2, famCheckPromise]).then(([r1, r2]) => {
       if (!r1 || !r2 || syncCalls !== 2) {
         console.error(`  ✗ autoSync(true) queued follow-up failed: r1=${r1}, r2=${r2}, syncCalls=${syncCalls}`);
         process.exit(1);
@@ -1183,7 +1297,9 @@ const bank = D("sentence-bank.json");
       process.exit(1);
     });
   } else {
-    console.log(fails ? `\n${fails} FAILED` : "\nALL TESTS PASS");
-    process.exit(fails ? 1 : 0);
+    famCheckPromise.then(() => {
+      console.log(fails ? `\n${fails} FAILED` : "\nALL TESTS PASS");
+      process.exit(fails ? 1 : 0);
+    });
   }
 }

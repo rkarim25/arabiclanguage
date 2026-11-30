@@ -43,7 +43,7 @@ for (const [cid, sents] of Object.entries(drills)) {
       if (!d.ar || !d.en || !d.tr || !d.swap) bad.push(`${tag}: missing ar/en/tr/swap`);
       if (d.ar && !/[ً-ْ]/.test(d.ar)) bad.push(`${tag}: no tashkeel`);
       const words = String(d.ar || "").replace(/[.،؟!]/g, "").split(/\s+/).filter(Boolean);
-      if (words.length > 8) bad.push(`${tag}: ${words.length} words (max 8)`);
+      if (words.length > 7) bad.push(`${tag}: ${words.length} words (max 7)`);
       if (d.ar === ch.sentences[i].ar) bad.push(`${tag}: identical to the base sentence`);
       const k = normalizeAr(d.ar || "");
       if (seenAr.has(k)) bad.push(`${tag}: duplicate of ${seenAr.get(k)}`); else seenAr.set(k, tag);

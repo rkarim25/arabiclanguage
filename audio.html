@@ -8,8 +8,8 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>Audio Coach — Arabic</title>
-  <link rel="stylesheet" href="css/fonts.css?v=mx2wkws1">
-  <link rel="stylesheet" href="css/style.css?v=mx2wkws1">
+  <link rel="stylesheet" href="css/fonts.css?v=mx33ihl6">
+  <link rel="stylesheet" href="css/style.css?v=mx33ihl6">
   <style>
     .ac-stage {
       text-align: center; padding: 26px 16px 30px; border-radius: 18px;
@@ -52,15 +52,15 @@
   <div id="content">Loading…</div>
 </main>
 
-<script src="js/srs.js?v=mx2wkws1"></script>
-<script src="js/frames.js?v=mx2wkws1"></script>
-<script src="js/freetry.js?v=mx2wkws1"></script>
-<script src="js/practice.js?v=mx2wkws1"></script>
-<script src="js/lesson-cards.js?v=mx2wkws1"></script>
-<script src="js/app.js?v=mx2wkws1"></script>
-<script src="js/tracker.js?v=mx2wkws1"></script>
-<script src="js/plan.js?v=mx2wkws1"></script>
-<script src="js/account.js?v=mx2wkws1"></script>
+<script src="js/srs.js?v=mx33ihl6"></script>
+<script src="js/frames.js?v=mx33ihl6"></script>
+<script src="js/freetry.js?v=mx33ihl6"></script>
+<script src="js/practice.js?v=mx33ihl6"></script>
+<script src="js/lesson-cards.js?v=mx33ihl6"></script>
+<script src="js/app.js?v=mx33ihl6"></script>
+<script src="js/tracker.js?v=mx33ihl6"></script>
+<script src="js/plan.js?v=mx33ihl6"></script>
+<script src="js/account.js?v=mx33ihl6"></script>
 <script>
 renderNav("audio");
 trackPage("audio");
@@ -136,27 +136,49 @@ async function buildSentences() {
       const pWords = [];
       const seenWNorm = new Set();
       const wkMap = {};
+      const vocMap = {};
+      const normVocs = new Map();
+      const trackNorm = ar => {
+        const raw = normalizeAr(ar || "");
+        const bare = raw === "الله" ? raw : raw.replace(/^ال/, "");
+        const vk = typeof vocKey === "function" ? vocKey(ar) : bare;
+        if (!bare || !vk) return;
+        if (!normVocs.has(bare)) normVocs.set(bare, new Set());
+        normVocs.get(bare).add(vk);
+      };
+      (clsRes.classes || []).forEach(c => (c.vocabulary || []).forEach(v => trackNorm(v.ar)));
+      (qcRes.words || []).forEach(w => trackNorm(w.ar));
+      (evRes.groups || []).forEach(g => (g.members || []).forEach(m => trackNorm(m.ar)));
+      (famRes.families || []).forEach(f => (f.members || []).forEach(m => trackNorm(m.ar)));
+      const ambigNorms = new Set([...normVocs.entries()].filter(([, s]) => s.size > 1).map(([b]) => b));
+
       const qcRankByNorm = new Map();
+      const qcRankByVoc = new Map();
       (qcRes.words || []).forEach((w, i) => {
+        const vk = typeof vocKey === "function" ? vocKey(w.ar) : "";
+        if (vk && !qcRankByVoc.has(vk)) qcRankByVoc.set(vk, { qcRank: i, qcFreq: w.n || 0 });
         const n = normalizeAr(w.ar);
-        if (n && !qcRankByNorm.has(n)) qcRankByNorm.set(n, { qcRank: i, qcFreq: w.n || 0 });
-        const bare = n.replace(/^ال/, "");
-        if (bare && !qcRankByNorm.has(bare)) qcRankByNorm.set(bare, { qcRank: i, qcFreq: w.n || 0 });
+        if (n && !ambigNorms.has(n) && !qcRankByNorm.has(n)) qcRankByNorm.set(n, { qcRank: i, qcFreq: w.n || 0 });
+        const bare = n === "الله" ? n : n.replace(/^ال/, "");
+        if (bare && !ambigNorms.has(bare) && !qcRankByNorm.has(bare)) qcRankByNorm.set(bare, { qcRank: i, qcFreq: w.n || 0 });
       });
       const addPW = (k, ar, en, tr, src, extra) => {
         if (!k || !ar || !en) return;
-        const n = normalizeAr(ar).replace(/^ال/, "");
-        if (n && !wkMap[n]) wkMap[n] = k;
-        if (seenWNorm.has(n)) return;
-        seenWNorm.add(n);
-        const qcMeta = qcRankByNorm.get(n) || {};
+        const rawN = normalizeAr(ar);
+        const n = rawN === "الله" ? rawN : rawN.replace(/^ال/, "");
+        const vk = typeof vocKey === "function" ? vocKey(ar) : n;
+        if (n && !ambigNorms.has(n) && !wkMap[n]) wkMap[n] = k;
+        if (vk && !vocMap[vk]) vocMap[vk] = k;
+        if (seenWNorm.has(vk)) return;
+        seenWNorm.add(vk);
+        const qcMeta = (vk && qcRankByVoc.get(vk)) || (!ambigNorms.has(n) && qcRankByNorm.get(n)) || {};
         pWords.push(Object.assign({ key: k, ar, en, tr: tr || "", src }, qcMeta, extra || {}));
       };
       (clsRes.classes || []).forEach(c => (c.vocabulary || []).forEach(v => addPW(v.key, v.ar, v.en, v.tr, "teacher")));
       (qcRes.words || []).forEach((w, i) => addPW("qc:" + i, w.ar, w.en, w.tr, "quran", { qcRank: i, qcFreq: w.n || 0 }));
       (evRes.groups || []).forEach(g => (g.members || []).forEach((m, i) => addPW("ev-" + g.id + ":" + i, m.ar, m.en, m.tr, "everyday")));
       (famRes.families || []).forEach(f => (f.members || []).forEach((m, i) => addPW("fam-" + f.id + ":" + i, m.ar, m.en, "", "root")));
-      if (typeof registerWordKeys === "function" && Object.keys(wkMap).length) registerWordKeys(wkMap);
+      if (typeof registerWordKeys === "function" && (Object.keys(wkMap).length || Object.keys(vocMap).length)) registerWordKeys(wkMap, vocMap, ambigNorms);
 
       const fem = typeof planProfile === "function" && planProfile().gender === "f";
       const mine = (md.sentences || []).filter(s => s.who === "me").map(s0 => (fem && s0.arf ? Object.assign({}, s0, { ar: s0.arf, tr: s0.trf || s0.tr, en: s0.enf || s0.en }) : s0)).map(s => ({ key: s.id, ar: s.ar, en: s.en, tr: s.tr || "", words: s.ar.replace(/[.،؟!]/g, "").split(/\s+/).filter(Boolean).map(w => [w, ""]), src: "myday", track: "everyday", use: 3,
@@ -166,7 +188,7 @@ async function buildSentences() {
         chapSents.push({ key: "chap:" + c.num + ":" + idx, ar: cs.ar, en: cs.en, tr: cs.tr || "", words: cs.words || [], src: "chapters", track: "everyday", pattern: cs.pattern || null, frames: cs.frames || [] });
       }));
       const quranSents = (bank.sentences || []).filter(s => s.track === "quran").map(s => ({
-        key: s.key || s.id, ar: s.ar, en: s.en, tr: s.tr || "", ref: s.ref || null, surah: s.surah || null, wordKeys: s.wordKeys || [], track: "quran", src: "quran"
+        key: s.key || s.id, ar: s.ar, en: s.en, enShort: s.enShort || null, tr: s.tr || "", ref: s.ref || null, surah: s.surah || null, wordKeys: s.wordKeys || [], track: "quran", src: "quran"
       }));
       const everyday = chapSents.concat((bank.sentences || []).filter(s => s.track !== "quran").map(s => Object.assign({}, s, { wk: (s.words || []).map(w => Array.isArray(w) ? [] : (w.keys && w.keys.length ? w.keys : (w.key ? [w.key] : []))) })));
       COMMUTE_DATA = {
@@ -178,7 +200,7 @@ async function buildSentences() {
       const script = new Set((typeof planScript === "function" ? planScript() : []).map(x => String(x.en).trim().toLowerCase()));
       const hw = store.get("ats-homework", null);
       const ctx = { now: Date.now(), srs: getSrs(), log: store.get("ats-log", []), freq: fq, homework: new Set((hw && hw.keys) || []), size: 14, relaxFrom: 4,
-        boost: key => (/^chap:/.test(key) ? 2.5 : /^md:/.test(key) ? 2 : 0), wordKeyFor: ar => (typeof _wordKeyFor === "function" && ar) ? _wordKeyFor(normalizeAr(ar).replace(/^ال/, "")) : null };
+        boost: key => (/^chap:/.test(key) ? 2.5 : /^md:/.test(key) ? 2 : 0), wordKeyFor: ar => (typeof pageWordKey === "function" && ar) ? pageWordKey(ar) : ((typeof _wordKeyFor === "function" && ar) ? _wordKeyFor((n => n === "الله" ? n : n.replace(/^ال/, ""))(normalizeAr(ar))) : null) };
       const plan = FreeTry.plan(mine.concat(everyday), ctx);
       // the script he has already proved comes back first — the commute is where it settles by ear
       const proven = mine.concat(everyday).filter(s => script.has(String(s.en).trim().toLowerCase())).slice(0, 6);
@@ -384,7 +406,7 @@ function gradeWord(ok) {
     Practice.syncVerdict({
       item: { key: S.current.key, kind: "word", ar: S.current.v.ar, en: S.current.v.en, wordSrc: "commute" },
       key: S.current.key, grade: ok ? "yes" : "no", srsApi: SRS, getSrs, store, logEvent, normalizeAr,
-      wordKeyFor: ar => (typeof _wordKeyFor === "function" && ar) ? _wordKeyFor(normalizeAr(ar).replace(/^ال/, "")) : null,
+      wordKeyFor: ar => (typeof pageWordKey === "function" && ar) ? pageWordKey(ar) : ((typeof _wordKeyFor === "function" && ar) ? _wordKeyFor((n => n === "الله" ? n : n.replace(/^ال/, ""))(normalizeAr(ar))) : null),
       chapters: COMMUTE_DATA.chapters, via: "commute"
     });
   } else {
@@ -422,12 +444,25 @@ function gradeSent(g) {
     if (window.Practice && typeof Practice.syncVerdict === "function") {
       Practice.syncVerdict({
         item: s, key, grade: g, srsApi: SRS, getSrs, store, logEvent, normalizeAr,
-        wordKeyFor: ar => (typeof _wordKeyFor === "function" && ar) ? _wordKeyFor(normalizeAr(ar).replace(/^ال/, "")) : null,
+        wordKeyFor: ar => (typeof pageWordKey === "function" && ar) ? pageWordKey(ar) : ((typeof _wordKeyFor === "function" && ar) ? _wordKeyFor((n => n === "الله" ? n : n.replace(/^ال/, ""))(normalizeAr(ar))) : null),
         chapters: COMMUTE_DATA.chapters, via: "commute"
       });
     } else {
       const nc = (typeof SRS === "object" && SRS && SRS.rate) ? SRS.rate(key, g) : { s: 0, box: 0 };
       logEvent({ e: "sentence-rate", key, bucket: (SRS.LEGACY_BUCKET && SRS.LEGACY_BUCKET[g]) || g, g, s: nc.s, box: nc.box, ar: s.ar, en: s.en, src: "commute" });
+    }
+    if (g !== "retire" && (s.kind === "quran" || s.track === "quran" || /^s:q/.test(key))) {
+      const ok = g === "yes" || g === "solid";
+      const srsNow = typeof getSrs === "function" ? getSrs() : {};
+      logEvent({ e: "alisten-grade", key, ok, src: "commute-quran" });
+      const rawQw = Array.isArray(s.wordKeys) && s.wordKeys.length
+        ? s.wordKeys
+        : (Array.isArray(s.wk) ? s.wk.flat() : []);
+      [...new Set(rawQw.filter(wk => /^qw:/.test(wk)))].forEach(wk => {
+        if (ok || (srsNow[wk] && srsNow[wk].u)) {
+          logEvent({ e: "alisten-grade", key: wk, ok, src: "commute-quran" });
+        }
+      });
     }
     autoSync();
     const n = document.getElementById("acNote");
@@ -657,7 +692,7 @@ async function prefetchQueue(q) {
   const addT = t => { const f = t && _audioFileFor(t); if (f && !f.real) urls.add(f.src); };
   addT("Commute session. Hands free. Say each one back in the gap.");
   addT("That's your commute session done. Every word counted. Well done.");
-  q.forEach(it => { if (it.kind === "word") { addT(it.c.v.ar); addT(it.c.v.en); } else if (it.s) { addT(it.s.ar); addT(it.s.en); } });
+  q.forEach(it => { if (it.kind === "word") { addT(it.c.v.ar); addT(it.c.v.en); } else if (it.s) { addT(it.s.ar); addT(it.s.enShort || it.s.en); } });
   const list = [...urls];
   for (let i = 0; i < list.length; i += 6) {
     if (!S || S.stop) break;
@@ -733,7 +768,8 @@ async function ruleRound(rule) {
 /* Qur'an by Ear round: Mishary Rashid Alafasy recitation → 4s meaning gap → English → Alafasy again */
 async function quranRound(sent) {
   if (!S || !sent) return;
-  setWord({ ar: sent.ar, en: sent.en, tr: "" }, false);
+  const earEn = sent.enShort || sent.en;
+  setWord({ ar: sent.ar, en: earEn, tr: "" }, false);
   setStatus("🕌 Qur'an by ear" + (sent.ref ? " (" + sent.ref + ")" : "") + " — listen");
   document.getElementById("acNote").textContent = "Mishary Rashid Alafasy — recognise the meaning";
   await beat(() => reciteP(sent.ref, sent.ar));
@@ -741,14 +777,14 @@ async function quranRound(sent) {
   setStatus("…what is Allah saying here?");
   await beat(() => gapP(5));
   if (guard()) return;
-  setStatus("Meaning:"); setWord({ ar: sent.ar, en: sent.en, tr: "" }, true);
+  setStatus("Meaning:"); setWord({ ar: sent.ar, en: earEn, tr: "" }, true);
   document.getElementById("acNote").textContent = "";
-  await beat(() => speakP(sent.en, 1));
+  await beat(() => speakP(earEn, 1));
   if (guard()) return;
   await beat(() => reciteP(sent.ref, sent.ar));
   if (S && !S.paused && !S.skip) {
     S.sents++; S.itemDone = true; setCounter();
-    logEvent({ e: "alisten-sent", kind: "quran", key: sent.key || null, en: sent.en });
+    logEvent({ e: "alisten-sent", kind: "quran", key: sent.key || null, en: earEn });
   }
 }
 /* the morning method by ear: Teach-first if unseen; else English → produce it in the gap → the model, twice */

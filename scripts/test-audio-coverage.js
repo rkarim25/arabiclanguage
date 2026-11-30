@@ -74,5 +74,44 @@ for (const lang of ["ar", "en"])
 gone.length ? fail(`${gone.length} manifest entries point at a missing file: ${gone.slice(0, 3).join(", ")}`)
             : ok(`all ${Object.keys(man.ar).length + Object.keys(man.en).length} manifest entries resolve to a real file`);
 
+/* 5 — Qur'an WBW audio has zero null slots, and every verse en + enShort has an EN clip */
+const verses = D("verses.json");
+const qwa = D("quran-word-audio.json");
+let qwaNulls = 0, qwaTotal = 0;
+const enMissing = [];
+const normEn = s => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+for (const s of verses.surahs || []) {
+  (s.verses || []).forEach((v, vi) => {
+    if (v.en && !man.en[normEn(v.en)]) enMissing.push(`${s.id}:${v.ref} en`);
+    if (v.enShort && !man.en[normEn(v.enShort)]) enMissing.push(`${s.id}:${v.ref} enShort`);
+    (v.words || []).forEach((_, wi) => {
+      qwaTotal++;
+      const slot = qwa.map && qwa.map[s.id] && qwa.map[s.id][vi] && qwa.map[s.id][vi][wi];
+      if (!Array.isArray(slot) || !slot.length) qwaNulls++;
+    });
+  });
+}
+qwaNulls ? fail(`${qwaNulls}/${qwaTotal} Qur'an WBW audio slots are null/empty`)
+         : ok(`all ${qwaTotal} Qur'an WBW audio slots resolve to Mishary Rashid Alafasy wbw clips`);
+enMissing.length ? fail(`${enMissing.length} verses.json en/enShort strings missing EN audio: ${enMissing.slice(0, 4).join(", ")}`)
+                 : ok("every verses.json v.en and v.enShort has a neural EN audio clip");
+
+/* 6 — M3: gen-audio.py reads data/chapters.json and every chapter sentence AR/EN + word gloss has a clip */
+const genAudioPy = fs.readFileSync(path.join(ROOT, "scripts", "gen-audio.py"), "utf8");
+genAudioPy.includes('loadd("chapters.json")') ? ok("gen-audio.py reads data/chapters.json") : fail("gen-audio.py does not read data/chapters.json");
+const chapMiss = [];
+for (const c of (D("chapters.json").chapters || [])) {
+  for (const s of (c.sentences || [])) {
+    if (s.ar && !man.ar[normalizeAr(s.ar)]) chapMiss.push(`${c.id} ar: ${s.ar}`);
+    if (s.en && !man.en[normEn(s.en)]) chapMiss.push(`${c.id} en: ${s.en}`);
+    for (const w of (s.words || [])) {
+      if (w[0] && normalizeAr(w[0]).length >= 2 && !man.ar[normalizeAr(w[0])]) chapMiss.push(`${c.id} w.ar: ${w[0]}`);
+      if (w[1] && !man.en[normEn(w[1])]) chapMiss.push(`${c.id} w.en: ${w[1]}`);
+    }
+  }
+}
+chapMiss.length ? fail(`${chapMiss.length} chapter sentence/word clips missing from audio-manifest.json: ${chapMiss.slice(0, 4).join(" | ")}`)
+                : ok("all 100 chapter sentences and word glosses have AR/EN neural audio clips");
+
 console.log(fails ? `\n${fails} FAILED` : "\nALL TESTS PASS");
 process.exit(fails ? 1 : 0);

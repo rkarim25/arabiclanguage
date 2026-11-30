@@ -268,11 +268,12 @@
     take(() => true, ctx.size, out);
     take(() => true, ctx.size, out, true);     // a short bank must not shrink the batch — the cap yields last
 
+    const gLabel = p => (ctx.grammarMap && ctx.grammarMap[p] && (ctx.grammarMap[p].shortName || ctx.grammarMap[p].name)) || (ctx.grammarNames && ctx.grammarNames[p]) || p;
     const why = r => {
       const p = pat(r);
       if (r.retry) return "missed yesterday — again";
-      if (G.focus && exercises(r, G.focus) && G.profile[G.focus] && !G.profile[G.focus].unseen) return `grammar focus: ${G.focus}${G.profile[G.focus].passRate != null ? ` (you pass ${G.profile[G.focus].passRate}%)` : ""}`;
-      if (G.introduce && exercises(r, G.introduce)) return `new grammar: ${G.introduce}`;
+      if (G.focus && exercises(r, G.focus) && G.profile[G.focus] && !G.profile[G.focus].unseen) return `grammar focus: ${gLabel(G.focus)}${G.profile[G.focus].passRate != null ? ` (you pass ${G.profile[G.focus].passRate}%)` : ""}`;
+      if (G.introduce && exercises(r, G.introduce)) return `new grammar: ${gLabel(G.introduce)}`;
       if (r.hwHit) return "homework word";
       if (r.f.fresh === 1) return "one new word";
       if (r.f.due > 0) return `${r.f.due} word${r.f.due > 1 ? "s" : ""} due for review`;

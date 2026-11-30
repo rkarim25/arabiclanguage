@@ -40,7 +40,7 @@ const D = f => JSON.parse(fs.readFileSync(path.join(ROOT, "data", f), "utf8"));
 
 const verses = D("verses.json"), phrases = D("phrases.json"), core = D("quran-core.json");
 const everyday = D("everyday.json"), families = D("families.json"), sentences = D("sentences.json");
-const prompts = D("prompts.json"), grammar = D("grammar.json");
+const prompts = D("prompts.json"), grammar = D("grammar.json"), chapters = D("chapters.json");
 /* How much of real verb use each person/tense cell accounts for, measured by
    scripts/gen-frequency.js. Variants are ordered by it so he drills what he will
    actually meet — his rule: "i dont want to waste time going over variants which
@@ -66,13 +66,42 @@ const normalizeAr = s => stripTashkeel(s)
   .replace(/[؟،؛.!?,]/g, "")
   .replace(/[^؀-ۿ\s]/g, "")
   .replace(/\s+/g, " ").trim();
+const vocKey = s => String(s || "")
+  .replace(/\u06E1/g, "\u0652")
+  .replace(/[\u0640\u06D6-\u06ED\u0653]/g, "")
+  .replace(/ٱ/g, "ا")
+  .replace(/(^|\s)ال\u0652/g, "$1ال")
+  .replace(/\u064E?\u0670/g, "\u0670")
+  .replace(/\u0621\u064E?\u0627/g, "آ")
+  .replace(/([\u064E-\u0650\u064B-\u064D])\u0651/g, "\u0651$1")
+  .replace(/^([؀-ۿ])\u0651/, "$1")
+  .replace(/[؟،؛.!?,]/g, "")
+  .replace(/\u0652(?=\s|$)/g, "")
+  .replace(/وا\u0652(?=\s|$)/g, "وا")
+  .replace(/\s+/g, " ").trim();
+const nounCaseStem = vk => String(vk || "").split(" ").map(w => {
+  w = w.replace(/[\u064B\u064C\u064D\u064F\u0650]$/g, "");
+  w = w.replace(/ا\u064B$/g, "ا");
+  if (/^ال/.test(w) || /\u0629\u064E$/.test(w)) w = w.replace(/\u064E$/g, "");
+  return w;
+}).join(" ");
+const stripAlStem = st => String(st || "").replace(/^ال([؀-ۿ])\u0651/, "$1").replace(/^ال/, "");
+const cleanTr = s => String(s || "").replace(/\u2011/g, "-").replace(/-{2,}/g, "-");
 
 /* Every existing card, form -> key. Built in the order the site itself would
    prefer: frequency-ranked Qur'an core first, then verse words, then the decks.
    First writer wins, so a word he already meets as qc:3 stays qc:3. */
 const formToKey = new Map();      // form -> the card the site would prefer
 const formToKeys = new Map();     // form -> EVERY card for that form
+const normStems = new Map();      // norm -> Set of distinct vocalized stems (detects homographs)
+const stemToKey = new Map();      // norm|stem -> preferred card
+const stemToKeys = new Map();     // norm|stem -> EVERY card for that exact vocalized stem
+const bareStemToKeys = new Map(); // bareNorm|bareStem -> EVERY non-ال card matching that vocalized stem
+const alBareStemToKeys = new Map(); // bareNorm|bareStem -> EVERY ال-prefixed card matching that bare stem (sun-shadda normalized)
+const verbStems = new Set();      // norm|stem keys whose gloss is a verb (must never strip final fatha to match a noun)
+const nonVerbFathaStems = new Set(); // bareNorm|stem keys for non-verb nouns ending in fatha (e.g. صِرَٰطَ, يَوْمَ, كِتَٰبَ)
 const gloss = new Map();          // form -> best English gloss we know
+const glossVoc = new Map();       // norm|stem -> exact vocalized gloss
 const glossExact = new Map();     // hamza-preserving form -> exact gloss (prevents أَذْهَبْ matching اِذْهَبْ "go!")
 const nounGloss = new Map();      // bare form -> best NOUN gloss (used when الـ proves the word is a noun, e.g. العَمَلِ = "the work", not عَمِلَ "he worked")
 const keepHamza = s => stripTashkeel(s).replace(/[؟،؛.!?,]/g, "").replace(/\s+/g, " ").trim();
@@ -80,15 +109,40 @@ const isVerbGloss = en => /^(he|she|they|i|we|you)\s+/i.test(String(en || "").tr
 const claim = (ar, key, en, tr) => {
   const f = normalizeAr(ar);
   if (!f) return;
+  const st = nounCaseStem(vocKey(ar));
+  if (!normStems.has(f)) normStems.set(f, new Set());
+  if (st) normStems.get(f).add(st);
+  const sk = f + "|" + st;
+  if (!stemToKey.has(sk)) stemToKey.set(sk, key);
+  if (!stemToKeys.has(sk)) stemToKeys.set(sk, []);
+  if (!stemToKeys.get(sk).includes(key)) stemToKeys.get(sk).push(key);
   if (!formToKey.has(f)) formToKey.set(f, key);
   if (!formToKeys.has(f)) formToKeys.set(f, []);
   if (!formToKeys.get(f).includes(key)) formToKeys.get(f).push(key);
-  if (en && !gloss.has(f)) gloss.set(f, { en, tr: tr || "" });
-  const kh = keepHamza(ar);
-  if (en && kh && !glossExact.has(kh)) glossExact.set(kh, { en, tr: tr || "" });
   const bare = f.replace(/^ال/, "");
+  const isAl = bare !== f;
+  if (isVerbGloss(en)) verbStems.add(sk);
+  if (!isAl && st) {
+    const bsk = bare + "|" + st;
+    if (!bareStemToKeys.has(bsk)) bareStemToKeys.set(bsk, []);
+    if (!bareStemToKeys.get(bsk).includes(key)) bareStemToKeys.get(bsk).push(key);
+    if (!isVerbGloss(en) && /\u064E$/.test(st)) {
+      nonVerbFathaStems.add(sk);
+      const bskNoF = bare + "|" + st.replace(/\u064E$/, "");
+      if (!bareStemToKeys.has(bskNoF)) bareStemToKeys.set(bskNoF, []);
+      if (!bareStemToKeys.get(bskNoF).includes(key)) bareStemToKeys.get(bskNoF).push(key);
+    }
+  } else if (isAl && st) {
+    const absk = bare + "|" + stripAlStem(st);
+    if (!alBareStemToKeys.has(absk)) alBareStemToKeys.set(absk, []);
+    if (!alBareStemToKeys.get(absk).includes(key)) alBareStemToKeys.get(absk).push(key);
+  }
+  if (en && !gloss.has(f)) gloss.set(f, { en, tr: cleanTr(tr || "") });
+  if (en && st && !glossVoc.has(sk)) glossVoc.set(sk, { en, tr: cleanTr(tr || "") });
+  const kh = keepHamza(ar);
+  if (en && kh && !glossExact.has(kh)) glossExact.set(kh, { en, tr: cleanTr(tr || "") });
   if (en && bare && !isVerbGloss(en) && !nounGloss.has(bare)) {
-    nounGloss.set(bare, { en: String(en).replace(/^the\s+/i, ""), tr: String(tr || "").replace(/^al-/, "") });
+    nounGloss.set(bare, { en: String(en).replace(/^the\s+/i, ""), tr: cleanTr(String(tr || "").replace(/^al-/, "")) });
   }
 };
 
@@ -108,14 +162,31 @@ STORY_IDS.forEach(sid => (stories[sid].vocab || []).forEach((w, i) => claim(w.ar
 (quranSents.ayahs || []).forEach(a => a.words.forEach((w, i) =>
   claim(w[0], `qs:${a.ref}:${i}`, w[2], w[1])));
 
+const isHomographNorm = f => (normStems.get(f) ? normStems.get(f).size : 0) > 1;
+const allowStripAl = (ar, f, bare) =>
+  bare !== f && bare.length >= 2 && f !== "الله" && f !== "اللهم" && f !== "الان" &&
+  !(f === "الاحد" && /أَحَد/.test(vocKey(ar))) && !/^أ[َُِ]ل/.test(vocKey(ar));
+const allowAddAl = (f, bare) =>
+  bare === f && f.length >= 2 && f !== "الله" && f !== "له" && f !== "ان" && f !== "احد";
+
 /* A word with no card of its own is still a word: give it a form-based key so it
    can be scheduled, counted and reported on like any other. */
 const wordKey = ar => {
   const f = normalizeAr(ar);
   if (!f) return null;
+  const st = nounCaseStem(vocKey(ar));
+  if (isHomographNorm(f)) {
+    const sk = f + "|" + st;
+    if (stemToKey.has(sk)) return stemToKey.get(sk);
+    return `w:${f}:${st}`;
+  }
   if (formToKey.has(f)) return formToKey.get(f);
   const bare = f.replace(/^ال/, "");
-  if (bare !== f && bare.length >= 2 && f !== "الله" && f !== "اللهم" && formToKey.has(bare)) return formToKey.get(bare);
+  const stBare = stripAlStem(st);
+  if (allowStripAl(ar, f, bare)) {
+    const bareKs = bareStemToKeys.get(bare + "|" + stBare);
+    if (bareKs && bareKs.length) return bareKs[0];
+  }
   return `w:${f}`;
 };
 /* THE SAME WORD IS OFTEN CARDED TWICE. ٱللَّهِ is qc:1 in the frequency list and
@@ -129,12 +200,26 @@ const wordKey = ar => {
 const wordKeysAll = ar => {
   const f = normalizeAr(ar);
   if (!f) return [];
-  const direct = formToKeys.get(f) || [];
+  const st = nounCaseStem(vocKey(ar));
+  const sk = f + "|" + st;
+  const direct = isHomographNorm(f)
+    ? (stemToKeys.get(sk) || [])
+    : (formToKeys.get(f) || []);
   const bare = f.replace(/^ال/, "");
-  const bareKeys = (bare !== f && bare.length >= 2 && f !== "الله" && f !== "اللهم" && formToKeys.get(bare)) || [];
-  const withAlKeys = (bare === f && f !== "الله" && formToKeys.get("ال" + f)) || [];
+  const stBare = stripAlStem(st);
+  let bareKeys = [];
+  if (allowStripAl(ar, f, bare)) {
+    bareKeys = bareStemToKeys.get(bare + "|" + stBare) || [];
+  }
+  let withAlKeys = [];
+  if (allowAddAl(f, bare)) {
+    withAlKeys = alBareStemToKeys.get(f + "|" + st) || [];
+    if (nonVerbFathaStems.has(sk) && !verbStems.has(sk)) {
+      withAlKeys = withAlKeys.concat(alBareStemToKeys.get(f + "|" + st.replace(/\u064E$/, "")) || []);
+    }
+  }
   const all = [...new Set([...direct, ...bareKeys, ...withAlKeys])];
-  return all.length ? all : [`w:${f}`];
+  return all.length ? all : [isHomographNorm(f) ? `w:${f}:${st}` : `w:${f}`];
 };
 
 /* Conjugated verb gloss lookup (preserves hamza so أَذْهَبْ "I go" never collides with اِذْهَبْ "go!") */
@@ -178,18 +263,19 @@ const FN_GLOSS = {
 const words = (pairs) => pairs.map(([ar, en, tr]) => {
   const f = normalizeAr(ar);
   const kh = keepHamza(ar);
+  const st = nounCaseStem(vocKey(ar));
   const bare = f.replace(/^ال/, "");
   const khBare = kh.replace(/^ال/, "");
-  const isAl = bare !== f && bare.length >= 2 && f !== "الله" && f !== "اللهم";
-  // Prefer hamza-exact match, then conjugated verb match (fixes أَذْهَبْ vs اِذْهَبْ!), then folded gloss, then الـ-stripped noun, then function-word fallback
-  let known = glossExact.get(kh) || verbGlossExact.get(kh);
-  if (!known) {
+  const isAl = allowStripAl(ar, f, bare);
+  // Prefer vocalized stem match on vowelled tokens, hamza-exact match, then conjugated verb match, then non-homograph folded gloss, then الـ-stripped noun, then function-word fallback
+  let known = (/[ً-ْ]/.test(String(ar)) ? glossVoc.get(f + "|" + st) : null) || glossExact.get(kh) || verbGlossExact.get(kh);
+  if (!known && !isHomographNorm(f)) {
     const cand = gloss.get(f);
     // Do not let an imperative ("go!") gloss a 1st-person أَ/أُ verb!
     if (cand && !(/^أ[َُ]/.test(String(ar).trim()) && /!$/.test(cand.en || ""))) known = cand;
   }
   if (!known && isAl) {
-    const baseG = nounGloss.get(bare) || glossExact.get(khBare) || gloss.get(bare);
+    const baseG = (isHomographNorm(bare) ? glossVoc.get(bare + "|" + st.replace(/^ال/, "")) : null) || nounGloss.get(bare) || glossExact.get(khBare) || (!isHomographNorm(bare) ? gloss.get(bare) : null);
     if (baseG && baseG.en && !isVerbGloss(baseG.en)) {
       known = { en: /^the\s+/i.test(baseG.en) ? baseG.en : "the " + baseG.en, tr: baseG.tr ? "al-" + baseG.tr : "" };
     }
@@ -198,7 +284,7 @@ const words = (pairs) => pairs.map(([ar, en, tr]) => {
   return {
     ar: String(ar).trim(),
     en: en || (known ? known.en : ""),
-    tr: tr || (known ? known.tr : ""),
+    tr: cleanTr(tr || (known ? known.tr : "")),
     key: wordKey(ar),
     keys: wordKeysAll(ar),
     fn: FUNCTION_WORDS.has(f) || undefined,
@@ -293,13 +379,14 @@ verses.surahs.forEach(surah => {
         track: "quran",
         ar,
         en: part0.en,
+        ...(whole && v.enShort ? { enShort: v.enShort } : {}),
         // the whole ayah's meaning always travels with the part, so a clause is
         // never studied without the verse it belongs to
         verseEn: v.en,
         part: whole ? undefined : `${pi + 1} of ${parts.length}`,
         ref: v.ref,
-        tr: part.map(w => w[1]).join(" "),
-        words: words(part.map(w => [w[0], w[2], w[1]])),
+        tr: cleanTr(part.map(w => w[1]).join(" ")),
+        words: words(part.map(w => [w[0], w[2], cleanTr(w[1])])),
         // the per-word grammar notes in verses.json are the best explanations on
         // the site — carry the first substantial one as this unit's note
         note: (part.find(w => w[3] && w[3].length > 40) || [])[3] || null,
@@ -320,9 +407,9 @@ verses.surahs.forEach(surah => {
   key: `s:qs:${a.ref}`,
   track: "quran",
   ar: a.ar, en: a.en,
-  tr: a.words.map(w => w[1]).filter(Boolean).join(" "),
+  tr: cleanTr(a.words.map(w => w[1]).filter(Boolean).join(" ")),
   ref: a.ref,
-  words: words(a.words.map(w => [w[0], w[2], w[1]])),
+  words: words(a.words.map(w => [w[0], w[2], cleanTr(w[1])])),
   pattern: patternFor(a.ar),
   src: "quran",
   surah: a.surahName,
@@ -470,6 +557,20 @@ sentences.verbs.forEach((v, vi) => {
       .sort((a, b) => b.share - a.share)),
   });
 });
+
+/* --- chapter sentences (data/chapters.json): appended after prompts & frames so existing ph-/s:pr: keys stay untouched --- */
+(chapters.chapters || []).forEach(c => (c.sentences || []).forEach((s, idx) => add({
+  id: `chap:${c.num}:${idx}`,
+  key: `chap:${c.num}:${idx}`,
+  track: "conv",
+  ar: s.ar,
+  en: s.en,
+  tr: cleanTr(s.tr || ""),
+  words: words((s.words || []).map(w => [w[0], w[1]])),
+  pattern: s.pattern || patternFor(s.ar),
+  src: "chapters",
+  theme: `Chapter ${c.num}: ${c.title}`,
+})));
 
 /* ---------- coverage: which sentence teaches the most new ground ----------
    The one real argument for word lists is frequency — a few hundred words cover

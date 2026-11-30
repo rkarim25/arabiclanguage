@@ -8,8 +8,8 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>Vocabulary Practice & Master Library — Arabic العربية</title>
-  <link rel="stylesheet" href="css/fonts.css?v=mx2wkws1">
-  <link rel="stylesheet" href="css/style.css?v=mx2wkws1">
+  <link rel="stylesheet" href="css/fonts.css?v=mx33ihl6">
+  <link rel="stylesheet" href="css/style.css?v=mx33ihl6">
   <style>
     .v-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border-strong); padding-bottom: 5px; }
     .v-header h1 { border-bottom: 0; padding-bottom: 0; margin: 0; }
@@ -281,16 +281,16 @@
   </div>
 </main>
 
-<script src="js/progress-model.js?v=mx2wkws1"></script>
-<script src="js/curriculum.js?v=mx2wkws1"></script>
-<script src="js/srs.js?v=mx2wkws1"></script>
-<script src="js/match.js?v=mx2wkws1"></script>
-<script src="js/errors.js?v=mx2wkws1"></script>
-<script src="js/tryit.js?v=mx2wkws1"></script>
-<script src="js/app.js?v=mx2wkws1"></script>
-<script src="js/tracker.js?v=mx2wkws1"></script>
-<script src="js/plan.js?v=mx2wkws1"></script>
-<script src="js/account.js?v=mx2wkws1"></script>
+<script src="js/progress-model.js?v=mx33ihl6"></script>
+<script src="js/curriculum.js?v=mx33ihl6"></script>
+<script src="js/srs.js?v=mx33ihl6"></script>
+<script src="js/match.js?v=mx33ihl6"></script>
+<script src="js/errors.js?v=mx33ihl6"></script>
+<script src="js/tryit.js?v=mx33ihl6"></script>
+<script src="js/app.js?v=mx33ihl6"></script>
+<script src="js/tracker.js?v=mx33ihl6"></script>
+<script src="js/plan.js?v=mx33ihl6"></script>
+<script src="js/account.js?v=mx33ihl6"></script>
 <script>
 renderNav("words");
 trackPage("words");
@@ -367,16 +367,21 @@ function showMoreMasterWords() {
   renderMasterTable();
 }
 
+let AMBIGUOUS_NORMS = new Set();
 function wordAltKeys(ar) {
-  const n = normalizeAr(ar || "").replace(/^ال/, "");
-  return n ? ["tw:" + n, n, ar].filter(Boolean) : (ar ? [ar] : []);
+  const rawN = normalizeAr(ar || "");
+  const n = rawN === "الله" ? rawN : rawN.replace(/^ال/, "");
+  if (n && !AMBIGUOUS_NORMS.has(n)) return ["tw:" + n, n, ar].filter(Boolean);
+  return ar ? [ar] : [];
 }
 
 function syncWordTwinsLocal(key, ar, g) {
   if (!ar || !window.SRS || !SRS.rate) return;
   const srsNow = getSrs();
-  const norm = normalizeAr(ar).replace(/^ال/, "");
-  ["tw:" + norm, norm, ar].forEach(tk => {
+  const rawN = normalizeAr(ar);
+  const norm = rawN === "الله" ? rawN : rawN.replace(/^ال/, "");
+  const candidates = (norm && !AMBIGUOUS_NORMS.has(norm)) ? ["tw:" + norm, norm, ar] : [ar];
+  candidates.forEach(tk => {
     if (tk && tk !== key && srsNow[tk] && !(srsNow[tk].b === "never" && g === "maybe")) {
       SRS.rate(tk, g);
     }
@@ -411,15 +416,33 @@ const BATCH_SIZE = 10;
       (typeof loadConj === "function" ? loadConj() : Promise.resolve())
     ]);
 
+    const normVocs = new Map();
+    const trackNorm = ar => {
+      const raw = normalizeAr(ar || "");
+      const bare = raw === "الله" ? raw : raw.replace(/^ال/, "");
+      const vk = typeof vocKey === "function" ? vocKey(ar) : bare;
+      if (!bare || !vk) return;
+      if (!normVocs.has(bare)) normVocs.set(bare, new Set());
+      normVocs.get(bare).add(vk);
+    };
+    (cRes.classes || []).forEach(c => (c.vocabulary || []).forEach(v => trackNorm(v.ar)));
+    (qRes.words || []).forEach(w => trackNorm(w.ar));
+    (evRes.groups || []).forEach(g => (g.members || []).forEach(m => trackNorm(m.ar)));
+    (famRes.families || []).forEach(f => (f.members || []).forEach(m => trackNorm(m.ar)));
+    AMBIGUOUS_NORMS = new Set([...normVocs.entries()].filter(([, s]) => s.size > 1).map(([b]) => b));
+
     const seen = new Set();
     const wkMap = {};
+    const vocMap = {};
     const add = (k, ar, en, tr, note, src, root) => {
       if (!ar || !en) return;
       const n = normalizeAr(ar);
-      const bare = n.replace(/^ال/, "");
-      if (bare && k && !wkMap[bare]) wkMap[bare] = k;
-      if (seen.has(n)) return;
-      seen.add(n);
+      const bare = n === "الله" ? n : n.replace(/^ال/, "");
+      const vk = typeof vocKey === "function" ? vocKey(ar) : n;
+      if (bare && k && !AMBIGUOUS_NORMS.has(bare) && !wkMap[bare]) wkMap[bare] = k;
+      if (vk && k && !vocMap[vk]) vocMap[vk] = k;
+      if (seen.has(vk)) return;
+      seen.add(vk);
       const fam = famLookup(ar);
       const r = root || (fam ? fam.root : "");
       MASTER_WORDS.push({ key: k, ar, en, tr: tr || "", note: note || "", src, root: r, fam });
@@ -439,7 +462,10 @@ const BATCH_SIZE = 10;
     (famRes.families || []).forEach(f => {
       (f.members || []).forEach((m, i) => add(`fam-${f.id}:${i}`, m.ar, m.en, "", `Root: ${f.root}`, "root", f.root));
     });
-    if (typeof registerWordKeys === "function") registerWordKeys(wkMap);
+    if (typeof registerWordKeys === "function") {
+      registerWordKeys(wkMap, vocMap, AMBIGUOUS_NORMS);
+      if (typeof _ambigNorms !== "undefined" && _ambigNorms) _ambigNorms.forEach(n => AMBIGUOUS_NORMS.add(n));
+    }
 
     updateOverallStats();
     const lg = document.getElementById("srsLegend"); if (lg) lg.innerHTML = SRS.legendHtml();
@@ -465,8 +491,9 @@ function getExposure(key, ar) {
   const srs = getSrs();
   let item = srs[key];
   if (!item && ar) {
-    const norm = normalizeAr(ar).replace(/^ال/, "");
-    item = srs["tw:" + norm] || srs[norm];
+    const rawN = normalizeAr(ar);
+    const norm = rawN === "الله" ? rawN : rawN.replace(/^ال/, "");
+    if (norm && !AMBIGUOUS_NORMS.has(norm)) item = srs["tw:" + norm] || srs[norm];
   }
   item = item || {};
   const reps = item.reps || (item.u ? 1 : 0);
@@ -869,11 +896,12 @@ function rateMasterWord(key, g, encodedAr) {
   const wasVeiled = wordReviewMode !== "all" && !MASTER_REVEALED.has(key);
   MASTER_REVEALED.add(key);
   const nc = SRS.rate(key, g);
-  if (encodedAr) {
-    const ar = decodeURIComponent(encodedAr);
-    syncWordTwinsLocal(key, ar, g);
+  const arVal = encodedAr ? decodeURIComponent(encodedAr) : "";
+  if (arVal) {
+    syncWordTwinsLocal(key, arVal, g);
   }
-  logEvent({ e: "vocab-rate", key, bucket: SRS.LEGACY_BUCKET[g] || g, g, s: nc.s, box: nc.box, src: "master", t: Date.now() });
+  const wItem = (typeof MASTER_WORDS !== "undefined" && Array.isArray(MASTER_WORDS)) ? MASTER_WORDS.find(x => x.key === key) : null;
+  logEvent({ e: "vocab-rate", key, bucket: SRS.LEGACY_BUCKET[g] || g, g, s: nc.s, box: nc.box, wordAr: arVal || (wItem ? wItem.ar : ""), wordEn: wItem ? (wItem.en || "") : "", src: "master", t: Date.now() });
   autoSync();
   updateOverallStats();
   renderWordsMasteryBar();

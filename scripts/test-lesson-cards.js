@@ -194,4 +194,83 @@ check("Pen Note #71 Lesson Cards (lc:verb-patterns & lc:arabic-persons) render c
   assert(apHtml.includes("reciteOrSpeak('55:13'"), "55:13 dual ayah row must route to Alafasy reciteOrSpeak");
 });
 
+check("every Lesson Card triggers.patterns ID exists in data/grammar.json and khutbah/duas audioCues are <= 180 chars with full EN manifest coverage", () => {
+  const validPatIds = new Set((gramData.patterns || []).map(p => p.id));
+  const normEn = s => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+  for (const c of lcData.cards) {
+    const pats = (c.triggers && c.triggers.patterns) || [];
+    for (const p of pats) {
+      assert(validPatIds.has(p), `Lesson Card ${c.id} has invalid triggers.pattern "${p}"`);
+    }
+    const hCue = manifest.en[normEn(c.audioCue)];
+    assert(hCue && fs.existsSync(path.join(ROOT, "audio", "en", hCue + ".mp3")), `missing EN audioCue MP3 for ${c.id}`);
+    if (c.quickCheck && c.quickCheck.prompt) {
+      const hPr = manifest.en[normEn(c.quickCheck.prompt)];
+      assert(hPr && fs.existsSync(path.join(ROOT, "audio", "en", hPr + ".mp3")), `missing EN quickCheck.prompt MP3 for ${c.id}`);
+    }
+  }
+  const kh = lcData.cards.find(c => c.id === "khutbah-roadmap");
+  const du = lcData.cards.find(c => c.id === "duas-and-imam");
+  assert(kh && kh.audioCue.length <= 180, `khutbah-roadmap audioCue too long: ${kh && kh.audioCue.length}`);
+  assert(du && du.audioCue.length <= 180, `duas-and-imam audioCue too long: ${du && du.audioCue.length}`);
+});
+
+check("Practice shares 1 teach + 1 review Lesson Card when both exist, and prioritizes 4 core Qur'an decoding cards ahead of sadr-vs-qalb", () => {
+  const pool = LessonCards.buildPracticePool(lcData.cards);
+  const now = Date.now();
+  const DAY = 86400000;
+  const srsDue = { "lc:negation": { box: 2, s: 5, g: "yes", u: now - 7 * DAY, due: now - 3600000 } };
+  const built = Practice.buildBatch({
+    now, batchNum: 1, activeChapNum: 4, srs: srsDue,
+    log: [{ e: "vocab-rate", g: "yes", t: now - 3600000 }],
+    words: [], sentences: bankData.sentences.filter(s => s.pattern === "negation").slice(0, 4),
+    grammar: [], lessonCards: pool, exclude: new Set()
+  });
+  assert(built.counts.lessonCard === 2, `expected 1 teach + 1 review Lesson Card (got ${built.counts.lessonCard})`);
+  assert(built.list[0].kind === "lesson-card" && built.list[0].lcMode === "teach", "teach LC must lead at #1");
+  assert(built.list.some(x => x.key === "lc:negation" && x.lcMode === "review"), "due lc:negation must also be reviewed");
+
+  const srsNonQuranHeld = {};
+  pool.filter(c => c.category !== "quran").forEach(c => {
+    srsNonQuranHeld[c.key] = { box: 3, s: 14, g: "yes", u: now - DAY, due: now + 10 * DAY };
+  });
+  const qBuilt = Practice.buildBatch({
+    now, batchNum: 1, srs: srsNonQuranHeld,
+    log: [{ e: "vocab-rate", g: "yes", t: now - 3600000 }],
+    words: [], sentences: [], grammar: [], lessonCards: pool, exclude: new Set()
+  });
+  const pickedQ = qBuilt.list.find(x => x.kind === "lesson-card");
+  assert(pickedQ && pickedQ.key === "lc:quran-glue-chains", `expected lc:quran-glue-chains ahead of sadr-vs-qalb (got ${pickedQ && pickedQ.key})`);
+});
+
+check("sets.html lcStatusText aligns 'Held ✓' threshold with SRS.masteryState", () => {
+  const vm = require("vm");
+  const setsHtml = fs.readFileSync(path.join(ROOT, "sets.html"), "utf8");
+  const fnMatch = setsHtml.match(/function lcStatusText\(id\) \{[\s\S]*?\n\}/);
+  assert(fnMatch, "lcStatusText not found in sets.html");
+  const SRS = require(path.join(ROOT, "js", "srs.js"));
+  const now = Date.now();
+  const DAY = 86400000;
+  let mockSrs = {};
+  const ctx = vm.createContext({
+    Date: { now: () => now },
+    SRS,
+    getSrs: () => mockSrs,
+    window: { SRS }
+  });
+  vm.runInContext(fnMatch[0], ctx);
+  mockSrs = { "lc:negation": { box: 2, s: 7, g: "yes", u: now - 0.5 * DAY, due: now + 6 * DAY } };
+  assert(ctx.lcStatusText("negation") === "Held ✓", "box 2 fresh clean card must say 'Held ✓'");
+  mockSrs = { "lc:negation": { box: 3, s: 7, g: "maybe", u: now - 0.5 * DAY, due: now + 6 * DAY } };
+  assert(ctx.lcStatusText("negation") !== "Held ✓", "box 3 hesitant (maybe) card must NOT say 'Held ✓'");
+  mockSrs = { "lc:negation": { box: 3, s: 2, g: "yes", u: now - 10 * DAY, due: now - 2 * DAY } };
+  assert(ctx.lcStatusText("negation") !== "Held ✓", "overdue decayed card (R < 0.85) must NOT say 'Held ✓'");
+  mockSrs = { "lc:negation": { box: 3, g: "yes", u: now - 30 * DAY } };
+  assert(ctx.lcStatusText("negation") === "Due for review", "legacy decayed box>=2 card without due (R < 0.85) must say 'Due for review'");
+  mockSrs = { "lc:negation": { box: 3, s: 5, g: "yes", u: now - 10 * DAY, due: now + 5 * DAY } };
+  assert(ctx.lcStatusText("negation") === "Due for review", "decayed box>=2 card with future due (R < 0.85) must say 'Due for review'");
+  mockSrs = { "lc:negation": { box: 2, s: 10, g: "maybe", u: now - DAY, due: now + 9 * DAY } };
+  assert(ctx.lcStatusText("negation") === "Learning", "fresh hesitant (maybe) card must say 'Learning'");
+});
+
 console.log(`\n✓ ${passed} Lesson Card assertions passed.`);

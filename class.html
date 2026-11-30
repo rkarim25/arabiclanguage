@@ -8,8 +8,8 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>Teacher &amp; Master Plan — Arabic العربية</title>
-  <link rel="stylesheet" href="css/fonts.css?v=mx2wkws1">
-  <link rel="stylesheet" href="css/style.css?v=mx2wkws1">
+  <link rel="stylesheet" href="css/fonts.css?v=mx33ihl6">
+  <link rel="stylesheet" href="css/style.css?v=mx33ihl6">
   <style>
     .class-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: var(--radius); background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); font-size: 12.5px; font-weight: 500; margin-bottom: 8px; }
     .passage-box { background: transparent; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 14px 0; margin: 14px 0; }
@@ -567,18 +567,19 @@
   </details>
 </main>
 
-<script src="js/progress-model.js?v=mx2wkws1"></script>
-<script src="js/curriculum.js?v=mx2wkws1"></script>
-<script src="js/srs.js?v=mx2wkws1"></script>
-<script src="js/frames.js?v=mx2wkws1"></script>
-<script src="js/freetry.js?v=mx2wkws1"></script>
-<script src="js/practice.js?v=mx2wkws1"></script>
-<script src="js/lesson-cards.js?v=mx2wkws1"></script>
-<script src="js/app.js?v=mx2wkws1"></script>
-<script src="js/tracker.js?v=mx2wkws1"></script>
-<script src="js/errors.js?v=mx2wkws1"></script>
-<script src="js/plan.js?v=mx2wkws1"></script>
-<script src="js/account.js?v=mx2wkws1"></script>
+<script src="js/progress-model.js?v=mx33ihl6"></script>
+<script src="js/curriculum.js?v=mx33ihl6"></script>
+<script src="js/srs.js?v=mx33ihl6"></script>
+<script src="js/frames.js?v=mx33ihl6"></script>
+<script src="js/freetry.js?v=mx33ihl6"></script>
+<script src="js/practice.js?v=mx33ihl6"></script>
+<script src="js/lesson-cards.js?v=mx33ihl6"></script>
+<script src="js/match.js?v=mx33ihl6"></script>
+<script src="js/app.js?v=mx33ihl6"></script>
+<script src="js/tracker.js?v=mx33ihl6"></script>
+<script src="js/errors.js?v=mx33ihl6"></script>
+<script src="js/plan.js?v=mx33ihl6"></script>
+<script src="js/account.js?v=mx33ihl6"></script>
 <script>
 renderNav("classes");
 trackPage("classes");
@@ -681,7 +682,7 @@ let BRIEF_WINDOW = "7d";   // "today" | "7d" | "14d"
       (s.verses || []).forEach((v, vi) => {
         const ref = v.ref || (s.n + ":" + (vi + 1));
         const ayahObj = {
-          key: "s:q:" + s.id + ":" + (vi + 1),
+          key: "s:q:" + s.id + ":" + vi,
           kind: "quran", track: "quran",
           ar: v.ar, en: v.en, ref,
           surah: s.name || s.id, surahId: s.id, surahNum: s.n, ayahNum: vi + 1
@@ -1170,7 +1171,7 @@ async function renderTeacherBrief() {
       const vIdx = Math.min(1, chapSurahObj.verses.length - 1);
       const v = chapSurahObj.verses[vIdx];
       pickedAyah = {
-        key: "s:q:" + chapSurahObj.id + ":" + (vIdx + 1),
+        key: "s:q:" + chapSurahObj.id + ":" + vIdx,
         ar: v.ar, en: v.en, ref: v.ref || (chapSurahObj.n + ":" + (vIdx + 1)),
         surah: chapSurahObj.name || chapSurahObj.id, surahNum: chapSurahObj.n, ayahNum: vIdx + 1,
         isFallback: true
@@ -2532,12 +2533,26 @@ function buildClassAiPrompt(cls) {
     p += `\nGoal & Voice Mode Instructions:\n`;
     p += `1. Roleplay the situations in the reading with me (ordering food, a trip, shopping on the way), then ask me to narrate MY OWN day in the first-person past tense (ـتُ: سَافَرْتُ، تَنَاوَلْتُ، اشْتَرَيْتُ، سَاعَدْتُ، عُدْتُ).\n`;
     p += `2. Drill variations: swap the food, the time on the clock (السَّاعَةُ السَّادِسَةُ → السَّابِعَةُ), first/second/third, I → we → they, and turn statements into questions with هَلْ / مَتَى / مَاذَا / لِمَاذَا.\n`;
-    p += `3. Spoken & Verb-Flip Unlock Priorities (Sunday 29 Nov Post-Sunday Comeback — Prompt YY):\n`;
-    p += `   - Verb-Flip Slips & Tonight's Queued Comeback Batch 1: Drill Tue's exact slips aloud — gt:tenses:2 (عَلِمَ → يَعْلَمُ / أَعْلَمُ rated no — queued in Batch 1!), gt:tenses:1 (قَالُوا → يَقُولُونَ rated maybe), and qc:116 (سَأَلَ → يَسْأَلُ he asked rated no)! Clear tonight's 6-item 🌱 Gentle Comeback Batch 1 (إِنَّ, عَبَدْتُ اللهَ, يَعْلَمُ, اليَوْم, السَّرِيرُ مُرِيحٌ., مَٰلِكِ يَوْمِ ٱلدِّينِ 1:4) & keep momentum alive (373 🟢 green, 753 🟡 amber refresh after 545 cooled across 5.5d gap, 918 Box ≥ 2, lc:verb-tenses Box 3 🟢, nominal 3/3 100%, 40% Mushaf!): كَيْفَ كَانَ يَوْمُكِ؟ (feminine -ki to Saba — lc:pronoun-attachments), المِصْبَاحُ صَغِيرٌ, الجَوُّ بَارِدٌ اليَوْمَ., عِنْدِي اجْتِمَاعٌ فِي الصَّبَاحِ., أَعُودُ إِلَى البَيْتِ فِي المَسَاءِ., مَا هٰذَا؟, تَقَبَّلَ اللهُ, أُحِبُّ القَهْوَةَ كَثِيرًا, المَسَاءُ لِلْعَائِلَةِ, مَا شَاءَ الله, أَرَادَ / يُرِيدُ / أُرِيدُ.\n`;
-    p += `   - 3 Past → Present Verb Engines (lc:verb-patterns — unseen on site!): (1) Plain 3-letter root squeezes 1st letter silent (عَلِمَ → يَعْلَمُ, سَأَلَ → يَسْأَلُ, ذَهَبَ → أَذْهَبُ / يَذْهَبُ); (2) Doubled middle (عَلَّمَ → يُعَلِّمُ) or opening أَ- (أَرَادَ → يُرِيدُ / أُرِيدُ) flips to yu-/u- + -i-; (3) تَـ verbs keep تَـ (تَعَلَّمَ → أَتَعَلَّمُ / يَتَعَلَّمُ — 2 t's in تَتَعَلَّمُ!).\n`;
-    p += `   - 8 Core Persons incl. Feminine أَنْتِ (lc:arabic-persons) & Past Negation (lc:negation — still unseen!): Core 8 covers ~97% of speech — test أَنْتِ with Saba (هَلْ ذَهَبْتِ؟ / كَيْفَ كَانَ يَوْمُكِ؟). NEVER say "✗ لَا ذَهَبْتُ"! Drill both لَمْ أَذْهَبْ إِلَى العَمَلِ AND مَا ذَهَبْتُ إِلَى العَمَلِ vs لَا أَذْهَبُ vs لَنْ أَذْهَبَ vs لَيْسَ عِنْدِي.\n`;
-    p += `   - Sunday Post-Preply / New-Week Routine + By-Ear Al-Fātiḥah Unlock (0/18 Al-Fātiḥah ear words & 0 ear checks in 7d!): اليَوْمُ يَوْمُ الأَحَدِ — كَانَ دَرْسُ العَرَبِيَّةِ فِي السَّاعَةِ السَّابِعَةِ صَبَاحًا · غَدًا يَوْمُ الاِثْنَيْنِ — يَوْمُ العَمَلِ · أَمَّا بَعْدُ · عِبَادَ اللَّهِ · رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً · مَٰلِكِ يَوْمِ ٱلدِّينِ (1:4 — queued in Batch 1!) · إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (1:5) · ٱلرَّحْمَٰنِ ٱلرَّحِيمِ (1:3 → Box 4!) · فِيهَا سُرُرٌ مَّرْفُوعَةٌ (88:13 → 🟢 green) · حَاسِد (113:5) vs مَغْضُوب (1:7).\n`;
-    p += `   - Earlier Slips & Core Anchors: مِصْعَد (lift) vs طَابِق (floor), الآنَ (now), مَرَّة (occasion), الاثْنَيْن (Monday), أُرَتِّبُ (I tidy), حَفْلَة (party), تَكَلَّمْ بِبُطْءٍ مِنْ فَضْلِكَ; Price triplet (ثَمَن / سِعْر / أُجْرَة); look-alikes (أَعُودُ vs أَعُوذُ; جَوْزَة vs زَوْجَة); بَيْضَة.\n`;
+    const caps = (typeof store !== "undefined" && store.get) ? store.get("ats-capabilities", null) : null;
+    const srsNow = (typeof getSrs === "function") ? getSrs() : {};
+    const shakyClsSents = (cls.sentences || []).filter((s, idx) => {
+      const c = srsNow[s.key || `cls:${cls.id}:${idx}`];
+      return c && (c.g === "no" || c.g === "maybe" || (c.box || 0) <= 1);
+    }).slice(0, 4);
+    p += `3. Spoken & Conceptual Priorities:\n`;
+    if (caps && caps.vocab && caps.sentences) {
+      p += `   - Live Snapshot: ${caps.vocab.held} words held, ${caps.sentences.held} sentences held (${caps.sentences.provenActive || 0} proven spoken/typed)`;
+      if (caps.quran) p += `, ${caps.quran.coreWordsHeld || 0}/${caps.quran.coreWordsTotal || 151} Core Qur'an words held (${caps.quran.earChecks7d || 0} ear checks in 7d)`;
+      p += `.\n`;
+      if (caps.gaps && caps.gaps.length) p += `   - Priority Gaps: ${caps.gaps.slice(0, 3).join(" · ")}\n`;
+    }
+    if (shakyClsSents.length) {
+      p += `   - Shaky Sentences from Class (reinforce first): ${shakyClsSents.map(s => `"${s.ar}"`).join(" · ")}\n`;
+    }
+    p += `   - 3 Past → Present Verb Engines: (1) Plain 3-letter root squeezes 1st letter silent (عَلِمَ → يَعْلَمُ / أَعْلَمُ, سَأَلَ → يَسْأَلُ, ذَهَبَ → أَذْهَبُ / يَذْهَبُ); (2) Doubled middle (عَلَّمَ → يُعَلِّمُ) or opening أَ- (أَرَادَ → يُرِيدُ / أُرِيدُ) flips to yu-/u- + -i-; (3) تَـ verbs keep تَـ (تَعَلَّمَ → أَتَعَلَّمُ / تَتَعَلَّمُ) and اِسْتَـ drops i- (اِسْتَيْقَظَ → أَسْتَيْقِظُ).\n`;
+    p += `   - 8 Core Persons (incl. feminine أَنْتِ / -ki: هَلْ ذَهَبْتِ؟ / كَيْفَ كَانَ يَوْمُكِ؟) & 5 Arabic Negations: NEVER say "✗ لَا ذَهَبْتُ"! Drill لَمْ أَذْهَبْ and مَا ذَهَبْتُ (past) vs لَا أَذْهَبُ (present) vs لَنْ أَذْهَبَ (future) vs لَيْسَ عِنْدِي (nominal).\n`;
+    p += `   - By-Ear Qur'an & Mosque Check (ask without English first): مَٰلِكِ يَوْمِ ٱلدِّينِ · إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ · حَاسِدٍ إِذَا حَسَدَ · أَمَّا بَعْدُ · عِبَادَ اللَّهِ · رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً.\n`;
+    p += `   - Nuances & Look-Alikes: price triplet (ثَمَن value / سِعْر price tag / أُجْرَة fare); look-alikes (أَعُودُ return vs أَعُوذُ seek refuge; جَوْزَة walnut vs زَوْجَة wife); مِصْعَد (lift) vs طَابِق (floor).\n`;
   } else {
     p += `Here is the reading dialogue we covered (Samer looking for a flat):\n`;
     if (STORY_DATA && STORY_DATA.sentences) {
@@ -2866,6 +2881,36 @@ function buildClassMasteryQuestions() {
       correct: 0
     });
 
+    qList.push({
+      section: "🗣 Active Production",
+      type: "produce",
+      q: "Say or write in Arabic: <i>\"I wash my face and put on my clothes, then I go to the mosque.\"</i>",
+      targetAr: "أَغْسِلُ وَجْهِي وَأَلْبَسُ مَلَابِسِي ثُمَّ أَذْهَبُ إِلَى المَسْجِدِ.",
+      en: "I wash my face and put on my clothes, then I go to the mosque.",
+      srsKey: "cls:c-2026-09-27:1",
+      opts: [
+        "أَغْسِلُ وَجْهِي وَأَلْبَسُ مَلَابِسِي ثُمَّ أَذْهَبُ إِلَى المَسْجِدِ.",
+        "بَعْدَ الصَّلَاةِ أَعُودُ إِلَى البَيْتِ وَأَتَنَاوَلُ الفَطُورَ.",
+        "أَمَّا فِي يَوْمِ العُطْلَةِ فَأَسْتَيْقِظُ مُتَأَخِّرًا."
+      ],
+      correct: 0
+    });
+
+    qList.push({
+      section: "🗣 Active Production",
+      type: "produce",
+      q: "Say or write in Arabic: <i>\"After the prayer I return home and eat breakfast.\"</i>",
+      targetAr: "بَعْدَ الصَّلَاةِ أَعُودُ إِلَى البَيْتِ وَأَتَنَاوَلُ الفَطُورَ.",
+      en: "After the prayer I return home and eat breakfast.",
+      srsKey: "cls:c-2026-09-27:2",
+      opts: [
+        "فِي السَّاعَةِ الثَّامِنَةِ أَذْهَبُ إِلَى المَدْرَسَةِ فِي سَيَّارَتِي.",
+        "بَعْدَ الصَّلَاةِ أَعُودُ إِلَى البَيْتِ وَأَتَنَاوَلُ الفَطُورَ.",
+        "أَقْرَأُ كِتَابًا قَبْلَ أَنْ أَنَامَ."
+      ],
+      correct: 1
+    });
+
   } else if (CURRENT_CLASS_ID !== "c-2026-08-30") {
     /* any later class: the test is built from the repository — reading questions,
        her vocabulary with distractors drawn from the same class, and her sentences */
@@ -2881,14 +2926,32 @@ function buildClassMasteryQuestions() {
     chosen.forEach(v => {
       const opts = pickN(ens, 3, v.en).concat([v.en]);
       for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(seedRnd() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
-      qList.push({ section: "🏷️ Class Vocabulary", q: `What does <b class='arabic' style='font-size:23px;color:var(--ink)'>${v.ar}</b> mean?`, opts, correct: opts.indexOf(v.en) });
+      qList.push({ section: "🏷️ Class Vocabulary", q: `What does <b class='arabic' style='font-size:23px;color:var(--ink)'>${v.ar}</b> mean?`, opts, correct: opts.indexOf(v.en), srsKey: v.key || null });
     });
-    const sents = (cls.sentences || []).filter(s => s.from === "teacher" && s.ar && s.en);
+    const allSents = cls.sentences || [];
+    const sents = allSents.map((s, idx) => Object.assign({}, s, { _idx: idx })).filter(s => s.from === "teacher" && s.ar && s.en);
     const sEns = [...new Set(sents.map(s => s.en))];
-    pickN(sents, Math.min(3, sents.length)).forEach(s => {
+    const sArs = [...new Set(sents.map(s => s.ar))];
+    const pickedSents = pickN(sents, Math.min(3, sents.length));
+    pickedSents.forEach(s => {
       const opts = pickN(sEns, 3, s.en).concat([s.en]);
       for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(seedRnd() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
-      qList.push({ section: "💬 Class Sentences", q: `Translate: <b class='arabic' style='font-size:22px;color:var(--ink)'>${s.ar}</b>`, opts, correct: opts.indexOf(s.en) });
+      qList.push({ section: "💬 Class Sentences", q: `Translate: <b class='arabic' style='font-size:22px;color:var(--ink)'>${s.ar}</b>`, opts, correct: opts.indexOf(s.en), srsKey: `cls:${cls.id}:${s._idx}` });
+    });
+    const prodPool = sents.slice().sort((a, b) => String(a.ar).split(/\s+/).length - String(b.ar).split(/\s+/).length);
+    prodPool.slice(0, Math.min(2, prodPool.length)).forEach(s => {
+      const opts = pickN(sArs, 2, s.ar).concat([s.ar]);
+      for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(seedRnd() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+      qList.push({
+        section: "🗣 Active Production",
+        type: "produce",
+        q: `Say or write in Arabic: <i>"${s.en}"</i>`,
+        targetAr: s.ar,
+        en: s.en,
+        srsKey: `cls:${cls.id}:${s._idx}`,
+        opts,
+        correct: opts.indexOf(s.ar)
+      });
     });
   } else {
     // LESSON 1 (30 Aug 2026): The Flat, Week & Family
@@ -2938,6 +3001,28 @@ function buildClassMasteryQuestions() {
       opts: ["خَالَانِ", "أَخَوَات", "إِخْوَة", "خَالَات"],
       correct: 0
     });
+
+    qList.push({
+      section: "🗣 Active Production",
+      type: "produce",
+      q: "Say or write in Arabic: <i>\"I have two uncles and two aunts.\"</i>",
+      targetAr: "عِنْدِي خَالَانِ وَخَالَتَانِ",
+      en: "I have two uncles and two aunts.",
+      srsKey: "cls:c-2026-08-30:2",
+      opts: ["عِنْدِي خَالَانِ وَخَالَتَانِ", "لَيْسَ عِنْدِي", "أَسْكُنُ فِي حَيِّ المَطَارِ"],
+      correct: 0
+    });
+
+    qList.push({
+      section: "🗣 Active Production",
+      type: "produce",
+      q: "Say or write in Arabic: <i>\"I live in the airport neighbourhood.\"</i>",
+      targetAr: "أَسْكُنُ فِي حَيِّ المَطَارِ",
+      en: "I live in the airport neighbourhood.",
+      srsKey: "cls:c-2026-08-30:5",
+      opts: ["فِي المَطْبَخِ ثَلَّاجَةٌ وَفُرْنٌ", "أَسْكُنُ فِي حَيِّ المَطَارِ", "مَا عِنْدِي"],
+      correct: 1
+    });
   }
 
   return qList;
@@ -2945,10 +3030,33 @@ function buildClassMasteryQuestions() {
 
 function startMasteryTest() {
   const questions = buildClassMasteryQuestions();
-  let curQ = 0, score = 0;
+  let curQ = 0, score = 0, qAnswered = false;
   const area = document.getElementById("testArea");
+  const escM = str => String(str == null ? "" : str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  function rateMasterySrs(qItem, isOk) {
+    if (!window.SRS || !SRS.rate) return;
+    if (qItem.srsKey) {
+      SRS.rate(qItem.srsKey, isOk ? "yes" : "no");
+      return;
+    }
+    if (CLASS_DATA && Array.isArray(CLASS_DATA.classes)) {
+      const mAr = (qItem.q || "").match(/class=['"]arabic['"][^>]*>([^<]+)<\//);
+      const qAr = mAr ? normalizeAr(mAr[1]) : "";
+      if (qAr) {
+        const cls = CLASS_DATA.classes.find(c => c.id === CURRENT_CLASS_ID);
+        if (cls) {
+          const vHit = (cls.vocabulary || []).find(v => normalizeAr(v.ar) === qAr);
+          if (vHit && vHit.key) SRS.rate(vHit.key, isOk ? "yes" : "no");
+          const sIdx = (cls.sentences || []).findIndex(s => normalizeAr(s.ar) === qAr);
+          if (sIdx >= 0) SRS.rate(`cls:${cls.id}:${sIdx}`, isOk ? "yes" : "no");
+        }
+      }
+    }
+  }
 
   function renderQ() {
+    qAnswered = false;
     if (curQ >= questions.length) {
       const pct = Math.round((score / questions.length) * 100);
       const passed = pct >= 80;
@@ -2971,6 +3079,37 @@ function startMasteryTest() {
     }
 
     const qItem = questions[curQ];
+    if (qItem.type === "produce") {
+      const hasMic = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+      area.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:10px">
+          <span>Question ${curQ + 1} of ${questions.length}</span>
+          <span style="background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:6px;font-weight:600">${qItem.section || '🗣 Active Production'}</span>
+        </div>
+        <div style="font-size:16px;margin-bottom:12px">${qItem.q}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          ${hasMic ? `<button type="button" class="book-toggle-pill" id="clsMicBtn" onclick="micMasteryProd()">🎤 Say it</button>` : ""}
+          <input type="text" id="clsTestInp" class="arabic" placeholder="Write in Arabic (English letters convert automatically)" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();checkMasteryProd();}" style="flex:1;min-width:210px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:18px">
+          <button type="button" class="primary" id="clsCheckBtn" onclick="checkMasteryProd()">✓ Check</button>
+        </div>
+        <div id="clsProdStatus" style="margin-top:8px;font-size:13.5px"></div>
+        <details style="margin-top:10px">
+          <summary style="cursor:pointer;font-size:12.5px;color:var(--muted);user-select:none">Need a hint? Pick from choices</summary>
+          <div style="margin-top:6px">
+            ${(qItem.opts || []).map((opt, i) => `
+              <button type="button" class="q-choice" onclick="pickMasteryAnswer(${i}, ${qItem.correct}, this)">${opt}</button>
+            `).join("")}
+          </div>
+        </details>
+      `;
+      const inp = document.getElementById("clsTestInp");
+      if (inp && typeof attachInlineTranslit === "function") {
+        attachInlineTranslit(inp, { lexicon: String(qItem.targetAr || "").replace(/[.،؟!]/g, "").split(/\s+/).filter(Boolean) });
+        if (window.innerWidth > 700) inp.focus();
+      }
+      return;
+    }
+
     area.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:10px">
         <span>Question ${curQ + 1} of ${questions.length}</span>
@@ -2985,24 +3124,94 @@ function startMasteryTest() {
     `;
   }
 
+  function finishMasteryProd(qItem, isOk, how, pickedText, extraMsg) {
+    if (qAnswered) return;
+    qAnswered = true;
+    const inp = document.getElementById("clsTestInp");
+    const chk = document.getElementById("clsCheckBtn");
+    const micB = document.getElementById("clsMicBtn");
+    if (inp) inp.disabled = true;
+    if (chk) chk.disabled = true;
+    if (micB) micB.disabled = true;
+    area.querySelectorAll(".q-choice").forEach(b => b.disabled = true);
+
+    const frames = (window.Frames && qItem.targetAr) ? Frames.detect(qItem.targetAr).frames : undefined;
+    logEvent({ e: "sent-drill", key: qItem.srsKey || undefined, ok: isOk, how, en: qItem.en, src: "preply-test", frames, t: Date.now() });
+    logEvent({
+      e: "test-item",
+      test: "preply",
+      classId: CURRENT_CLASS_ID,
+      qIdx: curQ,
+      question: qItem.q.replace(/<[^>]*>/g, ""),
+      picked: pickedText,
+      target: qItem.targetAr,
+      ok: isOk,
+      how,
+      t: Date.now()
+    });
+    rateMasterySrs(qItem, isOk);
+    if (isOk) score++;
+    else if (typeof speak === "function") speak(qItem.targetAr, 0.8);
+
+    const stEl = document.getElementById("clsProdStatus");
+    if (stEl) {
+      stEl.innerHTML = `${isOk ? `<span style="color:var(--accent);font-weight:700">✓ Correct!</span>` : `<span style="color:var(--red);font-weight:700">✗ Model answer:</span>`} <span class="arabic" dir="rtl" style="font-size:20px;margin-left:6px">${qItem.targetAr}</span>${extraMsg ? `<div style="font-size:12px;color:var(--muted);margin-top:3px">${extraMsg}</div>` : ""}`;
+    }
+    setTimeout(() => { curQ++; renderQ(); }, 1300);
+  }
+
+  window.checkMasteryProd = () => {
+    const qItem = questions[curQ];
+    const inp = document.getElementById("clsTestInp");
+    if (!qItem || !inp || qAnswered) return;
+    const typed = inp.value.trim();
+    if (!typed) { inp.focus(); return; }
+    const model = String(qItem.targetAr || "").replace(/[.،؟!]/g, "");
+    const exact = arMatch(typed, model);
+    const gm = exact ? null : writeMatchAr(typed, model);
+    const isOk = !!(exact || (gm && gm.ok));
+    finishMasteryProd(qItem, isOk, "typed", typed);
+  };
+
+  window.micMasteryProd = async () => {
+    const qItem = questions[curQ];
+    if (!qItem || qAnswered || typeof micListen !== "function") return;
+    const stEl = document.getElementById("clsProdStatus");
+    const micB = document.getElementById("clsMicBtn");
+    if (micB) micB.disabled = true;
+    if (typeof stopAllAudio === "function") stopAllAudio();
+    if (stEl) stEl.innerHTML = `🔴 Listening… speak now`;
+    const nWords = String(qItem.targetAr || "").replace(/[.،؟!]/g, "").split(/\s+/).filter(Boolean).length;
+    const windowMs = Math.min(30000, Math.max(10000, 4000 + 2200 * nWords));
+    const ctl = {};
+    let quiet = null;
+    const r = await micListen("ar-SA", windowMs, txt => {
+      if (stEl) stEl.innerHTML = `🔴 Listening: <span class="arabic" dir="rtl">${escM(txt)}</span>`;
+      if (quiet) clearTimeout(quiet);
+      quiet = setTimeout(() => { if (ctl.stop) ctl.stop(); }, 3500);
+    }, ctl);
+    if (quiet) clearTimeout(quiet);
+    if (micB) micB.disabled = false;
+    if (r && r.err === "no-sr") {
+      if (stEl) stEl.innerHTML = `Speech recognition unavailable — type your answer or pick from choices.`;
+      return;
+    }
+    const heard = (r && r.heard) || "";
+    const m = heard && window.Match ? Match.spoken(heard, qItem.targetAr) : { score: 0, ok: false, exact: false };
+    const exact = m.exact || (heard ? arMatch(heard, qItem.targetAr) : false);
+    const isOk = !!(heard && (exact || m.ok));
+    if (heard) logEvent({ e: "prompt", en: qItem.en, heard, score: exact ? 1 : m.score, src: "preply-test", via: "tryit", t: Date.now() });
+    finishMasteryProd(qItem, isOk, "mic", heard, heard ? `Heard: <span class="arabic" dir="rtl">${escM(heard)}</span>` : "No speech detected.");
+  };
+
   window.pickMasteryAnswer = (picked, correct, btn) => {
+    if (qAnswered) return;
+    qAnswered = true;
     const btns = area.querySelectorAll(".q-choice");
     btns.forEach(b => b.disabled = true);
     const qItem = questions[curQ];
     const isOk = picked === correct;
-    if (window.SRS && SRS.rate && CLASS_DATA && Array.isArray(CLASS_DATA.classes)) {
-      const mAr = (qItem.q || "").match(/class=['"]arabic['"][^>]*>([^<]+)<\//);
-      const qAr = mAr ? normalizeAr(mAr[1]) : "";
-      if (qAr) {
-        const cls = CLASS_DATA.classes.find(c => c.id === CURRENT_CLASS_ID);
-        if (cls) {
-          const vHit = (cls.vocabulary || []).find(v => normalizeAr(v.ar) === qAr);
-          if (vHit && vHit.key) SRS.rate(vHit.key, isOk ? "yes" : "no");
-          const sIdx = (cls.sentences || []).findIndex(s => normalizeAr(s.ar) === qAr);
-          if (sIdx >= 0) SRS.rate(`cls:${cls.id}:${sIdx}`, isOk ? "yes" : "no");
-        }
-      }
-    }
+    rateMasterySrs(qItem, isOk);
     logEvent({
       e: "test-item",
       test: "preply",

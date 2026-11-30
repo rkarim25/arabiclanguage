@@ -11,6 +11,7 @@
           "ref": "1:1",
           "ar": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
           "en": "I begin in the name of Allah—calling on the Rahman, whose mercy in this life extends over every creature whether they recognize Him or not, and the Rahim, whose fullest mercy is reserved for those who turn to Him in the Akhirah.",
+          "enShort": "I begin in Allah's name, the Most Compassionate, Most Merciful.",
           "words": [
             [
               "بِسۡمِ",
@@ -50,6 +51,7 @@
           "ref": "1:2",
           "ar": "ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ",
           "en": "All praise truly belongs to Allah—the Rabb who owns, nurtures, and sustains al-alamin, everything that exists: this earth, the worlds beyond our sight, and every form of life across them.",
+          "enShort": "All praise belongs to Allah, Lord of all the worlds.",
           "words": [
             [
               "ٱلۡحَمۡدُ",
@@ -89,6 +91,7 @@
           "ref": "1:3",
           "ar": "ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
           "en": "—the Rahman whose compassion reaches even those who deny Him in this dunya, and the Rahim whose deepest mercy awaits those who live by iman in the Akhirah.",
+          "enShort": "The Most Compassionate over all creation, Most Merciful to believers.",
           "words": [
             [
               "ٱلرَّحۡمَٰنِ",
@@ -112,6 +115,7 @@
           "ref": "1:4",
           "ar": "مَٰلِكِ يَوۡمِ ٱلدِّينِ",
           "en": "Sovereign of the Day of Reckoning—when every hidden deed, every word spoken in private, every kindness forgotten, and every account left unsettled in this life will be weighed with perfect justice.",
+          "enShort": "Sovereign Master of the Day of Judgment.",
           "words": [
             [
               "مَٰلِكِ",
@@ -143,6 +147,7 @@
           "ref": "1:5",
           "ar": "إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ",
           "en": "You alone we worship with full devotion—we do not give our ultimate loyalty to wealth, status, approval, or power. You alone we ask for help—knowing that no system, person, or plan can replace reliance on You.",
+          "enShort": "You alone we worship, and You alone we ask for help.",
           "words": [
             [
               "إِيَّاكَ",
@@ -182,6 +187,7 @@
           "ref": "1:6",
           "ar": "ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ",
           "en": "Guide us to the Sirat al-Mustaqim—the way of living that aligns with Your pleasure, not the path of confusion offered by a world that keeps changing what it calls truth.",
+          "enShort": "Guide us along the straight path.",
           "words": [
             [
               "ٱهۡدِنَا",
@@ -213,6 +219,7 @@
           "ref": "1:7",
           "ar": "صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ",
           "en": "The path of those You favoured with guidance—not the path of those who knew the truth and chose resentment, nor of those who lost their way through neglect, distraction, or following every passing voice.",
+          "enShort": "The path of those You blessed, not of those under wrath or astray.",
           "words": [
             [
               "صِرَٰطَ",
@@ -301,6 +308,7 @@
           "ref": "112:1",
           "ar": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ",
           "en": "Say to them: He is Allah—the One. Not one among many, not one part of a pair, but absolutely singular in His essence, deserving worship with no partner whatsoever.",
+          "enShort": "Say: He is Allah, the One and Only.",
           "words": [
             [
               "قُلۡ",
@@ -340,6 +348,7 @@
           "ref": "112:2",
           "ar": "ٱللَّهُ ٱلصَّمَدُ",
           "en": "Allah is al-Samad—the One every created thing depends upon for existence, while He depends on nothing; the eternal refuge when every system, relationship, and plan fails.",
+          "enShort": "Allah is al-Samad — Eternal Refuge needed by all, needing none.",
           "words": [
             [
               "ٱللَّهُ",
@@ -458,6 +467,7 @@
           "ref": "103:1",
           "ar": "وَٱلۡعَصۡرِ",
           "en": "By time itself—every hour scrolling, every season passing, every deadline you feel slipping away—Allah swears an oath that what follows is among the most urgent truths you will ever hear.",
+          "enShort": "By the passage of time!",
           "words": [
             [
               "وَٱلۡعَصۡرِ",
@@ -473,6 +483,7 @@
           "ref": "103:2",
           "ar": "إِنَّ ٱلۡإِنسَٰنَ لَفِي خُسۡرٍ",
           "en": "Humanity as a whole is heading toward loss—squandering the one resource that never returns: the moments of a life that could have been lived with purpose.",
+          "enShort": "Indeed, mankind is in loss.",
           "words": [
             [
               "إِنَّ",
@@ -512,6 +523,7 @@
           "ref": "103:3",
           "ar": "إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ",
           "en": "Except those who carry true iman—not mere opinion but trust that reshapes how they live; who do righteous deeds that help real people; who keep urging one another toward haqq, what is objectively true in a world drowning in spin; and who keep urging one another to sabr—the steadfast endurance that keeps you upright when progress is slow and pain is real.",
+          "enShort": "Except those who believe, do good, and urge one another to truth and patience.",
           "words": [
             [
               "إِلَّا",
@@ -600,6 +612,7 @@
           "ref": "108:1",
           "ar": "إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ",
           "en": "We have given you, O Prophet, al-Kawthar—abundant good in this life and the next: honour, a lasting legacy, intercession, and a river in Paradise that those who mocked you will never reach.",
+          "enShort": "Indeed, We have granted you al-Kawthar (abundant good).",
           "words": [
             [
               "إِنَّآ",
@@ -631,6 +644,7 @@
           "ref": "108:2",
           "ar": "فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ",
           "en": "So establish salah for your Lord alone, and offer sacrifice—public worship and tangible gratitude that show who truly owns your time and loyalty.",
+          "enShort": "So pray to your Lord alone and offer sacrifice.",
           "words": [
             [
               "فَصَلِّ",
@@ -772,6 +786,7 @@
           "ref": "114:3",
           "ar": "إِلَٰهِ ٱلنَّاسِ",
           "en": "The One humanity truly worships, whether they admit it or not—since whatever people give their ultimate fear, love, and obedience to becomes, in practice, what they serve.",
+          "enShort": "The true God of all mankind.",
           "words": [
             [
               "إِلَٰهِ",
@@ -795,6 +810,7 @@
           "ref": "114:4",
           "ar": "مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ",
           "en": "From the evil of the whisperer who withdraws—the insidious voice that plants doubt, vanity, rage, or despair and then retreats, leaving you to think the thought was entirely your own.",
+          "enShort": "From the evil of the retreating whisperer.",
           "words": [
             [
               "مِن",
@@ -834,6 +850,7 @@
           "ref": "114:5",
           "ar": "ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ",
           "en": "Who whispers into the hearts of people—among jinn and among humans—through suggestion, propaganda, envy, and the quiet narratives that reshape conscience without announcement.",
+          "enShort": "Who whispers into the chests of people.",
           "words": [
             [
               "ٱلَّذِي",
@@ -881,6 +898,7 @@
           "ref": "114:6",
           "ar": "مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ",
           "en": "From among jinn and mankind—reminding you that harm is not only supernatural; people, too, can whisper corruption into a community, a family, or a soul.",
+          "enShort": "From among jinn and humankind.",
           "words": [
             [
               "مِنَ",
@@ -921,6 +939,7 @@
           "ref": "113:1",
           "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ",
           "en": "Say: I seek refuge in the Rabb of the breaking dawn—the One who brings light after the deepest darkness, when fear feels loudest and the night feels endless.",
+          "enShort": "Say: I seek refuge in the Lord of the breaking dawn.",
           "words": [
             [
               "قُلۡ",
@@ -960,6 +979,7 @@
           "ref": "113:2",
           "ar": "مِن شَرِّ مَا خَلَقَ",
           "en": "From the evil of what He created—recognizing that creation itself is not evil, but that harm can emerge from what He made when misused or when its darker potentials are unleashed.",
+          "enShort": "From the evil of whatever He has created.",
           "words": [
             [
               "مِن",
@@ -999,6 +1019,7 @@
           "ref": "113:3",
           "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
           "en": "And from the evil of darkness when it settles—literal night and the inner night of despair, rumination, and the thoughts that grow when you are alone with your screen or your fears.",
+          "enShort": "And from the evil of darkness when it settles.",
           "words": [
             [
               "وَمِن",
@@ -1046,6 +1067,7 @@
           "ref": "113:4",
           "ar": "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِي ٱلۡعُقَدِ",
           "en": "And from the evil of those who blow on knots—those who secretly work harm through envy, manipulation, or hidden schemes meant to undo your peace.",
+          "enShort": "And from the evil of those who blow on knots.",
           "words": [
             [
               "وَمِن",
@@ -1692,6 +1714,7 @@
           "ref": "110:1",
           "ar": "إِذَا جَآءَ نَصۡرُ ٱللَّهِ وَٱلۡفَتۡحُ",
           "en": "When Allah's decisive help arrives and victory becomes visible—not the small wins of ego, but the opening you could not manufacture yourself—",
+          "enShort": "When Allah's help and the victory arrive—",
           "words": [
             [
               "إِذَا",
@@ -1802,6 +1825,7 @@
           "ref": "110:3",
           "ar": "فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَٱسۡتَغۡفِرۡهُۚ إِنَّهُۥ كَانَ تَوَّابَۢا",
           "en": "then glorify your Lord with deep praise and seek His forgiveness—for even on the day of triumph, a servant remains in need of mercy, and He is ever the One who accepts tawbah.",
+          "enShort": "Glorify your Lord with praise and seek His forgiveness; He ever accepts repentance.",
           "words": [
             [
               "فَسَبِّحۡ",
@@ -1874,6 +1898,7 @@
           "ref": "111:1",
           "ar": "تَبَّتۡ يَدَآ أَبِي لَهَبٍ وَتَبَّ",
           "en": "Ruin seize the hands of Abu Lahab—and may he himself perish—he who mocked the Message publicly and thought his tribe could protect him from consequences.",
+          "enShort": "May the hands of Abu Lahab perish, and perish he.",
           "words": [
             [
               "تَبَّتۡ",
@@ -1921,6 +1946,7 @@
           "ref": "111:2",
           "ar": "مَآ أَغۡنَىٰ عَنۡهُ مَالُهُۥ وَمَا كَسَبَ",
           "en": "His wealth and whatever he accumulated will not rescue him when the account is due—no inheritance, no status, no emergency fund can pay that debt.",
+          "enShort": "Neither his wealth nor what he earned will avail him.",
           "words": [
             [
               "مَآ",
@@ -2275,6 +2301,7 @@
           "ref": "105:1",
           "ar": "أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ",
           "en": "Have you not seen how your Lord dealt with the army of the elephant—when worldly power marched against His House, confident that sheer force decides history?",
+          "enShort": "Have you not seen how your Lord dealt with the people of the elephant?",
           "words": [
             [
               "أَلَمۡ",
@@ -2503,6 +2530,7 @@
           "ref": "2:255",
           "ar": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُۚ لَا تَأۡخُذُهُۥ سِنَةٌ وَلَا نَوۡمٌۚ لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ مَن ذَا ٱلَّذِي يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦۚ يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ وَلَا يُحِيطُونَ بِشَيۡءٍ مِّنۡ عِلۡمِهِۦٓ إِلَّا بِمَا شَآءَۚ وَسِعَ كُرۡسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۖ وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ وَهُوَ ٱلۡعَلِيُّ ٱلۡعَظِيمُ",
           "en": "Allah — there is no god worthy of worship except Him, the Ever-Living, All-Sustaining. Neither drowsiness nor sleep overtakes Him. To Him belongs whatever is in the heavens and whatever is on earth. Who can intercede with Him except by His permission? He knows what is before them and what is behind them, and they grasp none of His knowledge except what He wills. His Kursi — the Footstool symbolizing His dominion over creation — encompasses the heavens and earth, and their preservation does not weary Him. He is the Most High, the Greatest.",
+          "enShort": "Allah — no god but Him, Ever-Living, Sustainer; His Kursī spans heavens and earth.",
           "words": [
             [
               "ٱللَّهُ",

@@ -70,6 +70,36 @@ const CASES = [
   ["هُدًى لِّلْمُتَّقِينَ", "lam-li", ["lam-li"]],
   ["ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ", "lam-li", ["lam-li", "nominal"]],
   ["إِنَّ لِلۡمُتَّقِينَ مَفَازًا", "inna", ["inna", "lam-li"]],
+  /* M3: genitive -ān-i, imperatives with clitics/تَعَالَ, benefactive لَكَ/لِي, bare سَ-noun, tanwīn past-noun */
+  ["فِي أَمَانِ اللَّهِ وَحِفْظِهِ.", "nominal", ["idafa", "pronouns", "nominal"]],
+  ["مَتَى يُنَادَى لِلأَذَانِ؟", "questions", ["questions", "lam-li", "tenses"]],
+  ["إِنَّ اللَّهَ يَأْمُرُ بِالعَدْلِ وَالإِحْسَانِ", "inna", ["inna", "tenses"]],
+  ["تَكَلَّمْ بِبُطْءٍ، لَوْ سَمَحْتَ.", "imperative", ["imperative", "tenses"]],
+  ["فِي الصَّبَاحِ أَشْرَبُ الشَّايَ.", "tenses", ["tenses"]],
+  ["بَارَكَ اللَّهُ لَكَ فِي تِجَارَتِكَ.", "prep-pron", ["prep-pron", "tenses", "pronouns"]],
+  ["اكْتُبْهَا لِي، مِنْ فَضْلِكَ.", "imperative", ["imperative", "prep-pron", "pronouns"]],
+  ["أَدْعُو اللَّهَ لَكَ بِالتَّوْفِيقِ.", "prep-pron", ["prep-pron", "tenses"]],
+  ["جَوَازُ سَفَرِي مَفْقُودٌ.", "nominal", ["pronouns", "nominal"]],
+  ["تَرَاصُّوا فِي الصَّفِّ وَسُدُّوا الفُرَجَ.", "imperative", ["imperative", "who-acts"]],
+  ["قُولُوا آمِينَ بَعْدَ الفَاتِحَةِ.", "imperative", ["imperative", "who-acts"]],
+  /* M3 Iter 2: nominative duals starting with ب/ل/ك/و, dual nouns starting with يَ/تَ vs dual present verbs */
+  ["وَلَدَانِ وَبِنْتَانِ.", "dual", ["dual"]],
+  ["عِنْدِي كِتَابَانِ.", "dual", ["dual", "have"]],
+  ["عِنْدِي بَيْتَانِ.", "dual", ["dual", "have"]],
+  ["بِنْتَانِ", "dual", ["dual"]],
+  ["كَبِيرَتَانِ", "dual", ["dual"]],
+  ["يَوْمَانِ فِي المَدِينَةِ.", "dual", ["dual"]],
+  ["يَكْتُبَانِ الدَّرْسَ.", "tenses", ["tenses"]],
+  /* M3 Iter 3: dual present-tense verbs (standalone / indefinite object) & unlisted ت/ي dual nouns */
+  ["تَأْكُلَانِ", "tenses", ["tenses"]],
+  ["يَذْهَبَانِ", "tenses", ["tenses"]],
+  ["يَكْتُبَانِ دَرْسًا.", "tenses", ["tenses"]],
+  ["يَجْلِسَانِ هُنَا.", "tenses", ["tenses"]],
+  ["فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ", "tenses", ["tenses"]],
+  ["تَاجِرَانِ", "dual", ["dual"]],
+  ["يَدَانِ", "dual", ["dual"]],
+  ["تَمْرَتَانِ", "dual", ["dual"]],
+  ["نَافِذَتَانِ", "dual", ["dual"]],
 ];
 console.log("\n-- the one label --");
 let labelOk = 0;
@@ -92,6 +122,23 @@ yes(!F.detect("لِأُمِّي بَيْتٌ").frames.includes("tenses"), "لِ�
 yes(!F.detect("لَمْ أَنَمْ جَيِّدًا").frames.includes("nominal"), "a sentence with a verb is not nominal");
 yes(!F.detect("لَهُ مُلْكُ السَّمَاوَاتِ").frames.includes("lam-li"), "لَهُ is a fused pronoun, not لِ + ال");
 yes(!F.detect("لِدَرْسِ العَرَبِيَّةِ").frames.includes("lam-li"), "a plain لِ before a bare noun is not the swallowed article");
+yes(!F.detect("فِي أَمَانِ اللَّهِ وَحِفْظِهِ.").frames.includes("dual") && !F.detect("فِي أَمَانِ اللَّهِ وَحِفْظِهِ.").frames.includes("tenses"), "فِي أَمَانِ اللَّهِ وَحِفْظِهِ is not dual or tenses");
+yes(!F.detect("مَتَى يُنَادَى لِلأَذَانِ؟").frames.includes("dual"), "لِلأَذَانِ is not a dual");
+yes(!F.detect("إِنَّ اللَّهَ يَأْمُرُ بِالعَدْلِ وَالإِحْسَانِ").frames.includes("dual"), "وَالإِحْسَانِ is not a dual");
+yes(!F.detect("بَارَكَ اللَّهُ لَكَ فِي تِجَارَتِكَ.").frames.includes("have"), "benefactive لَكَ after a verb is not have");
+yes(!F.detect("اكْتُبْهَا لِي، مِنْ فَضْلِكَ.").frames.includes("have") && !F.detect("اكْتُبْهَا لِي، مِنْ فَضْلِكَ.").frames.includes("nominal"), "imperative اكْتُبْهَا لِي is not have or nominal");
+yes(!F.detect("أَدْعُو اللَّهَ لَكَ بِالتَّوْفِيقِ.").frames.includes("have"), "أَدْعُو ... لَكَ is not have");
+yes(!F.detect("جَوَازُ سَفَرِي مَفْقُودٌ.").frames.includes("tenses"), "سَفَرِي is a noun, not a future/present verb");
+yes(!F.detect("يَوْمَانِ فِي المَدِينَةِ.").frames.includes("tenses"), "يَوْمَانِ is a dual noun, not a present-tense verb");
+yes(!F.detect("بِلِسَانِ عَرَبِيٍّ مُبِينٍ.").frames.includes("dual"), "بِلِسَانِ is not a dual");
+yes(!F.detect("بِالأَلْوَانِ").frames.includes("dual"), "بِالأَلْوَانِ is not a dual");
+yes(!F.detect("أُحِبُّ السُّوقَ لِأَنَّهُ مَلِيءٌ بِالأَلْوَانِ وَالأَصْوَاتِ.").frames.includes("dual"), "story-03:10 بِالأَلْوَانِ is not a dual");
+yes(!F.detect("تَأْكُلَانِ").frames.includes("dual"), "تَأْكُلَانِ is a dual verb, not a dual noun");
+yes(!F.detect("يَذْهَبَانِ").frames.includes("dual"), "يَذْهَبَانِ is a dual verb, not a dual noun");
+yes(!F.detect("يَكْتُبَانِ دَرْسًا.").frames.includes("dual"), "يَكْتُبَانِ دَرْسًا is a dual verb, not a dual noun");
+yes(!F.detect("يَجْلِسَانِ هُنَا.").frames.includes("dual"), "يَجْلِسَانِ هُنَا is a dual verb, not a dual noun");
+yes(!F.detect("فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ").frames.includes("dual"), "تُكَذِّبَانِ is a dual verb, not a dual noun");
+yes(!F.detect("تَاجِرَانِ").frames.includes("tenses"), "تَاجِرَانِ is a dual noun, not a present-tense verb");
 yes(F.detect("").pattern === null, "an empty string has no label");
 
 console.log(fails ? `\n${fails} FAILED` : "\nALL TESTS PASS");

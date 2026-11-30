@@ -60,7 +60,6 @@
    "pattern": "tenses",
    "frames": [
     "tenses",
-    "connectors",
     "who-acts"
    ]
   },
@@ -154,8 +153,8 @@
    ],
    "pattern": "have",
    "frames": [
-    "have",
     "questions",
+    "have",
     "nominal"
    ]
   },

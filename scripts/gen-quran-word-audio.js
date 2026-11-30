@@ -75,6 +75,18 @@ function fetchJson(url) {
             (perToken[best] = perToken[best] || []).push(w.audio_url);
           }
         });
+        // second pass: split proclitic tokens (e.g. وَ separated from وَعَمِلُواْ)
+        // share their enclosing canonical qari word clip instead of falling back to null/TTS
+        for (let ti = 0; ti < tJoin.length; ti++) {
+          if (perToken[ti] !== null) continue;
+          let cPos2 = 0, bestAudio = null, bestOv2 = 0;
+          for (let ci = 0; ci < canon.length; ci++) {
+            const st = cPos2, en = cPos2 + cJoin[ci].length; cPos2 = en;
+            const ov = Math.min(en, tEnd[ti]) - Math.max(st, tStart[ti]);
+            if (ov > bestOv2 && canon[ci].audio_url) { bestOv2 = ov; bestAudio = canon[ci].audio_url; }
+          }
+          if (bestAudio) perToken[ti] = [bestAudio];
+        }
       }
       perToken.forEach(x => (x ? mapped++ : fallback++));
       map[s.id].push(perToken);

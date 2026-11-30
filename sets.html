@@ -8,8 +8,8 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>Sets — Arabic</title>
-  <link rel="stylesheet" href="css/fonts.css?v=mx2wkws1">
-  <link rel="stylesheet" href="css/style.css?v=mx2wkws1">
+  <link rel="stylesheet" href="css/fonts.css?v=mx33ihl6">
+  <link rel="stylesheet" href="css/style.css?v=mx33ihl6">
   <style>
     /* 🗂 SETS — his 2 Nov 2026 pen note from Say your day: "I want to learn days of the
        week, numbers, directions. For sets like this can you create a tab where the
@@ -60,11 +60,11 @@
   <div id="kbDock"></div>
 </main>
 
-<script src="js/srs.js?v=mx2wkws1"></script>
-<script src="js/lesson-cards.js?v=mx2wkws1"></script>
-<script src="js/app.js?v=mx2wkws1"></script>
-<script src="js/tracker.js?v=mx2wkws1"></script>
-<script src="js/plan.js?v=mx2wkws1"></script>
+<script src="js/srs.js?v=mx33ihl6"></script>
+<script src="js/lesson-cards.js?v=mx33ihl6"></script>
+<script src="js/app.js?v=mx33ihl6"></script>
+<script src="js/tracker.js?v=mx33ihl6"></script>
+<script src="js/plan.js?v=mx33ihl6"></script>
 <script>
 renderNav("sets");
 trackPage("sets");
@@ -140,10 +140,12 @@ Promise.all([
 function lcStatusText(id) {
   const srs = getSrs();
   const c = srs["lc:" + id];
+  const now = Date.now();
+  const st = (window.SRS && SRS.masteryState) ? SRS.masteryState("lc:" + id, { srs, now }) : null;
   if (!c || !c.u) return "New · Taught in Practice";
   if (c.b === "never") return "Retired ⊘";
-  if ((c.box || 0) >= 3) return "Held ✓";
-  if (c.due && c.due <= Date.now()) return "Due for review";
+  if (st ? st.level === "green" : ((c.box || 0) >= 2 && c.g !== "maybe")) return "Held ✓";
+  if ((c.due && c.due <= now) || (st && (st.level === "red" || ((st.box || c.box || 0) >= 2 && st.R < 0.85)))) return "Due for review";
   return "Learning";
 }
 
@@ -161,7 +163,7 @@ function render() {
   if (LESSON_CARDS.length) {
     const srs = getSrs();
     const lcSum = SRS.summaryCounts(LESSON_CARDS.map(c => "lc:" + c.id));
-    html += `<div class="set-section"><h2>Lesson Cards · بِطَاقَاتُ الدُّرُوس (${lcSum.green}/${LESSON_CARDS.length} mastered)</h2>`;
+    html += `<div class="set-section"><h2 id="lc-section-heading">Lesson Cards · بِطَاقَاتُ الدُّرُوس (${lcSum.green}/${LESSON_CARDS.length} mastered)</h2>`;
     LESSON_CARDS.forEach(c => {
       const st = lcStatusText(c.id);
       const isHeld = st === "Held ✓";
@@ -267,7 +269,26 @@ function buildLessonCard(lcId) {
   body.innerHTML = LessonCards.renderBodyHtml(card, { hideHeader: true, footerHtml });
 }
 
+function refreshLessonCardHeaders() {
+  if (!window.SRS || !SRS.summaryCounts || !Array.isArray(LESSON_CARDS) || !LESSON_CARDS.length) return;
+  const lcHead = document.getElementById("lc-section-heading");
+  if (lcHead) {
+    const lcSum = SRS.summaryCounts(LESSON_CARDS.map(c => "lc:" + c.id));
+    lcHead.textContent = `Lesson Cards · بِطَاقَاتُ الدُّرُوس (${lcSum.green}/${LESSON_CARDS.length} mastered)`;
+  }
+  LESSON_CARDS.forEach(c => {
+    const cnt = document.getElementById("lc-cnt-" + c.id);
+    if (cnt) {
+      const st = lcStatusText(c.id);
+      cnt.textContent = st;
+      cnt.style.color = st === "Held ✓" ? "var(--accent)" : "";
+      cnt.style.fontWeight = st === "Held ✓" ? "600" : "";
+    }
+  });
+}
+
 function refreshSetHeaders() {
+  refreshLessonCardHeaders();
   if (!window.SRS || !SRS.summaryCounts || !Array.isArray(EV)) return;
   EV.forEach(g => {
     const dotEl = document.getElementById("set-dot-" + g.id);
@@ -292,13 +313,8 @@ function rateSetLessonCard(key, g, lcId) {
   if (typeof autoSync === "function") autoSync();
   const wrap = document.getElementById("lc-rate-wrap-" + lcId);
   if (wrap) SRS.paintBar(wrap, key, nc);
-  const cnt = document.getElementById("lc-cnt-" + lcId);
-  if (cnt) {
-    const st = lcStatusText(lcId);
-    cnt.textContent = st;
-    cnt.style.color = st === "Held ✓" ? "var(--accent)" : "";
-    cnt.style.fontWeight = st === "Held ✓" ? "600" : "";
-  }
+  refreshLessonCardHeaders();
+  if (window.SRS && SRS.refreshDots) SRS.refreshDots();
 }
 
 /* the table: English | Arabic 🔊 | transliteration | his verdict — the same row the cluster page uses */

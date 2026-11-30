@@ -24,9 +24,9 @@
    ============================================================================ */
 (function (root, factory) {
   "use strict";
-  if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.Practice = factory();
-})(typeof self !== "undefined" ? self : this, function () {
+  if (typeof module === "object" && module.exports) module.exports = factory(typeof globalThis !== "undefined" ? globalThis : global);
+  else root.Practice = factory(root);
+})(typeof self !== "undefined" ? self : this, function (root) {
   "use strict";
 
   const DAY = 86400000;
@@ -507,10 +507,15 @@
     const quranPool = sentences.filter(s => s.track === "quran");
     const quranDue = quranPool.filter(s => isDue(srs[s.key], now) || isSlip(srs[s.key], now)).length;
 
-    // 5. Incremental Batch Review Ratio Policy
-    const baseAllowNew = !light && recentPassRate >= 0.55 && wordSlips <= 18;
+    // 5. Incremental Batch Review Ratio Policy + Controlled Teach Drip
+    const passOk = !light && recentPassRate >= 0.55;
+    const highSlipDebt = wordSlips > 18;
+    const baseAllowNew = passOk && !highSlipDebt;
     const allowNew = batchNum >= 3 ? false : baseAllowNew;
+    const allowTeachDrip = passOk && batchNum === 1;
     const maxNewItems = !baseAllowNew ? 0 : batchNum === 1 ? 6 : batchNum === 2 ? 2 : 0;
+    const maxDripEffort = !allowTeachDrip ? 0 : highSlipDebt ? 4.5 : 6.0;
+    const maxTotalNewEffort = light || !passOk || batchNum >= 3 ? 0 : (batchNum === 1 ? (highSlipDebt ? 6.0 : 6.5) : 2.5);
     const reviewTargetShare = light ? 1.0 : batchNum === 1 ? 0.55 : batchNum === 2 ? 0.78 : 0.95;
 
     const mode = comeback ? "comeback"
@@ -584,7 +589,8 @@
       weeklyChapTotal: weeklyChapSents.length,
       weeklyChapSolid,
       todayMood, lastMood, motivation: mot, recentPassRate: Math.round(recentPassRate * 100),
-      allowNew, maxNewItems, reviewTargetShare, budget,
+      allowNew, highSlipDebt, allowTeachDrip, maxDripEffort, maxTotalNewEffort,
+      maxNewItems, reviewTargetShare, budget,
       wordSlips, wordDue, hwWordsShaky,
       grammarSlips, grammarDue, recentErrors, weakFrame,
       earShare7d: Math.round(earShare7d * 100), quranDue, quranToday,
@@ -847,6 +853,24 @@
     };
   }
 
+  const AMBIGUOUS_TW_NORMS = new Set([
+    "من", "ان", "ملك", "علم", "رزق", "كتب", "عمل", "فلق", "عقد", "دور", "سلم",
+    "حي", "يوم", "رحيم", "اخرج", "حمد", "احب", "انت", "اكل", "ذهب", "بيت",
+    "رحم", "درس", "شكر", "طلب", "سمع", "نظر", "حسد", "ثمن", "ذكر", "فصل", "قدر",
+    "علي", "جنة", "له", "الله", "لله", "سعي", "كنس", "اتقي", "ذي", "وجد",
+    "غفر", "اغفر", "استغفر", "سجد", "خلق", "امر", "قتل", "نصر", "صبر", "ام",
+    "اذن", "اذا", "ثم", "اذهب", "اسمع", "انظر", "اجلس", "اقرا", "استمع",
+    "اسكن", "سكن", "يصلي", "صلي", "يحيي", "عم", "عين", "قيمة", "امين", "سنة",
+    "حبا", "لما", "ثوب", "بلد", "اخر", "اخرة", "امام", "احد", "اولي", "عشرة",
+    "عشر", "حار", "غال", "ه", "ي", "ا", "الي", "الا", "اله", "اعلي", "اوحي",
+    "اعطي", "اي", "هدي", "صلاة", "اسم", "اب", "اخ", "مال", "ماله", "رب",
+    "ربهم", "ربك", "ربه", "انهم", "لهم", "لنا", "ومن", "وان", "والي", "وانت",
+    "قدمت", "ناديه", "كنتم", "كنت", "اكلت", "علمت", "قتلت", "اشتريت",
+    "استيقظت", "تقبل", "اتقوا", "ذات", "تبت", "صفا", "مقام", "شعر", "قلب",
+    "نفس", "روح", "حق", "دين",
+    "افضل", "استيقظ", "قبل", "عبد", "حجز", "صليت", "احتاج", "فهم", "فتح", "فعل", "حفظ", "دفع"
+  ]);
+
   /* Automatic Bidirectional Cross-Sync:
      Every verdict in Screen Practice, Commute Practice, or Master Bank automatically updates:
        · Primary SRS key (chap:N:i, ev-*, qc:*, lc:*, gt:*, s:q:*)
@@ -855,12 +879,16 @@
        · Grammar pattern completion (gtest-done) & Qur'an word keys (qw:*, qc:*) */
   function syncVerdict(opts) {
     const o = opts || {};
-    const srsApi = o.srsApi || (typeof root !== "undefined" && root.SRS) || null;
-    const getSrsFn = o.getSrs || (typeof root !== "undefined" && root.getSrs) || (() => ({}));
-    const storeApi = o.store || (typeof root !== "undefined" && root.store) || null;
-    const logFn = o.logEvent || (typeof root !== "undefined" && root.logEvent) || (() => {});
-    const normFn = o.normalizeAr || (typeof root !== "undefined" && root.normalizeAr) || stripAr;
-    const wordKeyFn = o.wordKeyFor || (typeof root !== "undefined" && root._wordKeyFor ? ar => root._wordKeyFor(normFn(ar).replace(/^ال/, "")) : null);
+    const G = root || (typeof globalThis !== "undefined" ? globalThis : {});
+    const srsApi = o.srsApi || G.SRS || null;
+    const getSrsFn = o.getSrs || G.getSrs || (() => ({}));
+    const storeApi = o.store || G.store || null;
+    const logFn = o.logEvent || G.logEvent || (() => {});
+    const normFn = o.normalizeAr || G.normalizeAr || stripAr;
+    const stripAlSafe = s => { const n = normFn(s); return n === "الله" ? n : n.replace(/^ال/, ""); };
+    const wordKeyFn = o.wordKeyFor || (typeof G.pageWordKey === "function" ? G.pageWordKey : (typeof G._wordKeyFor === "function" ? ar => G._wordKeyFor(stripAlSafe(ar)) : null));
+    const ambigSet = o.ambigNorms || o.ambiguousNorms || G._ambigNorms || G.AMBIGUOUS_NORMS || null;
+    const hasRootWk = Boolean(G._hasRegisteredWordKeys && typeof G._wordKeyFor === "function");
     const chapters = o.chapters || [];
     const item = o.item || {};
     const key = o.key || item.key;
@@ -878,13 +906,17 @@
 
     const syncSingleWord = (arText, wGrade, explicitKey) => {
       if (!arText || wGrade === "retire") return;
-      const norm = normFn(arText).replace(/^ال/, "");
+      const norm = stripAlSafe(arText);
       const canon = explicitKey || (wordKeyFn ? wordKeyFn(arText) : null);
       if (canon && canon !== key && !(srsNow[canon] && srsNow[canon].b === "never")) {
         srsApi.rate(canon, wGrade);
         syncedWordKeys.push(canon);
       }
-      if (norm && srsNow["tw:" + norm] && !(srsNow["tw:" + norm].b === "never")) {
+      const isAmbigNorm = !norm ||
+        (ambigSet && typeof ambigSet.has === "function" && ambigSet.has(norm)) ||
+        (hasRootWk && !G._wordKeyFor(norm)) ||
+        AMBIGUOUS_TW_NORMS.has(norm);
+      if (!isAmbigNorm && srsNow["tw:" + norm] && !(srsNow["tw:" + norm].b === "never")) {
         srsApi.rate("tw:" + norm, wGrade);
       }
       // Sync raw Arabic word key if index.html Chapter Vocabulary rated this word directly
@@ -1016,18 +1048,43 @@
     const coveredNormWords = new Set();
     let effort = 0;
     let newPickedCount = 0;
+    let newEffort = 0;
+    let dripEffort = 0;
+    let reserveCount = 0;
+    let reserveEffort = 0;
+    let reserveDripEffort = 0;
 
-    const canTakeNew = (it) => {
+    const canTakeNew = (it, kind) => {
       const seen = !!(srs[it.key] && srs[it.key].u);
       if (seen) return true;
       if (!diag.allowNew) return false;
-      return newPickedCount < diag.maxNewItems;
+      const eff = EFFORT[kind || it.kind] || 1.0;
+      if (newPickedCount + reserveCount >= diag.maxNewItems) return false;
+      if (newEffort + eff + reserveEffort > diag.maxTotalNewEffort + 0.01) return false;
+      return effort + eff <= diag.budget + 0.01;
     };
 
-    const addItem = (base, kind, why, modeOverride) => {
+    const canTakeUnseenEffort = (eff) => {
+      if (newEffort + eff + reserveEffort > diag.maxTotalNewEffort + 0.01) return false;
+      if (diag.allowNew && newPickedCount + reserveCount >= diag.maxNewItems) return false;
+      return effort + eff <= diag.budget + 0.01;
+    };
+
+    const canTakeDrip = (eff) => {
+      if (!diag.allowTeachDrip) return false;
+      if (dripEffort + eff + reserveDripEffort > diag.maxDripEffort + 0.01) return false;
+      if (newEffort + eff + reserveEffort > diag.maxTotalNewEffort + 0.01) return false;
+      return effort + eff <= diag.budget + 0.01;
+    };
+
+    const addItem = (base, kind, why, modeOverride, isDrip) => {
       const eff = EFFORT[kind] || 1.0;
       const isNewItem = !(srs[base.key] && srs[base.key].u);
-      if (isNewItem) newPickedCount++;
+      if (isNewItem) {
+        newPickedCount++;
+        newEffort = Math.round((newEffort + eff) * 10) / 10;
+        if (isDrip) dripEffort = Math.round((dripEffort + eff) * 10) / 10;
+      }
       const patRule = (kind === "sentence" && base.pattern && gramMap[base.pattern]) ? gramMap[base.pattern] : (base.grammarRule || null);
       const practiceMode = modeOverride || (isNewItem ? "teach" : "review");
       const autoReveal = typeof base._autoReveal === "boolean" ? base._autoReveal : (practiceMode === "teach");
@@ -1066,6 +1123,51 @@
       }
     }
 
+    // Reserve unseen capacity for downstream Lesson Cards (Step 3b), Core Qur'ān words (Step 4 drip),
+    // and Batch-1 unseen Grammar/Qur'ān when allowNew is true so Steps 1-3 cannot starve them or overflow caps.
+    const lcUnseenList = (ctx.lessonCards || []).filter(lc =>
+      lc && lc.key && !usedKeys.has(lc.key) && !exclude.has(lc.key) &&
+      !(srs[lc.key] && srs[lc.key].u) && !(srs[lc.key] && srs[lc.key].b === "never")
+    );
+    const hasPotentialUnseenLc = !diag.light && (diag.allowNew || diag.allowTeachDrip) && lcUnseenList.some(lc => {
+      if (diag.commuteHeavy) return true;
+      const trig = lc.triggers || {};
+      if (diag.batchNum === 1 && (lc.category === "quran" || lc.category === "mosque")) return true;
+      if (diag.activeChapNum && (trig.chapters || []).includes(diag.activeChapNum)) return true;
+      return (trig.patterns || []).some(p => everydayPool.some(s => s.pattern === p) || (ctx.grammar || []).some(g => g.patId === p));
+    });
+    const resLc = (hasPotentialUnseenLc && diag.maxTotalNewEffort >= EFFORT["lesson-card"] && (diag.allowNew ? diag.maxNewItems >= 1 : diag.maxDripEffort >= EFFORT["lesson-card"])) ? 1 : 0;
+    const resLcEff = resLc ? EFFORT["lesson-card"] : 0;
+    const resLcDrip = (resLc && !diag.allowNew) ? EFFORT["lesson-card"] : 0;
+
+    const hasUnseenQcWord = !diag.allowNew && diag.allowTeachDrip && diag.targets.vocabUnits >= EFFORT.word &&
+      (ctx.words || []).some(w => /^qc:\d+$/.test(w.key || "") && !usedKeys.has(w.key) && !(srs[w.key] && srs[w.key].u) && !(srs[w.key] && srs[w.key].b === "never"));
+    const resQcEff = (hasUnseenQcWord && resLcEff + EFFORT.word <= diag.maxTotalNewEffort + 0.01 && resLcDrip + EFFORT.word <= diag.maxDripEffort + 0.01) ? EFFORT.word : 0;
+    const resQcDrip = resQcEff;
+
+    const nGramTargetPre = Math.floor((diag.targets.grammarUnits + 0.01) / EFFORT.grammar);
+    const hasSeenReadyGram = (ctx.grammar || []).some(g => {
+      const c = srs[g.key];
+      return c && c.u && c.b !== "never" && (isSlip(c, now) || isDue(c, now));
+    });
+    const hasUnseenGram = (ctx.grammar || []).some(g => !usedKeys.has(g.key) && !(srs[g.key] && srs[g.key].u) && !(srs[g.key] && srs[g.key].b === "never"));
+    const resGram = (diag.allowNew && diag.batchNum === 1 && nGramTargetPre > 0 && !hasSeenReadyGram && hasUnseenGram) ? 1 : 0;
+    const resGramEff = resGram ? EFFORT.grammar : 0;
+
+    const nQuranTargetPre = Math.floor((diag.targets.quranUnits + 0.01) / EFFORT.quran);
+    const hasSeenReadyQuran = (ctx.sentences || []).some(s => {
+      if (s.track !== "quran" || usedKeys.has(s.key)) return false;
+      const c = srs[s.key];
+      return c && c.u && c.b !== "never" && (isSlip(c, now) || isDue(c, now));
+    });
+    const hasUnseenQuran = (ctx.sentences || []).some(s => s.track === "quran" && !usedKeys.has(s.key) && !(srs[s.key] && srs[s.key].u) && !(srs[s.key] && srs[s.key].b === "never"));
+    const resQuran = (diag.allowNew && diag.batchNum === 1 && nQuranTargetPre > 0 && !hasSeenReadyQuran && hasUnseenQuran) ? 1 : 0;
+    const resQuranEff = resQuran ? EFFORT.quran : 0;
+
+    reserveCount = resLc + resGram + resQuran;
+    reserveEffort = resLcEff + resQcEff + resGramEff + resQuranEff;
+    reserveDripEffort = resLcDrip + resQcDrip;
+
     // 1b. Advance active weekly Chapter sentence lessons systematically!
     if (chapPrefix) {
       const chapCandidates = everydayPool
@@ -1080,30 +1182,45 @@
         });
 
       const maxChapSlots = diag.light ? 0 : diag.batchNum === 1 ? Math.min(2, Math.max(1, nSentTarget - chosen.filter(x => x.kind === "sentence").length)) : diag.batchNum === 2 ? 1 : 0;
+      const hasSeenChap = chapCandidates.some(s => !!(srs[s.key] && srs[s.key].u));
+      const maxNewChap = diag.highSlipDebt ? (hasSeenChap || (diag.targets.grammarUnits >= 1 && diag.targets.quranUnits >= 1.5) ? 1 : 2) : maxChapSlots;
       let chapAdded = 0;
+      let newChapAdded = 0;
       for (const cs of chapCandidates) {
         if (chapAdded >= maxChapSlots) break;
         const c = srs[cs.key];
         const seen = !!(c && c.u);
         if (seen && (c.box || 0) >= 3 && !isDue(c, now)) continue;
-        if (!seen && !canTakeNew(cs)) continue;
+        let isDripChap = false;
+        if (!seen) {
+          if (diag.allowNew) {
+            if (!canTakeNew(cs, "sentence")) continue;
+          } else if (newChapAdded < maxNewChap && canTakeDrip(EFFORT.sentence)) {
+            isDripChap = true;
+          } else {
+            continue;
+          }
+          newChapAdded++;
+        }
         const why = seen ? `Ch ${diag.activeChapNum} review` : `new lesson · Ch ${diag.activeChapNum}`;
-        addItem(cs, "sentence", why);
+        addItem(cs, "sentence", why, undefined, isDripChap);
         chapAdded++;
       }
     }
 
     // 1b2. Systematic Mosque, Friday Khutbah & Common Du'ā slot (with Thu/Fri Jumu'ah boost)
+    const isMosqueSent = s => MOSQUE_KEY_RE.test(s.key || "") || (s.src === "prompts" && (s.wordKeys || []).some(k => MOSQUE_KEY_RE.test(k)));
+    const mosqueKeyOf = s => MOSQUE_KEY_RE.test(s.key || "") ? String(s.key || "") : String((s.wordKeys || []).find(k => MOSQUE_KEY_RE.test(k)) || "");
     const jumuahBoost = isJumuahWindow(now);
-    const hasMosquePool = everydayPool.length > 20 && everydayPool.some(s => MOSQUE_KEY_RE.test(s.key || ""));
+    const hasMosquePool = everydayPool.length > 20 && everydayPool.some(isMosqueSent);
     if (!diag.light && hasMosquePool && chosen.filter(x => x.kind === "sentence").length < nSentTarget) {
       const mosqueSents = everydayPool
-        .filter(s => !usedKeys.has(s.key) && MOSQUE_KEY_RE.test(s.key || ""))
+        .filter(s => !usedKeys.has(s.key) && isMosqueSent(s))
         .map(s => ({
           s,
-          sc: scoreCandidate(s, srs, now, hwSet, diag.allowNew, it => {
-            const k = String(it.key || "");
-            const c = srs[k];
+          sc: scoreCandidate(s, srs, now, hwSet, diag.allowNew || diag.allowTeachDrip, it => {
+            const k = mosqueKeyOf(it);
+            const c = srs[it.key] || srs[k];
             const isDueOrSlip = c && c.u && (isSlip(c, now) || isDue(c, now));
             return (/^ev-khutba:/.test(k) ? (jumuahBoost ? 3.2 : 1.6) : /^ev-duas:/.test(k) ? 1.5 : 1.3) + (isDueOrSlip ? 1.4 : 0);
           }, reviewBias)
@@ -1113,15 +1230,17 @@
         .map(x => x.s);
       if (mosqueSents.length) {
         const ms = mosqueSents[0];
+        const mk = mosqueKeyOf(ms);
         const mc = srs[ms.key];
         const mSeen = !!(mc && mc.u);
-        if (mSeen || canTakeNew(ms)) {
-          const mWhy = /^ev-khutba:/.test(ms.key || "")
+        const allowDripMosque = !mSeen && !diag.allowNew && canTakeDrip(EFFORT.sentence);
+        if (mSeen || canTakeNew(ms, "sentence") || allowDripMosque) {
+          const mWhy = /^ev-khutba:/.test(mk)
             ? (mSeen ? "Friday khutbah review" : (jumuahBoost ? "Friday khutbah prep" : "Friday khutbah landmark"))
-            : /^ev-duas:/.test(ms.key || "")
+            : /^ev-duas:/.test(mk)
               ? (mSeen ? "du'ā review" : "common du'ā")
               : (mSeen ? "imam cue review" : "what the imam says");
-          addItem(ms, "sentence", mWhy);
+          addItem(ms, "sentence", mWhy, undefined, allowDripMosque);
         }
       }
     }
@@ -1136,6 +1255,7 @@
         now, srs, log,
         freq: ctx.freq || {},
         homework: hwSet,
+        grammarMap: gramMap,
         size: remSentTarget + 6,
         relaxFrom: Object.keys(srs).length < 30 ? 4 : 2,
         sweetShift: (diag.light || diag.batchNum >= 2) ? 0.65 : 0,
@@ -1180,7 +1300,7 @@
       if (addedRemSents >= remSentTarget) break;
       if (usedKeys.has(s.key)) continue;
       const seen = !!(srs[s.key] && srs[s.key].u);
-      if (!seen && !canTakeNew(s)) continue;
+      if (!seen && !canTakeNew(s, "sentence")) continue;
       const isCommuteUnv = unvSentKeys.has(s.key) || heardEns.has(String(s.en || "").trim().toLowerCase());
       const why = isCommuteUnv ? "commute check — verify on screen"
         : isSlip(srs[s.key], now) ? "slip review"
@@ -1192,12 +1312,21 @@
       addedRemSents++;
     }
     if (chosen.filter(x => x.kind === "sentence").length < Math.min(2, nSentTarget)) {
-      for (const s of everydayPool) {
+      const fbCandidates = everydayPool
+        .filter(s => !usedKeys.has(s.key))
+        .sort((a, b) => ((srs[b.key] && srs[b.key].u) ? 1 : 0) - ((srs[a.key] && srs[a.key].u) ? 1 : 0));
+      for (const s of fbCandidates) {
         if (chosen.filter(x => x.kind === "sentence").length >= nSentTarget) break;
         if (usedKeys.has(s.key)) continue;
-        addItem(s, "sentence", (srs[s.key] && srs[s.key].u) ? "consolidation" : "new sentence — teach");
+        const seen = !!(srs[s.key] && srs[s.key].u);
+        if (!seen && (diag.allowNew ? !canTakeNew(s, "sentence") : (chosen.some(x => x.kind === "sentence") || fbCandidates.some(x => srs[x.key] && srs[x.key].u)))) continue;
+        addItem(s, "sentence", seen ? "consolidation" : "new sentence — teach");
       }
     }
+
+    // Release Grammar reservation upon entering Step 2
+    reserveCount = resLc + resQuran;
+    reserveEffort = resLcEff + resQcEff + resQuranEff;
 
     // 2. Pick Grammar items — preferring patterns exercised by today's sentences + boosted after heavy commutes!
     const activeSentPatterns = new Set(chosen.map(x => x.pattern).filter(p => p && p !== "-"));
@@ -1209,7 +1338,7 @@
           g,
           sc: scoreCandidate(
             g, srs, now, hwSet,
-            diag.allowNew || diag.commuteHeavy || diag.weakFrame === g.patId || activeSentPatterns.has(g.patId),
+            diag.allowNew || (!diag.light && diag.recentPassRate >= 55 && diag.batchNum <= 2 && (diag.commuteHeavy || diag.weakFrame === g.patId || activeSentPatterns.has(g.patId))),
             it => (diag.weakFrame && it.patId === diag.weakFrame ? 4.5 : 0) +
                   (activeSentPatterns.has(it.patId) ? 3.5 : 0) +
                   (diag.commuteHeavy ? 2.5 : 0),
@@ -1219,11 +1348,15 @@
         .filter(x => x.sc > -500)
         .sort((a, b) => b.sc - a.sc);
       const seenPat = new Set();
+      let newGramAdded = 0;
       for (const { g } of gramScored) {
         if (chosen.filter(x => x.kind === "grammar").length >= nGramTarget) break;
         if (effort + EFFORT.grammar > diag.budget + 0.5) break;
+        const gSeen = !!(srs[g.key] && srs[g.key].u);
+        if (!gSeen && (newGramAdded >= 1 || !canTakeUnseenEffort(EFFORT.grammar))) continue;
         if (seenPat.has(g.patId) && gramScored.length > nGramTarget) continue;
         seenPat.add(g.patId);
+        if (!gSeen) newGramAdded++;
         const why = isSlip(srs[g.key], now) ? "grammar slip"
           : diag.commuteHeavy ? `script & vowel check: ${g.grammarName}`
           : activeSentPatterns.has(g.patId) ? `rule in today's sentence: ${g.grammarName}`
@@ -1234,6 +1367,10 @@
 
     const batchKnownNormLookup = buildKnownNormLookup(ctx.words || []);
 
+    // Release Qur'an reservation upon entering Step 3
+    reserveCount = resLc;
+    reserveEffort = resLcEff + resQcEff;
+
     // 3. Pick Qur'an Ayats by ear ("Engine First, Surahs as Proving Ground": Salah first, i+1 composable next, cold dense verses gated)
     const nQuranTarget = Math.floor((diag.targets.quranUnits + 0.01) / EFFORT.quran);
     if (nQuranTarget > 0) {
@@ -1242,7 +1379,7 @@
         .map(q => {
           const rd = ayahReadiness(q, srs, batchKnownNormLookup);
           const seen = !!(srs[q.key] && srs[q.key].u);
-          const sc = scoreCandidate(q, srs, now, hwSet, diag.allowNew || rd.isSalah || rd.isComposable, it => {
+          const sc = scoreCandidate(q, srs, now, hwSet, diag.allowNew || (!diag.light && diag.recentPassRate >= 55 && diag.batchNum <= 2 && (rd.isSalah || rd.isComposable)), it => {
             const c = srs[it.key];
             const dueOrSlip = !!(c && c.u && (isSlip(c, now) || isDue(c, now)));
             let b = unvSentKeys.has(it.key) ? 5.0 : 0;
@@ -1259,6 +1396,8 @@
       for (const { q, rd } of qScored) {
         if (chosen.filter(x => x.kind === "quran").length >= nQuranTarget) break;
         if (effort + EFFORT.quran > diag.budget + 0.5) break;
+        const qSeen = !!(srs[q.key] && srs[q.key].u);
+        if (!qSeen && !canTakeUnseenEffort(EFFORT.quran)) continue;
         const isCommuteUnv = unvSentKeys.has(q.key);
         const why = isCommuteUnv ? "heard on commute — ayah check"
           : isSlip(srs[q.key], now) ? "ayah review"
@@ -1271,21 +1410,41 @@
       }
     }
 
-    // 3b. Lesson Cards (1.0 effort unit, max 1 per batch — teaches Foundations & Qur'ān Moulds before unseen applications!)
+    // Release Lesson Card reservation upon entering Step 3b
+    reserveCount = 0;
+    reserveEffort = resQcEff;
+    reserveDripEffort = resQcDrip;
+
+    // 3b. Lesson Cards (1.0 effort unit, max 1 teach + max 1 review — teaches Foundations & Qur'ān Moulds before unseen applications!)
     const lcRawPool = (ctx.lessonCards || []).filter(lc =>
       lc && lc.key && !usedKeys.has(lc.key) && !exclude.has(lc.key) && !(srs[lc.key] && srs[lc.key].b === "never")
     );
     if (lcRawPool.length && effort + EFFORT["lesson-card"] <= diag.budget + 0.01) {
+      const QURAN_DECODE_ORDER = [
+        "quran-glue-chains",
+        "quran-active-passive",
+        "quran-plural-story",
+        "quran-verb-shifts",
+        "sadr-vs-qalb"
+      ];
+      const qRankOfLc = lc => {
+        const id = lc.lcId || String(lc.key || "").replace(/^lc:/, "");
+        const idx = QURAN_DECODE_ORDER.indexOf(id);
+        return idx >= 0 ? idx : 99;
+      };
       const chosenPatterns = new Set();
       chosen.forEach(x => {
         if (x.pattern && x.pattern !== "-") chosenPatterns.add(x.pattern);
         if (x.patId) chosenPatterns.add(x.patId);
       });
       const hasQuranInBatch = chosen.some(x => x.kind === "quran");
-      const firstUnseenQuranLc = lcRawPool.find(lc => lc.category === "quran" && !(srs[lc.key] && srs[lc.key].u));
+      const firstUnseenQuranLc = lcRawPool
+        .filter(lc => lc.category === "quran" && !(srs[lc.key] && srs[lc.key].u))
+        .sort((a, b) => qRankOfLc(a) - qRankOfLc(b))[0] || null;
       const hasMosqueInBatch = chosen.some(x => MOSQUE_KEY_RE.test(x.key || ""));
       const firstUnseenMosqueLc = lcRawPool.find(lc => lc.category === "mosque" && !(srs[lc.key] && srs[lc.key].u));
       const lcCandidates = [];
+      const canTeachLc = diag.allowNew || diag.allowTeachDrip;
       lcRawPool.forEach(lc => {
         const c = srs[lc.key];
         const seen = !!(c && c.u);
@@ -1293,7 +1452,8 @@
         const patHit = (trig.patterns || []).some(p => chosenPatterns.has(p));
         const wordHit = (trig.words || []).some(w => coveredNormWords.has(stripAr(w).replace(/^ال/, "")));
         const chapHit = !!(diag.activeChapNum && (trig.chapters || []).includes(diag.activeChapNum));
-        const quranFoundationHit = !seen && firstUnseenQuranLc && lc.key === firstUnseenQuranLc.key && (hasQuranInBatch || diag.focus === "ear" || diag.batchNum === 1);
+        const quranEarFocus = hasQuranInBatch || diag.earShare7d < 28 || diag.targets.quranUnits > 0 || diag.batchNum === 1;
+        const quranFoundationHit = !seen && firstUnseenQuranLc && lc.key === firstUnseenQuranLc.key && quranEarFocus;
         const mosqueFoundationHit = !seen && firstUnseenMosqueLc && lc.key === firstUnseenMosqueLc.key && (hasMosqueInBatch || jumuahBoost || diag.batchNum === 1);
         const matchesBatch = patHit || wordHit || chapHit || quranFoundationHit || mosqueFoundationHit;
 
@@ -1301,8 +1461,9 @@
           const r = recallNow(c, now);
           const sc = (isSlip(c, now) ? 24 : 18) + (matchesBatch ? 5 : 0) + (diag.commuteHeavy ? 4 : 0) + (1 - r) * 4;
           lcCandidates.push({ lc, sc, lcMode: "review", autoReveal: false, why: isSlip(c, now) ? "lesson card slip" : "lesson card review" });
-        } else if (!seen && !diag.light && (matchesBatch || diag.commuteHeavy) && (diag.batchNum <= 2 || patHit || diag.commuteHeavy || quranFoundationHit || mosqueFoundationHit)) {
-          const sc = 15 + (patHit ? 6 : 0) + (wordHit ? 3 : 0) + (chapHit ? 2 : 0) + (quranFoundationHit ? 5.5 : 0) + (mosqueFoundationHit ? 3.5 : 0) + (diag.commuteHeavy ? 5 : 0);
+        } else if (!seen && !diag.light && canTeachLc && (matchesBatch || diag.commuteHeavy) && (diag.batchNum <= 2 || patHit || diag.commuteHeavy || quranFoundationHit || mosqueFoundationHit)) {
+          const qBonus = quranFoundationHit ? (qRankOfLc(lc) < 4 ? 6.5 : 3.5) : 0;
+          const sc = 15 + (patHit ? 6 : 0) + (wordHit ? 3 : 0) + (chapHit ? 2 : 0) + qBonus + (mosqueFoundationHit ? 3.5 : 0) + (diag.commuteHeavy ? 5 : 0);
           const why = quranFoundationHit && !patHit && !wordHit
             ? "Qur'ān decoding system — teach first"
             : mosqueFoundationHit && !patHit && !wordHit
@@ -1315,12 +1476,27 @@
         }
       });
       lcCandidates.sort((a, b) => b.sc - a.sc);
-      if (lcCandidates.length) {
-        const best = lcCandidates[0];
-        const copy = Object.assign({}, best.lc, { lcMode: best.lcMode, _autoReveal: best.autoReveal });
-        addItem(copy, "lesson-card", best.why, best.lcMode === "teach" ? "teach" : "review");
+      const bestTeach = lcCandidates.find(c => c.lcMode === "teach") || null;
+      const bestReview = lcCandidates.find(c => c.lcMode === "review") || null;
+      let teachAdded = false;
+      if (bestTeach && (diag.allowNew ? canTakeNew(bestTeach.lc, "lesson-card") : canTakeDrip(EFFORT["lesson-card"]))) {
+        const copy = Object.assign({}, bestTeach.lc, { lcMode: bestTeach.lcMode, _autoReveal: bestTeach.autoReveal });
+        addItem(copy, "lesson-card", bestTeach.why, "teach", !diag.allowNew);
+        teachAdded = true;
+      }
+      if (bestReview) {
+        const reserveForWords = teachAdded && diag.targets.vocabUnits >= 2 ? 1.0 : 0;
+        if (effort + EFFORT["lesson-card"] <= diag.budget - reserveForWords + 0.01) {
+          const copy = Object.assign({}, bestReview.lc, { lcMode: bestReview.lcMode, _autoReveal: bestReview.autoReveal });
+          addItem(copy, "lesson-card", bestReview.why, "review", false);
+        }
       }
     }
+
+    // Release Core Qur'ān word reservation upon entering Step 4
+    reserveCount = 0;
+    reserveEffort = 0;
+    reserveDripEffort = 0;
 
     // 4. Fill remaining effort budget with Vocabulary words (0.5 each — Core Qur'ānic frequency rank + commute verification)
     const qcRankOf = (w) => {
@@ -1338,10 +1514,11 @@
     const wordScored = wordPool
       .map(w => {
         const qRank = qcRankOf(w);
+        const allowCandidate = diag.allowNew || unvWordKeys.has(w.key) || (diag.allowTeachDrip && qRank !== null);
         return {
           w,
           qRank,
-          sc: scoreCandidate(w, srs, now, hwSet, diag.allowNew || unvWordKeys.has(w.key), it => {
+          sc: scoreCandidate(w, srs, now, hwSet, allowCandidate, it => {
             let b = unvWordKeys.has(it.key) ? 8.0 : 0;
             if (qRank !== null) {
               if (qRank < 35) b += 3.0 - (qRank / 35) * 0.4;
@@ -1362,7 +1539,7 @@
       .sort((a, b) => b.sc - a.sc);
 
     const maxWords = Math.min(wordScored.length, Math.max(0, Math.round((diag.budget - effort) / EFFORT.word)));
-    const pushWordItem = (w, why) => {
+    const pushWordItem = (w, why, isDrip) => {
       const isCommuteUnv = unvWordKeys.has(w.key);
       const qRank = qcRankOf(w);
       addItem({
@@ -1375,30 +1552,38 @@
         src: "vocab",
         wordSrc: (w.src === "quran" || qRank !== null) ? "quran" : (w.src || "everyday"),
         track: (w.src === "quran" || qRank !== null) ? "quran-word" : "vocab"
-      }, "word", why, isCommuteUnv ? "commute-verify" : undefined);
+      }, "word", why, isCommuteUnv ? "commute-verify" : undefined, isDrip);
     };
 
-    // Ensure steady daily progress through the Top 151 Core Qur'ānic Words in Batch 1 when >= 2 word slots exist
-    let reservedTopQc = null;
-    if (diag.batchNum === 1 && !diag.light && maxWords >= 2) {
-      const topQcEntry = wordScored.find(x => x.qRank !== null && x.qRank < 90);
-      if (topQcEntry) reservedTopQc = topQcEntry;
-    }
+    // Ensure steady daily progress through the Top 151 Core Qur'ānic Words in Batch 1 (1–2 slots, even alongside word slips!)
+    const qcTargetCount = (diag.batchNum === 1 && !diag.light && maxWords >= 4) ? 2 : (diag.batchNum === 1 && !diag.light && maxWords >= 2) ? 1 : 0;
+    const reservedQcList = qcTargetCount > 0 ? wordScored.filter(x => x.qRank !== null && x.qRank < 90) : [];
 
     for (let i = 0; i < wordScored.length && effort + EFFORT.word <= diag.budget + 0.01; i++) {
+      if (chosen.filter(x => x.kind === "word").length >= maxWords) break;
       const w = wordScored[i].w;
       const c = srs[w.key];
       const seen = !!(c && c.u);
       const isCommuteUnv = unvWordKeys.has(w.key);
-      if (!seen && !isCommuteUnv && !canTakeNew(w) && wordScored.slice(i + 1).some(x => srs[x.w.key] && srs[x.w.key].u)) continue;
-      if (chosen.filter(x => x.kind === "word").length >= maxWords) break;
+      const isDripQc = wordScored[i].qRank !== null && !seen && !diag.allowNew && canTakeDrip(EFFORT.word);
+      if (!seen && !isCommuteUnv && !canTakeNew(w, "word") && !isDripQc) continue;
+
       const remainingSlots = maxWords - chosen.filter(x => x.kind === "word").length;
-      const hasQcPicked = chosen.some(x => x.kind === "word" && (x.wordSrc === "quran" || /^qc:/.test(x.key || "")));
-      if (reservedTopQc && !hasQcPicked && remainingSlots === 1 && !usedKeys.has(reservedTopQc.w.key) && wordScored[i].qRank === null && !isCommuteUnv && !isSlip(c, now)) {
-        const qrw = reservedTopQc.w;
+      const qcPickedCount = chosen.filter(x => x.kind === "word" && (x.wordSrc === "quran" || /^qc:/.test(x.key || ""))).length;
+      const needQc = Math.max(0, qcTargetCount - qcPickedCount);
+      const nextQc = needQc > 0 ? reservedQcList.find(x => {
+        if (usedKeys.has(x.w.key)) return false;
+        const qcSeen = !!(srs[x.w.key] && srs[x.w.key].u);
+        if (qcSeen) return true;
+        if (diag.allowNew) return canTakeNew(x.w, "word");
+        return canTakeDrip(EFFORT.word);
+      }) : null;
+      if (nextQc && remainingSlots <= needQc && wordScored[i].qRank === null && !isCommuteUnv) {
+        const qrw = nextQc.w;
         const qrc = srs[qrw.key];
         const qrSeen = !!(qrc && qrc.u);
-        pushWordItem(qrw, qrSeen ? (isDue(qrc, now) ? "due core Qur'ān word" : "core Qur'ān review") : "top Qur'ān core — teach");
+        pushWordItem(qrw, qrSeen ? (isDue(qrc, now) ? "due core Qur'ān word" : "core Qur'ān review") : "top Qur'ān core — teach", !qrSeen && !diag.allowNew);
+        i--;
         continue;
       }
       const qRank = wordScored[i].qRank;
@@ -1409,7 +1594,7 @@
         : seen ? "word review"
         : qRank !== null ? "top Qur'ān core — teach"
         : "new word — teach";
-      pushWordItem(w, why);
+      pushWordItem(w, why, isDripQc);
     }
 
     // 5. Top up if effort is still short of budget
@@ -1421,6 +1606,7 @@
       for (const s of extraSents) {
         if (effort + EFFORT.sentence > diag.budget + 0.5) break;
         const seen = !!(srs[s.key] && srs[s.key].u);
+        if (!seen && !canTakeNew(s, "sentence")) continue;
         addItem(s, "sentence", seen ? "consolidation" : "new sentence — teach");
       }
     }
@@ -1562,10 +1748,11 @@
       }
     }
 
+    const isCommuteMosque = s => MOSQUE_KEY_RE.test(s.key || "") || (s.src === "prompts" && (s.wordKeys || []).some(k => MOSQUE_KEY_RE.test(k)));
     // Weave in 1 Mosque / Friday Khutbah / Common Du'ā phrase on commute
-    const mosquePick = !chapPicked.some(s => MOSQUE_KEY_RE.test(s.key || ""))
-      ? (freeTrySents.find(s => MOSQUE_KEY_RE.test(s.key || "") && !usedSentKeys.has(s.key)) ||
-         allSentences.find(s => MOSQUE_KEY_RE.test(s.key || "") && !usedSentKeys.has(s.key) && !(srs[s.key] && (srs[s.key].box || 0) >= 3 && !isDue(srs[s.key], now))))
+    const mosquePick = !chapPicked.some(isCommuteMosque)
+      ? (freeTrySents.find(s => isCommuteMosque(s) && !usedSentKeys.has(s.key)) ||
+         allSentences.find(s => isCommuteMosque(s) && !usedSentKeys.has(s.key) && !(srs[s.key] && (srs[s.key].box || 0) >= 3 && !isDue(srs[s.key], now))))
       : null;
 
     // Merge with FreeTry Say-Your-Day sentences (up to 6 total spoken sentences)

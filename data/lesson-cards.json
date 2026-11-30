@@ -95,8 +95,7 @@
       },
       "triggers": {
         "patterns": [
-          "negation",
-          "laysa"
+          "negation"
         ],
         "words": [
           "لَمْ",
@@ -206,8 +205,7 @@
       },
       "triggers": {
         "patterns": [
-          "tenses",
-          "future"
+          "tenses"
         ],
         "words": [
           "قَرَأْتُ",
@@ -382,7 +380,6 @@
       },
       "triggers": {
         "patterns": [
-          "possessive",
           "prep-pron",
           "pronouns"
         ],
@@ -470,7 +467,8 @@
       "triggers": {
         "patterns": [
           "idafa",
-          "adj"
+          "gender",
+          "nominal"
         ],
         "words": [
           "مِفْتَاح",
@@ -735,7 +733,8 @@
       },
       "triggers": {
         "patterns": [
-          "an-verb"
+          "tenses",
+          "questions"
         ],
         "words": [
           "مُسَاعَدَة",
@@ -826,7 +825,7 @@
       },
       "triggers": {
         "patterns": [
-          "numbers"
+          "ordinals"
         ],
         "words": [
           "الجُمُعَة",
@@ -1117,7 +1116,7 @@
       "triggers": {
         "patterns": [
           "alladhina",
-          "past-present"
+          "tenses"
         ],
         "words": [
           "آمَنُوا",
@@ -1326,8 +1325,8 @@
       "triggers": {
         "patterns": [
           "imperative",
-          "idaafa",
-          "verbless"
+          "idafa",
+          "nominal"
         ],
         "words": [
           "خُطْبَة",
@@ -1338,7 +1337,7 @@
         ],
         "chapters": []
       },
-      "audioCue": "Lesson Card: How Every Friday Khutbah Unfolds. Every khutbah follows five landmarks you can hear by ear. First the khatib praises Allah and recites the taqwa verses calling O you who believe. Second comes amma ba'du, which literally means now then and marks the exact start of today's topic. Third, he sits briefly and opens the second khutbah, reciting inna llaha wa mala'ikatahu to trigger blessings on the Prophet followed by community du'as ending in Amin. Finally, he closes with inna llaha ya'muru bil-adli wal-ihsan and wa-aqimi s-salah, signalling everyone to stand for prayer."
+      "audioCue": "Lesson card rule: In a Friday khutbah, amma ba-du marks the topic start, the Prophet's blessing leads into du'as, and wa-aqimi s-salah cues standing for prayer."
     },
     {
       "id": "duas-and-imam",
@@ -1437,7 +1436,7 @@
         ],
         "chapters": []
       },
-      "audioCue": "Lesson Card: The Du'a and Imam Command Kit. Almost every du'a opens with Rabbi meaning my Lord, Rabbana meaning our Lord, or Allahumma meaning O Allah, followed immediately by a bare Arabic command such as ighfir meaning forgive or zidni meaning increase me. When the imam faces the congregation, he switches to plural commands ending in u: istawu means stand straight, taqaddamu means step forward, and aqimu s-sufuf means straighten the rows. Knowing those two command switches unlocks both du'a and live masjid speech."
+      "audioCue": "Lesson card rule: Du'as call Allah with Rabbana or Allahumma plus a bare command; imam row cues use plural -oo endings like istawu and aqimu s-sufuf."
     },
     {
       "id": "verb-patterns",

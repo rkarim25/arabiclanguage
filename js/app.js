@@ -60,6 +60,7 @@ const EVERYDAY_LIST = [
   { id: "greetings", title: "التَّحِيَّات", hint: "greetings & politeness" },
   { id: "questions", title: "أَدَوَات الاِسْتِفْهَام", hint: "question words" },
   { id: "numbers", title: "الأَرْقَام", hint: "numbers 1–10" },
+  { id: "numbers-big", title: "الأَرْقَام ١١–١٠٠٠", hint: "numbers 11–1000" },
   { id: "time", title: "كَلِمَات الوَقْت", hint: "now, today, tomorrow" },
   { id: "lesson-home", title: "شَقَّتُك", hint: "your flat, room by room — class, 30 Aug" },
   { id: "lesson-week", title: "أَيَّام الأُسْبُوع", hint: "the days of the week — class, 30 Aug" },
@@ -79,6 +80,7 @@ const EVERYDAY_LIST = [
   { id: "help", title: "المُسَاعَدَة", hint: "Umrah: asking for help" },
   { id: "masjid", title: "فِي المَسْجِد", hint: "what the imam says — lines, iqama, janazah" },
   { id: "khutba", title: "خُطْبَة الجُمُعَة", hint: "Friday khutbah stock phrases" },
+  { id: "duas", title: "الأَدْعِيَة وَالأَذْكَار", hint: "common Qur'ānic & salah du'ās" },
   { id: "lesson-routine", title: "يَوْمُ العَمَلِ وَالعُطْلَةِ", hint: "daily routine, work day & weekend — class, 27 Sep" },
   { id: "lesson-muawwidhatayn", title: "المُعَوِّذَتَانِ", hint: "the protection surahs, concept by concept — class, 27 Sep" },
   { id: "lesson-village", title: "رِحْلَةٌ إِلَى القَرْيَةِ", hint: "the village: food, meals, ordinals & the clock — class, 11 Oct" },
@@ -1471,7 +1473,7 @@ async function computeMilestones() {
   log.forEach(x => {
     if (x.e === "mstest" && x.pass) history.push({ t: x.t, label: `${x.mode === "official" ? "🏅 Certified" : "📝 Mock passed"}: ${TEST_TITLES[x.ms] || x.ms} — ${x.score}/${x.total}` });
     if (x.e === "qtest-done") history.push({ t: x.t, label: `📖 Surah ${surahName(x.surah)} word-meanings test — ${x.score}/${x.total}` });
-    if (x.e === "qlisten-test") history.push({ t: x.t, label: `${x.pass ? "🎧 Certified by ear" : "🎧 Cold listen attempt"}: Surah ${surahName(x.surah)} — ${x.score}/${x.total}` });
+    if (x.e === "qlisten-test" && x.score !== undefined) history.push({ t: x.t, label: `${x.pass ? "🎧 Certified by ear" : "🎧 Cold listen attempt"}: Surah ${surahName(x.surah)} — ${x.score}/${x.total}` });
     if (x.e === "drill-done") history.push({ t: x.t, label: `⚡ Drilled ${groupName(x.fam)} — ${x.score}/${x.total} in ${x.secs}s` });
     if (x.e === "gtest-done" && x.score === x.total) history.push({ t: x.t, label: `🧩 Grammar pattern "${x.g}" — ${x.score}/${x.total}` });
   });
@@ -1736,6 +1738,21 @@ function normalizeAr(s) {
     .replace(/[^؀-ۿ\s]/g, "")
     .replace(/\s+/g, " ")
     .trim();
+}
+function vocKey(s) {
+  return String(s || "")
+    .replace(/\u06E1/g, "\u0652")
+    .replace(/[\u0640\u06D6-\u06ED\u0653]/g, "")
+    .replace(/ٱ/g, "ا")
+    .replace(/(^|\s)ال\u0652/g, "$1ال")
+    .replace(/\u064E?\u0670/g, "\u0670")
+    .replace(/\u0621\u064E?\u0627/g, "آ")
+    .replace(/([\u064E-\u0650\u064B-\u064D])\u0651/g, "\u0651$1")
+    .replace(/^([؀-ۿ])\u0651/, "$1")
+    .replace(/[؟،؛.!?,]/g, "")
+    .replace(/\u0652(?=\s|$)/g, "")
+    .replace(/وا\u0652(?=\s|$)/g, "وا")
+    .replace(/\s+/g, " ").trim();
 }
 
 /* ---------- transliteration for fully-vocalized text ----------
@@ -2446,7 +2463,7 @@ function reciteVerse(surahN, ayah, fallbackText, rate) {
    the lesson looked like unrelated nonsense. Stamping the data URLs makes the
    pairing impossible: a new build asks for a URL the old cache does not hold.
    The service worker still answers offline via its ignoreSearch fallback. */
-const DATA_V = "mx2wkws1";
+const DATA_V = "mx33ihl6";
 if (typeof window !== "undefined" && window.fetch) {
   const _f = window.fetch.bind(window);
   window.fetch = (u, o) => (typeof u === "string" && /^data\/[^?]+\.json$/.test(u))
@@ -3234,13 +3251,25 @@ fetch("data/aliases.json").then(r => r.json()).then(d => {
 }).catch(() => {});
 function mnemFor(ar) {
   if (!ar) return null;
-  const bare = stripTashkeel(ar).replace(/[^؀-ۿ\s]/g, "").replace(/^ال/, "").trim();
+  const exact = String(ar).trim();
+  if (MNEM[exact]) return MNEM[exact];
+  const bareFull = stripTashkeel(ar).replace(/[^؀-ۿ\s]/g, "").trim();
+  if (MNEM[bareFull]) return MNEM[bareFull];
+  const bare = bareFull === "الله" ? bareFull : bareFull.replace(/^ال/, "").trim();
   if (MNEM[bare]) return MNEM[bare];
-  const firstWord = stripTashkeel(ar.split(/\s+/)[0]).replace(/[^؀-ۿ\s]/g, "").replace(/^ال/, "").trim();
+  const firstRaw = exact.split(/\s+/)[0];
+  if (MNEM[firstRaw]) return MNEM[firstRaw];
+  const firstFull = stripTashkeel(firstRaw).replace(/[^؀-ۿ\s]/g, "").trim();
+  if (MNEM[firstFull]) return MNEM[firstFull];
+  const firstWord = firstFull === "الله" ? firstFull : firstFull.replace(/^ال/, "").trim();
   if (MNEM[firstWord]) return MNEM[firstWord];
-  const norm = normalizeAr(ar).replace(/^ال/, "");
+  const normFull = normalizeAr(ar);
+  if (MNEM[normFull]) return MNEM[normFull];
+  const norm = normFull === "الله" ? normFull : normFull.replace(/^ال/, "");
   if (MNEM[norm]) return MNEM[norm];
-  const firstNorm = normalizeAr(ar.split(/\s+/)[0]).replace(/^ال/, "");
+  const firstNormFull = normalizeAr(firstRaw);
+  if (MNEM[firstNormFull]) return MNEM[firstNormFull];
+  const firstNorm = firstNormFull === "الله" ? firstNormFull : firstNormFull.replace(/^ال/, "");
   return MNEM[firstNorm] || null;
 }
 /* Put a 💡 in btnHost and a hidden full-width hook row right after tr.
@@ -3324,14 +3353,66 @@ function mountBucketBar(slot, key, onSet) {
    re-run on every page load, so a twin resurrected by a stale device's sync
    is cleaned again on the next visit. */
 let _pageWordKeys = null;
+let _pageVocKeys = null;
+let _ambigNorms = null;
+let _hasRegisteredWordKeys = false;
+if (typeof globalThis !== "undefined") globalThis._hasRegisteredWordKeys = false;
+const CROSS_CORPUS_AMBIG_NORMS = new Set([
+  "من", "ان", "ملك", "علم", "رزق", "كتب", "عمل", "فلق", "عقد", "دور", "سلم",
+  "حي", "يوم", "رحيم", "اخرج", "حمد", "احب", "انت", "اكل", "ذهب", "بيت",
+  "رحم", "درس", "شكر", "طلب", "سمع", "نظر", "حسد", "ثمن", "ذكر", "فصل", "قدر",
+  "علي", "جنة", "له", "لله", "سعي", "كنس", "اتقي", "ذي", "وجد", "غفر",
+  "اغفر", "استغفر", "سجد", "خلق", "امر", "قتل", "نصر", "صبر", "ام", "اذن",
+  "اذا", "ثم", "اذهب", "اسمع", "انظر", "اجلس", "اقرا", "استمع", "اسكن", "سكن",
+  "يصلي", "صلي", "يحيي", "عم", "عين", "قيمة", "امين", "سنة", "حبا", "لما",
+  "ثوب", "بلد", "اخر", "اخرة", "امام", "احد", "اولي", "عشرة", "عشر", "حار",
+  "غال", "ه", "ي", "ا", "الي", "الا", "اله", "اعلي", "اوحي", "اعطي", "اي",
+  "هدي", "صلاة", "اسم", "اب", "اخ", "مال", "ماله", "رب", "ربهم", "ربك", "ربه",
+  "انهم", "لهم", "لنا", "ومن", "وان", "والي", "وانت", "قدمت", "ناديه", "كنتم",
+  "كنت", "اكلت", "علمت", "قتلت", "اشتريت", "استيقظت", "تقبل", "اتقوا", "ذات",
+  "تبت", "صفا", "مقام", "شعر", "قلب", "نفس", "روح", "حق", "دين"
+]);
 /* exact norm first; else fold a feminine ة onto its lemma (واسعة → واسع) —
    only as a fallback, so a distinct ة-word with its own card still wins */
 function _wordKeyFor(norm) {
   if (!_pageWordKeys || !norm) return null;
+  if (_ambigNorms && _ambigNorms.has(norm)) return null;
   return _pageWordKeys[norm] || (norm.endsWith("ة") ? _pageWordKeys[norm.slice(0, -1)] : null) || null;
 }
-function registerWordKeys(map) {
-  _pageWordKeys = map;
+function registerWordKeys(map, vocMap, ambigNorms) {
+  _pageVocKeys = vocMap || null;
+  _hasRegisteredWordKeys = Boolean(map);
+  const mergedAmbig = new Set(CROSS_CORPUS_AMBIG_NORMS);
+  if (ambigNorms && typeof ambigNorms[Symbol.iterator] === "function") {
+    for (const b of ambigNorms) if (b) mergedAmbig.add(b);
+  }
+  if (vocMap && typeof normalizeAr === "function") {
+    const byBare = new Map();
+    Object.keys(vocMap).forEach(vk => {
+      const rawBare = normalizeAr(vk);
+      const bare = rawBare === "الله" ? rawBare : rawBare.replace(/^ال/, "");
+      if (!bare) return;
+      if (!byBare.has(bare)) byBare.set(bare, new Set());
+      byBare.get(bare).add(vk);
+    });
+    for (const [b, s] of byBare.entries()) {
+      if (s.size > 1) mergedAmbig.add(b);
+    }
+  }
+  _ambigNorms = mergedAmbig;
+  if (map && typeof map === "object") {
+    const filtered = {};
+    for (const k of Object.keys(map)) {
+      if (k && map[k] && !_ambigNorms.has(k)) filtered[k] = map[k];
+    }
+    _pageWordKeys = filtered;
+  } else {
+    _pageWordKeys = null;
+  }
+  if (typeof globalThis !== "undefined") {
+    globalThis._ambigNorms = _ambigNorms;
+    globalThis._hasRegisteredWordKeys = _hasRegisteredWordKeys;
+  }
   const srs = getSrs();
   let fixed = 0;
   for (const id of Object.keys(srs)) {
@@ -3352,7 +3433,31 @@ function registerWordKeys(map) {
   }
 }
 function pageWordKey(disp) {
-  return _wordKeyFor(normalizeAr(String(disp)).replace(/^ال/, ""));
+  const rawDisp = String(disp || "");
+  if (_pageVocKeys && typeof vocKey === "function") {
+    const vk = vocKey(rawDisp);
+    if (vk && _pageVocKeys[vk]) return _pageVocKeys[vk];
+    const stripAlShadda = s => String(s || "").replace(/^ال([\u0600-\u06FF])\u0651/, "$1").replace(/^ال/, "");
+    const isAllahVk = typeof normalizeAr === "function" && normalizeAr(vk) === "الله";
+    const vkBare = isAllahVk ? vk : stripAlShadda(vk);
+    if (vkBare && vkBare !== vk && _pageVocKeys[vkBare]) return _pageVocKeys[vkBare];
+    // Case-ending, tanwin-alif (مَلَكًا -> مَلَك), and sun-shadda (السُّلَّمُ -> سُلَّم) fallback
+    const stem = vk.split(" ").map(w => {
+      w = w.replace(/[\u064B\u064C\u064D\u064F\u0650]$/g, "");
+      w = w.replace(/\u064B\u0627$/g, "").replace(/\u0627\u064B$/g, "");
+      if (/^ال/.test(w) || /\u0629\u064E$/.test(w)) w = w.replace(/\u064E$/g, "");
+      return w;
+    }).join(" ");
+    if (stem && _pageVocKeys[stem]) return _pageVocKeys[stem];
+    const isAllahStem = typeof normalizeAr === "function" && normalizeAr(stem) === "الله";
+    const stemBare = isAllahStem ? stem : stripAlShadda(stem);
+    if (stemBare && stemBare !== stem && _pageVocKeys[stemBare]) return _pageVocKeys[stemBare];
+    if (/[\u064B-\u065F\u0670]/.test(rawDisp)) return null;
+  }
+  const rawNorm = normalizeAr(rawDisp);
+  const bare = rawNorm === "الله" ? rawNorm : rawNorm.replace(/^ال/, "");
+  if (typeof _ambigNorms !== "undefined" && _ambigNorms && _ambigNorms.has(bare)) return null;
+  return _wordKeyFor(bare);
 }
 
 /* Hydrate missing chap:N:i SRS entries from real historical chapter test-item & sent-drill log events */
@@ -3566,7 +3671,7 @@ function famLookup(word) {
     const m = base.match(/^(.*?)(?:هم|هن|كم|كن|نا|ني|ها|هما|كما|[هيك]|[ويا]ن|ات)$/);
     if (!m) return null;
     let stem = m[1];
-    if (stem.endsWith("ت")) stem = stem.slice(0, -1) + "ه";
+    if (stem.endsWith("ت")) stem = stem.slice(0, -1) + "ة";
     return stem;
   };
 
@@ -4570,14 +4675,20 @@ function generateLearnerDossierMarkdown(currentContext) {
     md += `\n`;
   }
 
-  md += `## 5. Active Focus, 17 Lesson Cards & High-Value Mnemonics\n`;
-  md += `- **Active Chapter 4 (Daily Routine, Time & Tenses):** Advancing weekly sentences automatically via unified Practice & Commute sessions (Chapters 1–3 mastered 100%).\n`;
-  md += `- **3 Past → Present Verb Engines (lc:verb-patterns — unseen on site!):** (1) Plain 3-letter root squeezes 1st letter silent (**ذَهَبَ ← أَذْهَبُ / يَذْهَبُ**); (2) Doubled middle (**عَلَّمَ ← يُعَلِّمُ**) or opening أَ- (**أَرَادَ ← يُرِيدُ / أُرِيدُ**) flips prefix to **yu- / u-** + **-i-**; (3) **تَـ** verbs keep their **تَـ** (**تَعَلَّمَ ← يَتَعَلَّمُ / أَتَعَلَّمُ**; two t's in **تَتَعَلَّمُ**!).\n`;
-  md += `- **8 Core Persons vs All 14 Persons (lc:arabic-persons — unseen on site!):** Our 8-person core (**أَنَا · أَنْتَ · أَنْتِ · هُوَ · هِيَ · نَحْنُ · أَنْتُمْ · هُمْ**) covers ~97% of everyday speech (already includes feminine **أَنْتِ** for Saba: **هَلْ ذَهَبْتِ؟ / تَذْهَبِينَ**); duals (**هُمَا / أَنْتُمَا**) & fem. plurals (**هُنَّ / أَنْتُنَّ**) wait for ear recognition.\n`;
-  md += `- **5 Negation Pairings (lc:negation — still unseen!):** Past = **لَمْ أَذْهَبْ** (jussive) OR **مَا ذَهَبْتُ** (past) — **NEVER ✗ لَا ذَهَبْتُ** (wish/curse!). Present = **لَا أَذْهَبُ**; Future = **لَنْ أَذْهَبَ**; Nominal = **لَيْسَ**.\n`;
-  md += `- **Verb Tenses incl. She & They (lc:verb-tenses):** Past = **ذَهَبَتْ / ذَهَبُوا** (-at / -ū), Present = **تَذْهَبُ / يَذْهَبُونَ**, Future = **سَتَذْهَبُ / سَيَذْهَبُونَ** (only هُمْ takes the plural tail -ūna/-ū; نَحْنُ is plain **نَذْهَبُ**).\n`;
-  md += `- **4-Pillar Qur'an Ear Moulds & Pillar 5 Mosque Maps:** Glue & Pronoun Chains (**فِيهَا / عَلَيْهِمْ / لَهُمْ / إِنَّهُمْ** — *lc:quran-glue-chains*), Active Doer vs Passive Done-To (**حَاسِد** vs **مَغْضُوب / مَرْفُوعَة** — *lc:quran-active-passive*), Plural Story (*lc:quran-plural-story*), Verb Form Shifts II/IV/X (**عَلَّمَ / أَنْزَلَ / اسْتَغْفَرَ** — *lc:quran-verb-shifts*), plus Friday Khutbah & Imam cues (**أَمَّا بَعْدُ / عِبَادَ اللَّهِ / رَبَّنَا آتِنَا** — *lc:khutbah-roadmap*, *lc:duas-and-imam*).\n`;
-  md += `- **Priority Slips & Recent Wins to Weave In (Prompt YY):** Recent verb-flip slips: **عَلِمَ ← يَعْلَمُ / أَعْلَمُ** (gt:tenses:2 rated no — queued in Comeback Batch 1!), **قَالُوا ← يَقُولُونَ** (gt:tenses:1 rated maybe), and **سَأَلَ ← يَسْأَلُ** (qc:116 he asked rated no); plus tonight's 6-item 🌱 Gentle Comeback Batch 1 (**إِنَّ** qc:6, **عَبَدْتُ اللهَ** s:vb:19, **يَعْلَمُ** gt:tenses:2, **اليَوْم** ph-time:0, **السَّرِيرُ مُرِيحٌ.** cls:c-2026-08-30:37, **مَٰلِكِ يَوْمِ ٱلدِّينِ** 1:4) and recent anchors **المِصْبَاحُ صَغِيرٌ**, **الجَوُّ بَارِدٌ اليَوْمَ.**, **عِنْدِي اجْتِمَاعٌ فِي الصَّبَاحِ.**, **أَعُودُ إِلَى البَيْتِ فِي المَسَاءِ.**, **كَيْفَ كَانَ يَوْمُكِ؟** (lc:pronoun-attachments), **مِصْعَد** (lift/elevator — صَعِدَ ascend), **تَقَبَّلَ اللهُ**, **أُحِبُّ القَهْوَةَ كَثِيرًا**, **المَسَاءُ لِلْعَائِلَةِ**, **طَابِق** (floor/storey), **مَرَّة** (occasion: مَرَّةً أُخْرَى), **الأَحَد / الاِثْنَيْن**, **ٱلْمَغْضُوبِ** (1:7), **أُرَتِّبُ**, **حَفْلَة**, **عُقَد** (113:4), **تَكَلَّمْ بِبُطْءٍ مِنْ فَضْلِكَ**. *(Active anchors: **373 raw & alias-resolved 🟢 green / 753 🟡 amber refresh** after 545 cooled across 5.5d gap, **918 Box ≥ 2**, **0/18 Al-Fātiḥah ear words** holding Qur'ān A1, first green Lesson Card **lc:verb-tenses → Box 3 🟢**, **أُمِّي مُعَلِّمَةٌ** ✓ + nominal **3/3**, **أَرَادَ** ✓, **ٱلرَّحْمَٰنِ ٱلرَّحِيمِ** 1:3 → Box 4 🟢, **هَلْ / عَبَدْتُ اللهَ / تَقَبَّلَ الله** → Box 3 🟢, **40% Mushaf / 59 Core Qur'ān words**!)*\n`;
+  const activeChapNum = caps && caps.sentences && caps.sentences.activeChapNum;
+  const activeChapLabel = activeChapNum
+    ? `Active Chapter ${activeChapNum} (${caps.sentences.activeChapSolid || 0}/${caps.sentences.activeChapTotal || 10} lines solid)`
+    : "Active Weekly Chapter";
+  const shakyPats = (caps && caps.concepts && Array.isArray(caps.concepts.shakyPatterns) && caps.concepts.shakyPatterns.length)
+    ? ` Shaky grammar areas: ${caps.concepts.shakyPatterns.slice(0, 4).join(", ")}.`
+    : "";
+  md += `## 5. Active Focus, Core Mental Maps & High-Value Anchors\n`;
+  md += `- **${activeChapLabel}:** Advancing weekly conversational sentences automatically via unified Practice & Commute sessions.${shakyPats}\n`;
+  md += `- **3 Past → Present Verb Engines:** (1) Plain 3-letter root squeezes 1st letter silent (**ذَهَبَ ← أَذْهَبُ / يَذْهَبُ · عَلِمَ ← يَعْلَمُ · سَأَلَ ← يَسْأَلُ**); (2) Doubled middle (**عَلَّمَ ← يُعَلِّمُ**) or opening أَ- (**أَرَادَ ← يُرِيدُ / أُرِيدُ**) flips prefix to **yu- / u-** + **-i-**; (3) **تَـ** verbs keep their **تَـ** (**تَعَلَّمَ ← يَتَعَلَّمُ / أَتَعَلَّمُ**; two t's in **تَتَعَلَّمُ**!).\n`;
+  md += `- **8 Core Persons vs All 14 Persons:** Our 8-person core (**أَنَا · أَنْتَ · أَنْتِ · هُوَ · هِيَ · نَحْنُ · أَنْتُمْ · هُمْ**) covers ~97% of everyday speech (already includes feminine **أَنْتِ** for Saba: **هَلْ ذَهَبْتِ؟ / تَذْهَبِينَ**); duals (**هُمَا / أَنْتُمَا**) & fem. plurals (**هُنَّ / أَنْتُنَّ**) wait for ear recognition.\n`;
+  md += `- **5 Negation Pairings:** Past = **لَمْ أَذْهَبْ** (jussive) OR **مَا ذَهَبْتُ** (past) — **NEVER ✗ لَا ذَهَبْتُ** (wish/curse!). Present = **لَا أَذْهَبُ**; Future = **لَنْ أَذْهَبَ**; Nominal = **لَيْسَ**.\n`;
+  md += `- **Verb Tenses incl. She & They:** Past = **ذَهَبَتْ / ذَهَبُوا** (-at / -ū), Present = **تَذْهَبُ / يَذْهَبُونَ**, Future = **سَتَذْهَبُ / سَيَذْهَبُونَ** (only هُمْ takes the plural tail -ūna/-ū; نَحْنُ is plain **نَذْهَبُ**).\n`;
+  md += `- **4-Pillar Qur'an Ear Moulds & Mosque Maps:** Glue & Pronoun Chains (**فِيهَا / عَلَيْهِمْ / لَهُمْ / إِنَّهُمْ**), Active Doer vs Passive Done-To (**حَاسِد** vs **مَغْضُوب / مَرْفُوعَة**), Plural Story, Verb Form Shifts II/IV/X (**عَلَّمَ / أَنْزَلَ / اسْتَغْفَرَ**), plus Friday Khutbah & Imam cues (**أَمَّا بَعْدُ / عِبَادَ اللَّهِ / رَبَّنَا آتِنَا**).\n`;
   md += `- **Look-Alike & Nuance Anchors:** أَعُودُ (plain د = return home) vs أَعُوذُ (dotted ذ = seek refuge); جَوْزَة (ج leads walnut) vs زَوْجَة (ز leads wife); price triplet ثَمَن (value) vs سِعْر (shop tag) vs أُجْرَة (taxi fare); Surah An-Nās صُدُور (outer chest courtyard) vs قُلُوب (locked heart).\n\n`;
   if (currentContext && currentContext.sentences) {
     md += `\n## 6. Current Target Sentences to Practice\n`;

@@ -450,18 +450,31 @@ function activeMinutes() {
 }
 
 /* ---------- local mini-analysis for the dashboard ---------- */
+const _FRIENDLY_BUCKET = {
+  weak: "needs work",
+  learning: "still building",
+  repeat: "for quick repeat",
+  later: "needs a refresh"
+};
+function _friendlyBucket(b) {
+  return _FRIENDLY_BUCKET[String(b || "").toLowerCase()] || "for review";
+}
+function _friendlyWordLabel(x) {
+  if (!x) return "";
+  return String(x.wordAr || x.ar || x.wordEn || x.en || "").replace(/<[^>]*>/g, "").trim();
+}
 function weakSpots(limit) {
   const log = store.get(LOG_KEY, []);
   const scores = {}; // key -> {label, weight}
   const bump = (k, label, w) => {
-    scores[k] = scores[k] || { label: label || k, w: 0 };
+    scores[k] = scores[k] || { label: label || "recent item", w: 0 };
     scores[k].w += w;
   };
   log.forEach(x => {
-    if (x.e === "vocab-rate" && (x.bucket === "weak" || x.bucket === "learning")) bump(x.key, x.wordAr || x.wordEn, 3);
-    if (x.e === "test-item" && x.ok === false) bump("test:" + (x.chap || x.classId || "") + ":" + (x.target || x.qIdx), x.target || x.question, 4);
+    if (x.e === "vocab-rate" && (x.bucket === "weak" || x.bucket === "learning")) bump(x.key, _friendlyWordLabel(x) || "recent word", 3);
+    if (x.e === "test-item" && x.ok === false) bump("test:" + (x.chap || x.classId || "") + ":" + (x.target || x.qIdx), String(x.target || x.question || "").replace(/<[^>]*>/g, "").trim() || "test item", 4);
     if (x.e === "spract" && x.got === false) bump("verb:" + x.verb, x.verb, 3);
-    if (x.e === "review" && x.g === "again") bump("card:" + x.card, null, 3);
+    if (x.e === "review" && x.g === "again") bump("card:" + x.card, "review card", 3);
     if (x.e === "tap") bump("word:" + x.w, x.w, 1);
   });
   return Object.entries(scores)
@@ -544,10 +557,15 @@ function analyzeLearnerProgress() {
   let nextAction = "";
   if (testMisses.length > 0) {
     const miss = testMisses[testMisses.length - 1];
-    nextAction = `Target your last test slip: review "${miss.target || miss.question}" in a quick 2-minute drill.`;
+    const missLabel = String(miss.target || miss.question || "").replace(/<[^>]*>/g, "").trim() || "your last test item";
+    nextAction = `Target your last test slip: review "${missLabel}" in a quick 2-minute drill.`;
   } else if (wordsStruggling.length > 0) {
-    const w = wordsStruggling[wordsStruggling.length - 1];
-    nextAction = `Reinforce "${w.wordAr || w.key}" — rated ${w.bucket}. 1 round in 10-Word Drill will lock it in.`;
+    const labeled = wordsStruggling.slice().reverse().find(x => _friendlyWordLabel(x));
+    const w = labeled || wordsStruggling[wordsStruggling.length - 1];
+    const wLabel = _friendlyWordLabel(w);
+    nextAction = wLabel
+      ? `Reinforce "${wLabel}" (${_friendlyBucket(w.bucket)}). 1 round in Practice or 10-Word Drill will lock it in.`
+      : `Reinforce your recent shaky word — 1 round in Practice or 10-Word Drill will lock it in.`;
   } else if (chapterPasses.length < 10) {
     const nextChapNum = chapterPasses.length + 1;
     nextAction = `Listen to Chapter ${nextChapNum}'s 10 sentences and take the 5-min test to master it.`;

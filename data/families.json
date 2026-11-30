@@ -44,6 +44,11 @@
           "ar": "قِيلَ",
           "tr": "qīla",
           "en": "it was said"
+        },
+        {
+          "ar": "أَقُولُ",
+          "tr": "aqūlu",
+          "en": "I say"
         }
       ],
       "quran": [
@@ -93,6 +98,11 @@
           "ar": "قِرَاءَة",
           "tr": "qirāʾa",
           "en": "reading, recitation"
+        },
+        {
+          "ar": "قَرَأْتُ",
+          "tr": "qaraʾtu",
+          "en": "I read (past)"
         }
       ],
       "quran": [
@@ -162,6 +172,16 @@
           "ar": "كَاتِب",
           "tr": "kātib",
           "en": "writer / author"
+        },
+        {
+          "ar": "كَتَبْتُ",
+          "tr": "katabtu",
+          "en": "I wrote"
+        },
+        {
+          "ar": "اُكْتُبْ",
+          "tr": "uktub",
+          "en": "write! (command)"
         }
       ],
       "quran": [
@@ -236,6 +256,16 @@
           "ar": "مَعْلُوم",
           "tr": "maʿlūm",
           "en": "known"
+        },
+        {
+          "ar": "أَتَعَلَّمُ",
+          "tr": "ataʿallamu",
+          "en": "I learn"
+        },
+        {
+          "ar": "نَتَعَلَّمُ",
+          "tr": "nataʿallamu",
+          "en": "we learn"
         }
       ],
       "quran": [
@@ -388,6 +418,16 @@
           "ar": "مَشْرَب",
           "tr": "mashrab",
           "en": "drinking place"
+        },
+        {
+          "ar": "أَشْرَبُ",
+          "tr": "ashrabu",
+          "en": "I drink"
+        },
+        {
+          "ar": "شَرِبْتُ",
+          "tr": "sharibtu",
+          "en": "I drank"
         }
       ],
       "quran": [
@@ -437,6 +477,21 @@
           "ar": "ذَهَب",
           "tr": "dhahab",
           "en": "gold"
+        },
+        {
+          "ar": "أَذْهَبُ",
+          "tr": "adhhabu",
+          "en": "I go"
+        },
+        {
+          "ar": "ذَهَبْتُ",
+          "tr": "dhahabtu",
+          "en": "I went"
+        },
+        {
+          "ar": "ذَهَبُوا",
+          "tr": "dhahabū",
+          "en": "they went"
         }
       ],
       "quran": [
@@ -486,6 +541,16 @@
           "ar": "صَلَوَات",
           "tr": "ṣalawāt",
           "en": "prayers"
+        },
+        {
+          "ar": "صَلَّيْتُ",
+          "tr": "ṣallaytu",
+          "en": "I prayed"
+        },
+        {
+          "ar": "صَلَّيْتَ",
+          "tr": "ṣallayta",
+          "en": "you prayed (m.)"
         }
       ],
       "quran": [
@@ -584,6 +649,16 @@
           "ar": "سُؤَال",
           "tr": "suʾāl",
           "en": "question"
+        },
+        {
+          "ar": "أَسْأَلُ",
+          "tr": "asʾalu",
+          "en": "I ask"
+        },
+        {
+          "ar": "سَأَلْتُ",
+          "tr": "saʾaltu",
+          "en": "I asked"
         }
       ],
       "quran": [
@@ -746,6 +821,16 @@
           "ar": "كَلَام",
           "tr": "kalām",
           "en": "speech"
+        },
+        {
+          "ar": "تَتَكَلَّمُ",
+          "tr": "tatakallamu",
+          "en": "you speak (m.)"
+        },
+        {
+          "ar": "أَتَكَلَّمُ",
+          "tr": "atakallamu",
+          "en": "I speak"
         }
       ],
       "quran": [
@@ -910,6 +995,16 @@
           "ar": "مَدَارِس",
           "tr": "madāris",
           "en": "schools"
+        },
+        {
+          "ar": "تَدْرُسُ",
+          "tr": "tadrusu",
+          "en": "you study (m.)"
+        },
+        {
+          "ar": "أَدْرُسُ",
+          "tr": "adrusu",
+          "en": "I study"
         }
       ],
       "quran": [
@@ -1082,6 +1177,11 @@
           "ar": "سُكَّان",
           "tr": "sukkān",
           "en": "residents / inhabitants"
+        },
+        {
+          "ar": "تَسْكُنُ",
+          "tr": "taskunu",
+          "en": "you live (m.)"
         }
       ],
       "quran": [
@@ -1234,6 +1334,11 @@
           "ar": "جَلْسَة",
           "tr": "jalsa",
           "en": "session / seating"
+        },
+        {
+          "ar": "جُلُوس",
+          "tr": "julūs",
+          "en": "sitting (living room: غُرْفَةُ الجُلُوسِ)"
         }
       ],
       "quran": [
@@ -1938,6 +2043,1290 @@
           "ar": "وَسَيَصْلَوْنَ سَعِيرًا",
           "en": "And they will burn in a blazing fire."
         }
+      ]
+    },
+    {
+      "id": "rwd",
+      "root": "ر و د",
+      "rootTr": "r-w-d",
+      "theme": "to want, intend — links everyday أُرِيدُ to Qur'ānic يُرِيدُ اللَّهُ بِكُمُ الْيُسْرَ",
+      "members": [
+        {
+          "ar": "أَرَادَ",
+          "tr": "arāda",
+          "en": "he wanted, intended"
+        },
+        {
+          "ar": "يُرِيدُ",
+          "tr": "yurīdu",
+          "en": "he wants, intends"
+        },
+        {
+          "ar": "أُرِيدُ",
+          "tr": "urīdu",
+          "en": "I want"
+        },
+        {
+          "ar": "تُرِيدُ",
+          "tr": "turīdu",
+          "en": "you want (m.)"
+        },
+        {
+          "ar": "إِرَادَة",
+          "tr": "irāda",
+          "en": "will, intention"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "2:185",
+          "ar": "يُرِيدُ اللَّهُ بِكُمُ الْيُسْرَ وَلَا يُرِيدُ بِكُمُ الْعُسْرَ",
+          "en": "Allah intends ease for you and does not intend hardship for you."
+        }
+      ]
+    },
+    {
+      "id": "fdl",
+      "root": "ف ض ل",
+      "rootTr": "f-ḍ-l",
+      "theme": "bounty, favour, grace — links مِنْ فَضْلِكَ (please) and تَفَضَّلْ to Qur'ānic فَضْلُ اللَّهِ",
+      "members": [
+        {
+          "ar": "فَضْل",
+          "tr": "faḍl",
+          "en": "bounty, grace, favour"
+        },
+        {
+          "ar": "تَفَضَّلْ",
+          "tr": "tafaḍḍal",
+          "en": "please, here you go"
+        },
+        {
+          "ar": "أَفْضَل",
+          "tr": "afḍal",
+          "en": "better, best"
+        },
+        {
+          "ar": "أُفَضِّلُ",
+          "tr": "ufaḍḍilu",
+          "en": "I prefer"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "62:10",
+          "ar": "وَابْتَغُوا مِن فَضْلِ اللَّهِ وَاذْكُرُوا اللَّهَ كَثِيرًا",
+          "en": "And seek of the bounty of Allah, and remember Allah much."
+        }
+      ]
+    },
+    {
+      "id": "sjd",
+      "root": "س ج د",
+      "rootTr": "s-j-d",
+      "theme": "to prostrate — المَسْجِد (the mosque) is literally the place of sujūd",
+      "members": [
+        {
+          "ar": "سَجَدَ",
+          "tr": "sajada",
+          "en": "he prostrated"
+        },
+        {
+          "ar": "يَسْجُدُ",
+          "tr": "yasjudu",
+          "en": "he prostrates"
+        },
+        {
+          "ar": "اُسْجُدْ",
+          "tr": "usjud",
+          "en": "prostrate! (command)"
+        },
+        {
+          "ar": "سُجُود",
+          "tr": "sujūd",
+          "en": "prostration"
+        },
+        {
+          "ar": "مَسْجِد",
+          "tr": "masjid",
+          "en": "mosque (place of prostration)"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "96:19",
+          "ar": "كَلَّا لَا تُطِعْهُ وَاسْجُدْ وَاقْتَرِب",
+          "en": "No! Do not obey him; prostrate and draw near (to Allah)."
+        }
+      ]
+    },
+    {
+      "id": "hwj",
+      "root": "ح و ج",
+      "rootTr": "ḥ-w-j",
+      "theme": "to need — links أَحْتَاجُ إِلَى (I need) and تَحْتَاجُ to حَاجَة (need)",
+      "members": [
+        {
+          "ar": "اِحْتَاجَ",
+          "tr": "iḥtāja",
+          "en": "he needed"
+        },
+        {
+          "ar": "يَحْتَاجُ",
+          "tr": "yaḥtāju",
+          "en": "he needs"
+        },
+        {
+          "ar": "أَحْتَاجُ",
+          "tr": "aḥtāju",
+          "en": "I need"
+        },
+        {
+          "ar": "تَحْتَاجُ",
+          "tr": "taḥtāju",
+          "en": "you need (m.)"
+        },
+        {
+          "ar": "حَاجَة",
+          "tr": "ḥāja",
+          "en": "need, necessity"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "12:68",
+          "ar": "إِلَّا حَاجَةً فِي نَفْسِ يَعْقُوبَ قَضَاهَا",
+          "en": "Except a need within the soul of Jacob that he fulfilled."
+        }
+      ]
+    },
+    {
+      "id": "s3d",
+      "root": "س ع د",
+      "rootTr": "s-ʿ-d",
+      "theme": "happiness & helping — سَعِيد means happy, مُسَاعَدَة means helping",
+      "members": [
+        {
+          "ar": "سَاعَدَ",
+          "tr": "sāʿada",
+          "en": "he helped"
+        },
+        {
+          "ar": "يُسَاعِدُ",
+          "tr": "yusāʿidu",
+          "en": "he helps"
+        },
+        {
+          "ar": "أُسَاعِدُ",
+          "tr": "usāʿidu",
+          "en": "I help"
+        },
+        {
+          "ar": "تُسَاعِدُ",
+          "tr": "tusāʿidu",
+          "en": "you help (m.)"
+        },
+        {
+          "ar": "مُسَاعَدَة",
+          "tr": "musāʿada",
+          "en": "help, assistance"
+        },
+        {
+          "ar": "سَعِيد",
+          "tr": "saʿīd",
+          "en": "happy, blessed"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "11:108",
+          "ar": "وَأَمَّا الَّذِينَ سُعِدُوا فَفِي الْجَنَّةِ خَالِدِينَ فِيهَا",
+          "en": "As for those who were made blessed, they will be in Paradise, abiding therein."
+        }
+      ]
+    },
+    {
+      "id": "3rf",
+      "root": "ع ر ف",
+      "rootTr": "ʿ-r-f",
+      "theme": "to know, recognise — links أَعْرِفُ & مَعْرِفَة to Qur'ānic المَعْرُوف",
+      "members": [
+        {
+          "ar": "عَرَفَ",
+          "tr": "ʿarafa",
+          "en": "he knew, recognised"
+        },
+        {
+          "ar": "يَعْرِفُ",
+          "tr": "yaʿrifu",
+          "en": "he knows, recognises"
+        },
+        {
+          "ar": "أَعْرِفُ",
+          "tr": "aʿrifu",
+          "en": "I know"
+        },
+        {
+          "ar": "مَعْرِفَة",
+          "tr": "maʿrifa",
+          "en": "knowing, acquaintance"
+        },
+        {
+          "ar": "مَعْرُوف",
+          "tr": "maʿrūf",
+          "en": "what is good, well-known"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "2:146",
+          "ar": "يَعْرِفُونَهُ كَمَا يَعْرِفُونَ أَبْنَاءَهُمْ",
+          "en": "They recognise him as they recognise their own sons."
+        }
+      ]
+    },
+    {
+      "id": "fhm",
+      "root": "ف هـ م",
+      "rootTr": "f-h-m",
+      "theme": "to understand — the conversation repair kit's core root",
+      "members": [
+        {
+          "ar": "فَهِمَ",
+          "tr": "fahima",
+          "en": "he understood"
+        },
+        {
+          "ar": "يَفْهَمُ",
+          "tr": "yafhamu",
+          "en": "he understands"
+        },
+        {
+          "ar": "أَفْهَمُ",
+          "tr": "afhamu",
+          "en": "I understand"
+        },
+        {
+          "ar": "فَهِمْتُ",
+          "tr": "fahimtu",
+          "en": "I understood"
+        },
+        {
+          "ar": "فَهْم",
+          "tr": "fahm",
+          "en": "understanding"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "21:79",
+          "ar": "فَفَهَّمْنَاهَا سُلَيْمَانَ",
+          "en": "And We gave understanding of it to Solomon."
+        }
+      ]
+    },
+    {
+      "id": "kwn",
+      "root": "ك و ن",
+      "rootTr": "k-w-n",
+      "theme": "to be, exist — the Qur'ān's #1 past verb كَانَ & مَكَان (place)",
+      "members": [
+        {
+          "ar": "كَانَ",
+          "tr": "kāna",
+          "en": "he/it was"
+        },
+        {
+          "ar": "يَكُونُ",
+          "tr": "yakūnu",
+          "en": "he/it is, will be"
+        },
+        {
+          "ar": "كُنْ",
+          "tr": "kun",
+          "en": "be! (command)"
+        },
+        {
+          "ar": "مَكَان",
+          "tr": "makān",
+          "en": "place, location"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "36:82",
+          "ar": "إِنَّمَا أَمْرُهُ إِذَا أَرَادَ شَيْئًا أَن يَقُولَ لَهُ كُن فَيَكُونُ",
+          "en": "His command when He intends a thing is only that He says to it, 'Be,' and it is."
+        }
+      ]
+    },
+    {
+      "id": "qrb",
+      "root": "ق ر ب",
+      "rootTr": "q-r-b",
+      "theme": "nearness — links القَرِيبُ (nearby) to Qur'ānic فَإِنِّي قَرِيبٌ",
+      "members": [
+        {
+          "ar": "قَرِيب",
+          "tr": "qarīb",
+          "en": "near, nearby"
+        },
+        {
+          "ar": "قَرِيبًا",
+          "tr": "qarīban",
+          "en": "soon, shortly"
+        },
+        {
+          "ar": "أَقْرَب",
+          "tr": "aqrab",
+          "en": "nearer, closest"
+        },
+        {
+          "ar": "اِقْتَرَبَ",
+          "tr": "iqtaraba",
+          "en": "it drew near"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "2:186",
+          "ar": "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ",
+          "en": "And when My servants ask you concerning Me — indeed I am near."
+        }
+      ]
+    },
+    {
+      "id": "sfr",
+      "root": "س ف ر",
+      "rootTr": "s-f-r",
+      "theme": "travel, journey — links سَفَر (travel / passport) to مُسَافِر",
+      "members": [
+        {
+          "ar": "سَافَرَ",
+          "tr": "sāfara",
+          "en": "he travelled"
+        },
+        {
+          "ar": "يُسَافِرُ",
+          "tr": "yusāfiru",
+          "en": "he travels"
+        },
+        {
+          "ar": "سَفَر",
+          "tr": "safar",
+          "en": "travel, journey"
+        },
+        {
+          "ar": "مُسَافِر",
+          "tr": "musāfir",
+          "en": "traveller"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "2:184",
+          "ar": "فَمَن كَانَ مِنكُم مَّرِيضًا أَوْ عَلَىٰ سَفَرٍ",
+          "en": "So whoever among you is ill or on a journey..."
+        }
+      ]
+    },
+    {
+      "id": "fth",
+      "root": "ف ت ح",
+      "rootTr": "f-t-ḥ",
+      "theme": "to open, grant victory — links مِفْتَاح (key) to الفَاتِحَة & نَصْرُ اللَّهِ وَالْفَتْحُ",
+      "members": [
+        {
+          "ar": "فَتَحَ",
+          "tr": "fataḥa",
+          "en": "he opened"
+        },
+        {
+          "ar": "يَفْتَحُ",
+          "tr": "yaftaḥu",
+          "en": "he opens"
+        },
+        {
+          "ar": "اِفْتَحْ",
+          "tr": "iftaḥ",
+          "en": "open! (command)"
+        },
+        {
+          "ar": "مِفْتَاح",
+          "tr": "miftāḥ",
+          "en": "key (instrument that opens)"
+        },
+        {
+          "ar": "فَتْح",
+          "tr": "fatḥ",
+          "en": "opening, clear victory"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "110:1",
+          "ar": "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ",
+          "en": "When the victory of Allah has come and the opening (conquest)."
+        }
+      ]
+    },
+    {
+      "id": "hsb",
+      "root": "ح س ب",
+      "rootTr": "ḥ-s-b",
+      "theme": "to reckon, count — links restaurant الحِسَابَ (the bill) to يَوْمُ الحِسَابِ",
+      "members": [
+        {
+          "ar": "حَسِبَ",
+          "tr": "ḥasiba",
+          "en": "he thought, reckoned"
+        },
+        {
+          "ar": "يَحْسَبُ",
+          "tr": "yaḥsabu",
+          "en": "he reckons, supposes"
+        },
+        {
+          "ar": "حِسَاب",
+          "tr": "ḥisāb",
+          "en": "account, reckoning; restaurant bill"
+        },
+        {
+          "ar": "حَسِيب",
+          "tr": "ḥasīb",
+          "en": "All-Sufficient Reckoner"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "14:41",
+          "ar": "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",
+          "en": "Our Lord, forgive me and my parents and the believers the Day the account is established."
+        }
+      ]
+    },
+    {
+      "id": "rtb",
+      "root": "ر ت ب",
+      "rootTr": "r-t-b",
+      "theme": "order, arrangement — routine verb أُرَتِّبُ (I tidy/arrange) & تَرْتِيب",
+      "members": [
+        {
+          "ar": "رَتَّبَ",
+          "tr": "rattaba",
+          "en": "he arranged, tidied"
+        },
+        {
+          "ar": "يُرَتِّبُ",
+          "tr": "yurattibu",
+          "en": "he arranges, tidies"
+        },
+        {
+          "ar": "أُرَتِّبُ",
+          "tr": "urattibu",
+          "en": "I arrange, tidy up"
+        },
+        {
+          "ar": "تَرْتِيب",
+          "tr": "tartīb",
+          "en": "arrangement, neat order"
+        }
+      ]
+    },
+    {
+      "id": "yqz",
+      "root": "ي ق ظ",
+      "rootTr": "y-q-ẓ",
+      "theme": "waking, alertness — routine verb أَسْتَيْقِظُ (I wake up) & Qur'ānic أَيْقَاظًا",
+      "members": [
+        {
+          "ar": "اِسْتَيْقَظَ",
+          "tr": "istayqaẓa",
+          "en": "he woke up"
+        },
+        {
+          "ar": "يَسْتَيْقِظُ",
+          "tr": "yastayqiẓu",
+          "en": "he wakes up"
+        },
+        {
+          "ar": "أَسْتَيْقِظُ",
+          "tr": "astayqiẓu",
+          "en": "I wake up"
+        },
+        {
+          "ar": "يَقَظَة",
+          "tr": "yaqaẓa",
+          "en": "wakefulness, alertness"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "18:18",
+          "ar": "وَتَحْسَبُهُمْ أَيْقَاظًا وَهُمْ رُقُودٌ",
+          "en": "And you would think them awake, while they were asleep."
+        }
+      ]
+    },
+    {
+      "id": "tbq",
+      "root": "ط ب ق",
+      "rootTr": "ṭ-b-q",
+      "theme": "layers, storeys — links Ch 6 طَابِق (floor) & أَطْبَاق (plates) to سَبْعَ سَمَاوَاتٍ طِبَاقًا",
+      "members": [
+        {
+          "ar": "طَابِق",
+          "tr": "ṭābiq",
+          "en": "floor, storey"
+        },
+        {
+          "ar": "طَبَق",
+          "tr": "ṭabaq",
+          "en": "plate, tray, layer"
+        },
+        {
+          "ar": "أَطْبَاق",
+          "tr": "aṭbāq",
+          "en": "plates, dishes"
+        },
+        {
+          "ar": "طِبَاق",
+          "tr": "ṭibāq",
+          "en": "layers stacked one above another"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "67:3",
+          "ar": "الَّذِي خَلَقَ سَبْعَ سَمَاوَاتٍ طِبَاقًا",
+          "en": "Who created seven heavens in layers."
+        }
+      ]
+    },
+    {
+      "id": "3rb",
+      "root": "ع ر ب",
+      "rootTr": "ʿ-r-b",
+      "theme": "Arabic, clear speech — links العَرَبِيَّة to Qur'ānic قُرْآنًا عَرَبِيًّا",
+      "members": [
+        {
+          "ar": "عَرَبِيّ",
+          "tr": "ʿarabiyy",
+          "en": "Arabic, Arab"
+        },
+        {
+          "ar": "العَرَبِيَّة",
+          "tr": "al-ʿarabiyya",
+          "en": "the Arabic language"
+        },
+        {
+          "ar": "عَرَب",
+          "tr": "ʿarab",
+          "en": "Arabs"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "12:2",
+          "ar": "إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ",
+          "en": "Indeed, We sent it down as an Arabic Qur'ān that you might understand."
+        }
+      ]
+    },
+    {
+      "id": "lqy",
+      "root": "ل ق ي",
+      "rootTr": "l-q-y",
+      "theme": "to meet — links إِلَى اللِّقَاءِ (see you!) to Qur'ānic لِقَاءَ رَبِّهِ",
+      "members": [
+        {
+          "ar": "لَقِيَ",
+          "tr": "laqiya",
+          "en": "he met"
+        },
+        {
+          "ar": "يَلْقَى",
+          "tr": "yalqā",
+          "en": "he meets"
+        },
+        {
+          "ar": "لِقَاء",
+          "tr": "liqāʾ",
+          "en": "meeting, encounter"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "18:110",
+          "ar": "فَمَن كَانَ يَرْجُو لِقَاءَ رَبِّهِ فَلْيَعْمَلْ عَمَلًا صَالِحًا",
+          "en": "So whoever hopes for the meeting with his Lord — let him do righteous work."
+        }
+      ]
+    },
+    {
+      "id": "d3w",
+      "root": "د ع و",
+      "rootTr": "d-ʿ-w",
+      "theme": "to call, supplicate — links أَدْعُو & دُعَاء to Qur'ānic أُجِيبُ دَعْوَةَ الدَّاعِ",
+      "members": [
+        {
+          "ar": "دَعَا",
+          "tr": "daʿā",
+          "en": "he called, prayed"
+        },
+        {
+          "ar": "يَدْعُو",
+          "tr": "yadʿū",
+          "en": "he calls, prays"
+        },
+        {
+          "ar": "أَدْعُو",
+          "tr": "adʿū",
+          "en": "I pray, supplicate"
+        },
+        {
+          "ar": "دُعَاء",
+          "tr": "duʿāʾ",
+          "en": "supplication, prayer"
+        },
+        {
+          "ar": "دَعْوَة",
+          "tr": "daʿwa",
+          "en": "call, invitation, prayer"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "2:186",
+          "ar": "أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ",
+          "en": "I respond to the invocation of the supplicant when he calls upon Me."
+        }
+      ]
+    },
+    {
+      "id": "jzy",
+      "root": "ج ز ي",
+      "rootTr": "j-z-y",
+      "theme": "to reward, recompense — links جَزَاكَ اللَّهُ خَيْرًا to Qur'ānic جَزَاءُ الإِحْسَانِ",
+      "members": [
+        {
+          "ar": "جَزَى",
+          "tr": "jazā",
+          "en": "he rewarded, recompensed"
+        },
+        {
+          "ar": "يَجْزِي",
+          "tr": "yajzī",
+          "en": "he rewards"
+        },
+        {
+          "ar": "جَزَاء",
+          "tr": "jazāʾ",
+          "en": "reward, recompense"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "55:60",
+          "ar": "هَلْ جَزَاءُ الْإِحْسَانِ إِلَّا الْإِحْسَانُ",
+          "en": "Is the reward for good [anything] but good?"
+        }
+      ]
+    },
+    {
+      "id": "f3l",
+      "root": "ف ع ل",
+      "rootTr": "f-ʿ-l",
+      "theme": "to do, act — links مَاذَا تَفْعَلُ؟ (what are you doing?) to فَعَّالٌ لِّمَا يُرِيدُ",
+      "members": [
+        {
+          "ar": "فَعَلَ",
+          "tr": "faʿala",
+          "en": "he did"
+        },
+        {
+          "ar": "يَفْعَلُ",
+          "tr": "yafʿalu",
+          "en": "he does"
+        },
+        {
+          "ar": "تَفْعَلُ",
+          "tr": "tafʿalu",
+          "en": "you do (m.)"
+        },
+        {
+          "ar": "فِعْل",
+          "tr": "fiʿl",
+          "en": "deed, action; verb"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "85:16",
+          "ar": "فَعَّالٌ لِّمَا يُرِيدُ",
+          "en": "Effecter of what He intends."
+        }
+      ]
+    },
+    {
+      "id": "nZf",
+      "root": "ن ظ ف",
+      "rootTr": "n-ẓ-f",
+      "theme": "cleanliness — links نَظِيفَةٌ (clean) to نَظَافَة (cleanliness)",
+      "members": [
+        {
+          "ar": "نَظِيف",
+          "tr": "naẓīf",
+          "en": "clean (m.)"
+        },
+        {
+          "ar": "نَظِيفَة",
+          "tr": "naẓīfa",
+          "en": "clean (f.)"
+        },
+        {
+          "ar": "نَظَافَة",
+          "tr": "naẓāfa",
+          "en": "cleanliness"
+        }
+      ]
+    },
+    {
+      "id": "3bd",
+      "root": "ع ب د",
+      "rootTr": "ʿ-b-d",
+      "theme": "to worship, serve — the root of إِيَّاكَ نَعْبُدُ (Al-Fātiḥah) & عَبْد",
+      "members": [
+        {
+          "ar": "عَبَدَ",
+          "tr": "ʿabada",
+          "en": "he worshipped"
+        },
+        {
+          "ar": "يَعْبُدُ",
+          "tr": "yaʿbudu",
+          "en": "he worships"
+        },
+        {
+          "ar": "نَعْبُدُ",
+          "tr": "naʿbudu",
+          "en": "we worship"
+        },
+        {
+          "ar": "عَبْد",
+          "tr": "ʿabd",
+          "en": "servant, slave (of Allah)"
+        },
+        {
+          "ar": "عِبَاد",
+          "tr": "ʿibād",
+          "en": "servants (of Allah)"
+        },
+        {
+          "ar": "عِبَادَة",
+          "tr": "ʿibāda",
+          "en": "worship"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "1:5",
+          "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+          "en": "You alone we worship, and You alone we ask for help."
+        }
+      ]
+    },
+    {
+      "id": "hjz",
+      "root": "ح ج ز",
+      "rootTr": "ḥ-j-z",
+      "theme": "to reserve, set a barrier — links حَجْز (booking) to Qur'ānic حَاجِزًا (barrier)",
+      "members": [
+        {
+          "ar": "حَجَزَ",
+          "tr": "ḥajaza",
+          "en": "he reserved, held back"
+        },
+        {
+          "ar": "يَحْجُزُ",
+          "tr": "yaḥjuzu",
+          "en": "he reserves, holds back"
+        },
+        {
+          "ar": "حَجْز",
+          "tr": "ḥajz",
+          "en": "reservation, booking"
+        },
+        {
+          "ar": "حَاجِز",
+          "tr": "ḥājiz",
+          "en": "barrier, partition"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "27:61",
+          "ar": "وَجَعَلَ بَيْنَ الْبَحْرَيْنِ حَاجِزًا",
+          "en": "And placed between the two seas a barrier."
+        }
+      ]
+    },
+    {
+      "id": "khdm",
+      "root": "خ د م",
+      "rootTr": "kh-d-m",
+      "theme": "to serve — links خِدْمَة (service) to خَادِم (attendant, servant)",
+      "members": [
+        {
+          "ar": "خَدَمَ",
+          "tr": "khadama",
+          "en": "he served"
+        },
+        {
+          "ar": "يَخْدِمُ",
+          "tr": "yakhdimu",
+          "en": "he serves"
+        },
+        {
+          "ar": "خِدْمَة",
+          "tr": "khidma",
+          "en": "service"
+        },
+        {
+          "ar": "خَادِم",
+          "tr": "khādim",
+          "en": "servant, attendant"
+        }
+      ]
+    },
+    {
+      "id": "syr",
+      "root": "س ي ر",
+      "rootTr": "s-y-r",
+      "theme": "to travel, move — links سَيَّارَة (car) to Qur'ānic سِيرُوا فِي الْأَرْضِ",
+      "members": [
+        {
+          "ar": "سَارَ",
+          "tr": "sāra",
+          "en": "he travelled, walked"
+        },
+        {
+          "ar": "يَسِيرُ",
+          "tr": "yasīru",
+          "en": "he travels, moves"
+        },
+        {
+          "ar": "سَيَّارَة",
+          "tr": "sayyāra",
+          "en": "car (traveling vehicle)"
+        },
+        {
+          "ar": "سِيرَة",
+          "tr": "sīra",
+          "en": "way of life, biography"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "6:11",
+          "ar": "قُلْ سِيرُوا فِي الْأَرْضِ ثُمَّ انظُرُوا",
+          "en": "Say, 'Travel through the land; then observe…'"
+        }
+      ]
+    },
+    {
+      "id": "smw",
+      "root": "س م و",
+      "rootTr": "s-m-w",
+      "theme": "name, height — links اسْمُكَ (your name) to بِسْمِ اللَّهِ & وَعَلَّمَ آدَمَ الأَسْمَاءَ",
+      "members": [
+        {
+          "ar": "اِسْم",
+          "tr": "ism",
+          "en": "name"
+        },
+        {
+          "ar": "أَسْمَاء",
+          "tr": "asmāʾ",
+          "en": "names"
+        },
+        {
+          "ar": "سَمَّى",
+          "tr": "sammā",
+          "en": "he named"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "2:31",
+          "ar": "وَعَلَّمَ آدَمَ الْأَسْمَاءَ كُلَّهَا",
+          "en": "And He taught Adam the names — all of them."
+        }
+      ]
+    },
+    {
+      "id": "krm",
+      "root": "ك ر م",
+      "rootTr": "k-r-m",
+      "theme": "nobility & generosity — links كَرِيم (noble) to Qur'ānic الأَكْرَم & إِكْرَام",
+      "members": [
+        {
+          "ar": "كَرِيم",
+          "tr": "karīm",
+          "en": "noble, generous"
+        },
+        {
+          "ar": "أَكْرَم",
+          "tr": "akram",
+          "en": "most generous, nobler"
+        },
+        {
+          "ar": "إِكْرَام",
+          "tr": "ikrām",
+          "en": "honour, generosity"
+        },
+        {
+          "ar": "كَرَم",
+          "tr": "karam",
+          "en": "generosity, nobility"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "96:3",
+          "ar": "اقْرَأْ وَرَبُّكَ الْأَكْرَمُ",
+          "en": "Recite, and your Lord is the most Generous."
+        }
+      ]
+    },
+    {
+      "id": "amn",
+      "root": "أ م ن",
+      "rootTr": "ʾ-m-n",
+      "theme": "safety, trust, faith — links فِي أَمَانِ اللَّهِ to إِيمَان (faith) & مُؤْمِن (believer)",
+      "members": [
+        {
+          "ar": "أَمَان",
+          "tr": "amān",
+          "en": "safety, security"
+        },
+        {
+          "ar": "أَمْن",
+          "tr": "amn",
+          "en": "peace, security"
+        },
+        {
+          "ar": "أَمِين",
+          "tr": "amīn",
+          "en": "trustworthy, faithful"
+        },
+        {
+          "ar": "إِيمَان",
+          "tr": "īmān",
+          "en": "faith, belief"
+        },
+        {
+          "ar": "مُؤْمِن",
+          "tr": "muʾmin",
+          "en": "believer"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "106:4",
+          "ar": "الَّذِي أَطْعَمَهُم مِّن جُوعٍ وَآمَنَهُم مِّنْ خَوْفٍ",
+          "en": "Who has fed them, [saving them] from hunger and made them safe from fear."
+        }
+      ]
+    },
+    {
+      "id": "akhr",
+      "root": "أ خ ر",
+      "rootTr": "ʾ-kh-r",
+      "theme": "other, last, late — links التَّأْخِير & مُتَأَخِّرًا to الآخِرَة (Hereafter)",
+      "members": [
+        {
+          "ar": "آخِر",
+          "tr": "ākhir",
+          "en": "last, end"
+        },
+        {
+          "ar": "آخَر",
+          "tr": "ākhar",
+          "en": "other, another"
+        },
+        {
+          "ar": "تَأْخِير",
+          "tr": "taʾkhīr",
+          "en": "delay, being late"
+        },
+        {
+          "ar": "مُتَأَخِّرًا",
+          "tr": "mutaʾakhkhiran",
+          "en": "late"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "57:3",
+          "ar": "هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ",
+          "en": "He is the First and the Last, the Ascendant and the Intimate."
+        }
+      ]
+    },
+    {
+      "id": "hfZ",
+      "root": "ح ف ظ",
+      "rootTr": "ḥ-f-ẓ",
+      "theme": "to guard, preserve — links حِفْظِ اللَّهِ to Qur'ānic لَحَافِظُونَ",
+      "members": [
+        {
+          "ar": "حَفِظَ",
+          "tr": "ḥafiẓa",
+          "en": "he guarded, memorized"
+        },
+        {
+          "ar": "يَحْفَظُ",
+          "tr": "yaḥfaẓu",
+          "en": "he guards, preserves"
+        },
+        {
+          "ar": "حِفْظ",
+          "tr": "ḥifẓ",
+          "en": "protection, preservation, memorization"
+        },
+        {
+          "ar": "حَافِظ",
+          "tr": "ḥāfiẓ",
+          "en": "guardian, memorizer"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "15:9",
+          "ar": "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ",
+          "en": "Indeed, it is We who sent down the Reminder and indeed, We will be its guardian."
+        }
+      ]
+    },
+    {
+      "id": "qbl",
+      "root": "ق ب ل",
+      "rootTr": "q-b-l",
+      "theme": "to face, accept, before — links تَقْبَلُونَ (you accept) to قَبْل (before) & قِبْلَة",
+      "members": [
+        {
+          "ar": "قَبِلَ",
+          "tr": "qabila",
+          "en": "he accepted"
+        },
+        {
+          "ar": "يَقْبَلُ",
+          "tr": "yaqbalu",
+          "en": "he accepts"
+        },
+        {
+          "ar": "تَقْبَلُونَ",
+          "tr": "taqbalūna",
+          "en": "you accept (pl.)"
+        },
+        {
+          "ar": "قَبْل",
+          "tr": "qabla",
+          "en": "before"
+        },
+        {
+          "ar": "قِبْلَة",
+          "tr": "qibla",
+          "en": "direction of prayer"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "2:144",
+          "ar": "فَلَنُوَلِّيَنَّكَ قِبْلَةً تَرْضَاهَا",
+          "en": "So We will surely turn you to a qiblah with which you will be pleased."
+        }
+      ]
+    },
+    {
+      "id": "kbr",
+      "root": "ك ب ر",
+      "rootTr": "k-b-r",
+      "theme": "greatness, size — links أَكْبَر (bigger / اللَّهُ أَكْبَرُ) to كَبِير (great/big)",
+      "members": [
+        {
+          "ar": "كَبِير",
+          "tr": "kabīr",
+          "en": "big, great"
+        },
+        {
+          "ar": "أَكْبَر",
+          "tr": "akbar",
+          "en": "bigger, greatest"
+        },
+        {
+          "ar": "كِبْرِيَاء",
+          "tr": "kibriyāʾ",
+          "en": "majesty, greatness"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "17:111",
+          "ar": "وَقُلِ الْحَمْدُ لِلَّهِ الَّذِي لَمْ يَتَّخِذْ وَلَدًا … وَكَبِّرْهُ تَكْبِيرًا",
+          "en": "And say, 'Praise to Allah, who has not taken a son…' and glorify Him with [great] glorification."
+        }
+      ]
+    },
+    {
+      "id": "df3",
+      "root": "د ف ع",
+      "rootTr": "d-f-ʿ",
+      "theme": "to pay, push back — links أَدْفَعُ (I pay) to Qur'ānic دَفْعُ اللَّهِ",
+      "members": [
+        {
+          "ar": "دَفَعَ",
+          "tr": "dafaʿa",
+          "en": "he paid, pushed"
+        },
+        {
+          "ar": "يَدْفَعُ",
+          "tr": "yadfaʿu",
+          "en": "he pays, pushes"
+        },
+        {
+          "ar": "أَدْفَعُ",
+          "tr": "adfaʿu",
+          "en": "I pay"
+        },
+        {
+          "ar": "دَفْع",
+          "tr": "dafʿ",
+          "en": "payment; repelling"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "2:251",
+          "ar": "وَلَوْلَا دَفْعُ اللَّهِ النَّاسَ بَعْضَهُم بِبَعْضٍ لَّفَسَدَتِ الْأَرْضُ",
+          "en": "And if it were not for Allah checking some people by means of others, the earth would have been corrupted."
+        }
+      ]
+    },
+    {
+      "id": "brk",
+      "root": "ب ر ك",
+      "rootTr": "b-r-k",
+      "theme": "blessing — links بَارَكَ اللَّهُ فِيكَ (may Allah bless you) to تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ",
+      "members": [
+        {
+          "ar": "بَارَكَ",
+          "tr": "bāraka",
+          "en": "he blessed"
+        },
+        {
+          "ar": "مُبَارَك",
+          "tr": "mubārak",
+          "en": "blessed"
+        },
+        {
+          "ar": "بَرَكَة",
+          "tr": "baraka",
+          "en": "blessing"
+        },
+        {
+          "ar": "تَبَارَكَ",
+          "tr": "tabāraka",
+          "en": "Blessed is He"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "67:1",
+          "ar": "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+          "en": "Blessed is He in whose hand is dominion, and He is over all things competent."
+        }
+      ]
+    },
+    {
+      "id": "3ty",
+      "root": "ع ط و",
+      "rootTr": "ʿ-ṭ-w",
+      "theme": "to give, bestow — links أَعْطِنِي (give me!) to Qur'ānic إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
+      "members": [
+        {
+          "ar": "أَعْطَى",
+          "tr": "aʿṭā",
+          "en": "he gave"
+        },
+        {
+          "ar": "يُعْطِي",
+          "tr": "yuʿṭī",
+          "en": "he gives"
+        },
+        {
+          "ar": "أَعْطِنِي",
+          "tr": "aʿṭinī",
+          "en": "give me!"
+        },
+        {
+          "ar": "عَطَاء",
+          "tr": "ʿaṭāʾ",
+          "en": "gift, bestowal"
+        }
+      ],
+      "quran": [
+        {
+          "ref": "108:1",
+          "ar": "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
+          "en": "Indeed, We have granted you Al-Kawthar."
+        }
+      ]
+    },
+    {
+      "id": "nwm",
+      "root": "ن و م",
+      "rootTr": "n-w-m",
+      "theme": "sleep — links غُرْفَةُ النَّوْمِ (bedroom) & أَنَامُ to Qur'ānic وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا",
+      "members": [
+        { "ar": "نَامَ", "tr": "nāma", "en": "he slept" },
+        { "ar": "يَنَامُ", "tr": "yanāmu", "en": "he sleeps" },
+        { "ar": "أَنَامُ", "tr": "anāmu", "en": "I sleep" },
+        { "ar": "نَوْم", "tr": "nawm", "en": "sleep" }
+      ],
+      "quran": [
+        { "ref": "78:9", "ar": "وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا", "en": "And made your sleep [a means for] rest." }
+      ]
+    },
+    {
+      "id": "ws3",
+      "root": "و س ع",
+      "rootTr": "w-s-ʿ",
+      "theme": "spaciousness, encompassing — links الشَّقَّةُ وَاسِعَةٌ to Ayat al-Kursī وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ",
+      "members": [
+        { "ar": "وَسِعَ", "tr": "wasiʿa", "en": "it encompassed, was vast" },
+        { "ar": "وَاسِع", "tr": "wāsiʿ", "en": "spacious, wide" },
+        { "ar": "وَاسِعَة", "tr": "wāsiʿa", "en": "spacious (f.)" },
+        { "ar": "سَعَة", "tr": "saʿa", "en": "capacity, amplitude" }
+      ],
+      "quran": [
+        { "ref": "2:255", "ar": "وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ", "en": "His Kursī extends over the heavens and the earth." }
+      ]
+    },
+    {
+      "id": "kthr",
+      "root": "ك ث ر",
+      "rootTr": "k-th-r",
+      "theme": "abundance, many — links كَثِيرَةٌ (many) to Qur'ānic وَاذْكُرُوا اللَّهَ كَثِيرًا",
+      "members": [
+        { "ar": "كَثِير", "tr": "kathīr", "en": "many, much" },
+        { "ar": "كَثِيرَة", "tr": "kathīra", "en": "many (f.)" },
+        { "ar": "كَثِيرًا", "tr": "kathīran", "en": "much, a lot" },
+        { "ar": "أَكْثَر", "tr": "akthar", "en": "more, most" }
+      ],
+      "quran": [
+        { "ref": "62:10", "ar": "وَاذْكُرُوا اللَّهَ كَثِيرًا لَّعَلَّكُمْ تُفْلِحُونَ", "en": "And remember Allah much that you may succeed." }
       ]
     }
   ]

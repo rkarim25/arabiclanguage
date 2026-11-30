@@ -11,8 +11,8 @@
    Free try can aim sentences at the frame he is weak in.
 
      data/chapters.json     → sentences[].pattern / frames   (+ the inline CHAPTERS
-                               block in index.html is regenerated from the file,
-                               so the Daily Reader and the data file never drift)
+                               block in chapters.html is regenerated from the file,
+                               so the Chapters reader and the data file never drift)
      data/prompts.json      → prompts[].pattern (filled only when missing) / frames
      data/story-NN.json     → sentences[].frames (stories are read, not drilled;
                                the bank copy carries the pattern)
@@ -34,16 +34,16 @@ const stamp = (s, keepPattern) => {
   counts[s.pattern || "-"] = (counts[s.pattern || "-"] || 0) + 1;
 };
 
-/* 1. chapters — and the Daily Reader's inline copy */
+/* 1. chapters — and chapters.html's inline copy */
 const chapters = D("chapters.json");
 let nChap = 0;
-chapters.chapters.forEach(c => (c.sentences || []).forEach(s => { stamp(s, true); nChap++; }));
+chapters.chapters.forEach(c => (c.sentences || []).forEach(s => { stamp(s, false); nChap++; }));
 W("chapters.json", chapters);
 {
-  const f = path.join(ROOT, "index.html");
+  const f = path.join(ROOT, "chapters.html");
   let html = fs.readFileSync(f, "utf8");
   const m = html.match(/const CHAPTERS = (\[[\s\S]*?\n\]);/);
-  if (!m) throw new Error("index.html: inline CHAPTERS block not found");
+  if (!m) throw new Error("chapters.html: inline CHAPTERS block not found");
   const eol = html.includes("\r\n") ? "\r\n" : "\n";
   const json = JSON.stringify(chapters.chapters, null, 2).replace(/\n/g, eol);
   html = html.slice(0, m.index) + "const CHAPTERS = " + json + ";" + html.slice(m.index + m[0].length);

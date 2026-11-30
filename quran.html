@@ -8,8 +8,8 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>Quran — Arabic</title>
-  <link rel="stylesheet" href="css/fonts.css?v=mx2wkws1">
-  <link rel="stylesheet" href="css/style.css?v=mx2wkws1">
+  <link rel="stylesheet" href="css/fonts.css?v=mx33ihl6">
+  <link rel="stylesheet" href="css/style.css?v=mx33ihl6">
   <style>
     .verse-block { border-bottom: 1px dashed var(--border); padding: 18px 0; }
     .verse-block:last-child { border-bottom: none; }
@@ -103,12 +103,12 @@
   <div id="content">Loading…</div>
 </main>
 
-<script src="js/srs.js?v=mx2wkws1"></script>
-<script src="js/practice.js?v=mx2wkws1"></script>
-<script src="js/lesson-cards.js?v=mx2wkws1"></script>
-<script src="js/app.js?v=mx2wkws1"></script>
-<script src="js/tracker.js?v=mx2wkws1"></script>
-<script src="js/plan.js?v=mx2wkws1"></script>
+<script src="js/srs.js?v=mx33ihl6"></script>
+<script src="js/practice.js?v=mx33ihl6"></script>
+<script src="js/lesson-cards.js?v=mx33ihl6"></script>
+<script src="js/app.js?v=mx33ihl6"></script>
+<script src="js/tracker.js?v=mx33ihl6"></script>
+<script src="js/plan.js?v=mx33ihl6"></script>
 <script>
 renderNav("quran");
 trackPage("quran");
@@ -123,9 +123,11 @@ let QGRAMMAR = [];
 let QSENTS = [];
 let QC_LOOKUP = new Map();
 let QC_QWBW_POS = new Map();
+let QC_QWBW_VOC = new Map();
+let Q_AMBIGUOUS_NORMS = new Set();
 let FAM_BY_ROOT = {};
 
-const QURAN_GRAMMAR_IDS = ["inna", "alladhina", "idafa", "pronouns", "negation", "past-present", "imperative"];
+const QURAN_GRAMMAR_IDS = ["inna", "alladhina", "idafa", "pronouns", "negation", "tenses", "imperative"];
 const GLUE_MATRIX = [
   { base: "فِي", en: "in", cells: [
     ["فِيَّ", "fiyya"], ["فِيكَ", "fī-ka"], ["فِيهِ", "fī-hi"], ["فِيهَا", "fī-hā"], ["فِينَا", "fī-nā"], ["فِيكُمْ", "fī-kum"], ["فِيهِمْ", "fī-him"]
@@ -227,18 +229,42 @@ Promise.all([
   QSENTS = qsRes.sentences || [];
   (famRes.families || []).forEach(f => { FAM_BY_ROOT[rootKey(f.root)] = f; });
 
+  const normVocs = new Map();
+  const trackNorm = ar => {
+    const raw = normalizeAr(ar || "");
+    const bare = raw === "الله" ? raw : raw.replace(/^ال/, "");
+    const vk = typeof vocKey === "function" ? vocKey(ar) : bare;
+    if (!bare || !vk) return;
+    if (!normVocs.has(bare)) normVocs.set(bare, new Set());
+    normVocs.get(bare).add(vk);
+  };
+  QCORE.forEach(w => trackNorm(w.ar));
+  (evRes.groups || []).forEach(g => (g.members || []).forEach(m => { if (String(m.ar || "").trim().split(/\s+/).length === 1) trackNorm(m.ar); }));
+  (famRes.families || []).forEach(f => (f.members || []).forEach(m => { if (String(m.ar || "").trim().split(/\s+/).length === 1) trackNorm(m.ar); }));
+  Q_AMBIGUOUS_NORMS = new Set([...normVocs.entries()].filter(([, s]) => s.size > 1).map(([b]) => b));
+
   const wkMap = {};
+  const vocMap = {};
   QCORE.forEach(w => {
-    const n = normalizeAr(w.ar).replace(/^ال/, "");
-    if (n && !wkMap[n]) wkMap[n] = w.key;
+    const rawN = normalizeAr(w.ar);
+    const n = rawN === "الله" ? rawN : rawN.replace(/^ال/, "");
+    if (n && !Q_AMBIGUOUS_NORMS.has(n) && !wkMap[n]) wkMap[n] = w.key;
+    const vk = typeof vocKey === "function" ? vocKey(w.ar) : "";
+    if (vk && !vocMap[vk]) vocMap[vk] = w.key;
   });
   MOSQUE_ITEMS.forEach(it => {
     if (String(it.ar || "").trim().split(/\s+/).length === 1) {
-      const n = normalizeAr(it.ar).replace(/^ال/, "");
-      if (n && !wkMap[n]) wkMap[n] = it.key;
+      const rawN = normalizeAr(it.ar);
+      const n = rawN === "الله" ? rawN : rawN.replace(/^ال/, "");
+      if (n && !Q_AMBIGUOUS_NORMS.has(n) && !wkMap[n]) wkMap[n] = it.key;
+      const vk = typeof vocKey === "function" ? vocKey(it.ar) : "";
+      if (vk && !vocMap[vk]) vocMap[vk] = it.key;
     }
   });
-  if (typeof registerWordKeys === "function" && Object.keys(wkMap).length) registerWordKeys(wkMap);
+  if (typeof registerWordKeys === "function" && (Object.keys(wkMap).length || Object.keys(vocMap).length)) {
+    registerWordKeys(wkMap, vocMap, Q_AMBIGUOUS_NORMS);
+    if (typeof _ambigNorms !== "undefined" && _ambigNorms) _ambigNorms.forEach(n => Q_AMBIGUOUS_NORMS.add(n));
+  }
 
   if (window.Practice && Practice.buildKnownNormLookup) {
     QC_LOOKUP = Practice.buildKnownNormLookup(QCORE);
@@ -248,6 +274,8 @@ Promise.all([
       (v.words || []).forEach((w, wi) => {
         const bare = normalizeAr(w[0]).replace(/^ال/, "");
         if (bare && !QC_QWBW_POS.has(bare)) QC_QWBW_POS.set(bare, { surahId: s.id, vi, wi });
+        const vk = typeof vocKey === "function" ? vocKey(w[0]) : "";
+        if (vk && !QC_QWBW_VOC.has(vk)) QC_QWBW_VOC.set(vk, { surahId: s.id, vi, wi });
       });
     });
   });
@@ -265,7 +293,11 @@ Promise.all([
       const hid = location.hash.slice(4);
       currentQuranTab = MCARDS.some(c => c.id === hid) ? "mosque" : "structures";
     }
-    if (s) renderSurah(s, params.get("mode") || "study");
+    const urlMode = params.get("mode") || "study";
+    if (s) {
+      if (urlMode === "listen") renderListenTest(s);
+      else renderSurah(s, urlMode);
+    }
     else if (params.get("listen")) renderListenQueue();
     else {
       renderList();
@@ -284,7 +316,7 @@ function surahDone(id, step) { return !!stepsDone("q-" + id)[step]; }
 
 
 function surahMasteryInfo(s) {
-  const ayahKeys = (s.verses || []).map((v, i) => "s:q:" + s.id + ":" + (i + 1));
+  const ayahKeys = (s.verses || []).map((v, i) => "s:q:" + s.id + ":" + i);
   const wordKeys = [];
   (s.verses || []).forEach((v, vi) => (v.words || []).forEach((_, wi) => wordKeys.push("qw:" + s.id + ":" + vi + ":" + wi)));
   const ac = SRS.summaryCounts(ayahKeys);
@@ -353,8 +385,10 @@ function switchQuranTab(tab) {
 window.addEventListener("ats-mastery-updated", () => { if (DATA && !new URLSearchParams(location.search).get("s")) refreshEngineStrip(); });
 
 function quranWordAltKeys(ar) {
-  const n = normalizeAr(ar || "").replace(/^ال/, "");
-  return n ? ["tw:" + n, n, ar].filter(Boolean) : (ar ? [ar] : []);
+  const rawN = normalizeAr(ar || "");
+  const n = rawN === "الله" ? rawN : rawN.replace(/^ال/, "");
+  if (n && !Q_AMBIGUOUS_NORMS.has(n)) return ["tw:" + n, n, ar].filter(Boolean);
+  return ar ? [ar] : [];
 }
 
 function computeEngineMetrics() {
@@ -464,7 +498,19 @@ function refreshEngineStrip() {
 
 function rateQuranStructure(key, g, cardId) {
   const nc = SRS.rate(key, g);
-  logEvent({ e: "vocab-rate", key, g, box: nc.box, src: "quran-structures", t: Date.now() });
+  const lc = QCARDS.find(x => x.id === cardId) || MCARDS.find(x => x.id === cardId);
+  const bucket = (SRS.LEGACY_BUCKET && SRS.LEGACY_BUCKET[g]) || (g === "yes" || g === "solid" ? "medium" : g === "maybe" ? "weak" : "learning");
+  logEvent({
+    e: "vocab-rate",
+    key,
+    bucket,
+    g,
+    box: nc.box,
+    ar: (lc && (lc.arTitle || lc.title)) || "",
+    en: (lc && lc.title) || "",
+    src: "quran-structures",
+    t: Date.now()
+  });
   autoSync();
   const cardEl = document.getElementById("qstruct-" + cardId);
   if (cardEl) SRS.paintBar(cardEl, key, nc);
@@ -581,8 +627,10 @@ function renderStructuresTab() {
 function speakQuranCoreWord(encodedAr) {
   const ar = decodeURIComponent(encodedAr || "");
   if (!ar) return;
-  const bare = normalizeAr(ar).replace(/^ال/, "");
-  const pos = QC_QWBW_POS.get(bare);
+  const vk = typeof vocKey === "function" ? vocKey(ar) : "";
+  const rawB = normalizeAr(ar);
+  const bare = rawB === "الله" ? rawB : rawB.replace(/^ال/, "");
+  const pos = (vk && QC_QWBW_VOC.get(vk)) || (!Q_AMBIGUOUS_NORMS.has(bare) ? QC_QWBW_POS.get(bare) : null);
   if (pos && typeof speakQuranWord === "function") {
     speakQuranWord(pos.surahId, pos.vi, pos.wi, ar, 0.8);
     return;
@@ -593,14 +641,16 @@ function speakQuranCoreWord(encodedAr) {
 function rateCoreQuranWord(key, g, encodedAr) {
   const nc = SRS.rate(key, g);
   const ar = decodeURIComponent(encodedAr || "");
-  const norm = normalizeAr(ar).replace(/^ال/, "");
+  const rawN = normalizeAr(ar);
+  const norm = rawN === "الله" ? rawN : rawN.replace(/^ال/, "");
   const srsNow = getSrs();
-  ["tw:" + norm, norm, ar].forEach(tk => {
+  const twins = (norm && !Q_AMBIGUOUS_NORMS.has(norm)) ? ["tw:" + norm, norm, ar] : [ar];
+  twins.forEach(tk => {
     if (tk && tk !== key && srsNow[tk] && !(srsNow[tk].b === "never" && g === "maybe")) {
       SRS.rate(tk, g);
     }
   });
-  logEvent({ e: "vocab-rate", key, g, box: nc.box, ar: norm, src: "quran-core", t: Date.now() });
+  logEvent({ e: "vocab-rate", key, bucket: (typeof SRS !== "undefined" && SRS.LEGACY_BUCKET && SRS.LEGACY_BUCKET[g]) || g, g, box: nc.box, wordAr: ar, ar: norm, src: "quran-core", t: Date.now() });
   autoSync();
   const tbody = document.getElementById("qCoreTbody");
   if (tbody) SRS.paintBar(tbody, key, nc);
@@ -973,7 +1023,7 @@ function rateMosqueItem(key, g) {
       store,
       logEvent,
       normalizeAr,
-      wordKeyFor: ar => (typeof _wordKeyFor === "function" && ar) ? _wordKeyFor(normalizeAr(ar).replace(/^ال/, "")) : null,
+      wordKeyFor: ar => (typeof pageWordKey === "function" && ar) ? pageWordKey(ar) : ((typeof _wordKeyFor === "function" && ar) ? _wordKeyFor((n => n === "الله" ? n : n.replace(/^ال/, ""))(normalizeAr(ar))) : null),
       via: "quran-mosque"
     });
     nc = res ? res.nc : SRS.rate(key, g);
@@ -1230,11 +1280,13 @@ function renderListenQueue() {
 function renderListenTest(s) {
   trackPage(`quran:${s.id}:listen`);
   window.scrollTo({ top: 0 });
-  const allEn = DATA.flatMap(x => x.verses.map(v => v.en)).filter(Boolean);
+  const earText = v => (v.enShort || v.en || "").trim();
+  const allEar = [...new Set(DATA.flatMap(x => x.verses.map(earText)).filter(Boolean))];
   const order = s.verses.map((v, i) => i); // recitation order — it's a listening test, not a shuffle quiz
-  let pos = 0, right = 0;
+  let pos = 0, right = 0, advTimer = null;
+  const clearAdv = () => { if (advTimer) { clearTimeout(advTimer); advTimer = null; } };
   content.innerHTML = `
-    <p><a href="quran.html" style="color:var(--accent);text-decoration:none">← All surahs</a> ·
+    <p><a href="quran.html" id="clAllSurahs" style="color:var(--accent);text-decoration:none">← All surahs</a> ·
        <a href="#" id="backSurah" style="color:var(--accent);text-decoration:none">↩ ${s.nameEn.split("—")[0].trim()} lesson</a></p>
     <h1 style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
       <span>Cold listen 🎧</span>
@@ -1243,14 +1295,17 @@ function renderListenTest(s) {
     <p class="sub">No text. You hear each verse recited for real and pick its meaning. 85% certifies the surah as <strong>understood by ear</strong> — the actual goal, measured honestly.</p>
     <div class="card"><div class="drill-stage" id="clStage" style="text-align:center;padding:18px 0"></div></div>
   `;
-  document.getElementById("backSurah").onclick = (e) => { e.preventDefault(); renderSurah(s, "study"); };
+  document.getElementById("clAllSurahs").onclick = () => { clearAdv(); stopRecitation(); };
+  document.getElementById("backSurah").onclick = (e) => { e.preventDefault(); clearAdv(); stopRecitation(); renderSurah(s, "study"); };
   const stage = document.getElementById("clStage");
   function ask() {
+    clearAdv();
     if (pos >= order.length) return finish();
     const vi = order[pos];
     const v = s.verses[vi];
-    const distractors = allEn.filter(e => e !== v.en).sort(() => 0.5 - Math.random()).slice(0, 3);
-    const opts = [v.en, ...distractors].sort(() => 0.5 - Math.random());
+    const targetEar = earText(v);
+    const distractors = allEar.filter(e => e !== targetEar).sort(() => 0.5 - Math.random()).slice(0, 3);
+    const opts = [targetEar, ...distractors].sort(() => 0.5 - Math.random());
     stage.innerHTML = `
       <div style="font-size:12px;color:var(--muted)">verse ${pos + 1} / ${order.length}</div>
       <button class="primary" id="clPlay" style="font-size:17px;margin:12px 0">🔊 Play the verse</button>
@@ -1259,37 +1314,55 @@ function renderListenTest(s) {
       </div>
       <div class="drill-fb" id="clFb" style="min-height:52px;margin-top:12px;font-size:15px"></div>
     `;
-    const playVerse = () => playRecitation([{ n: s.n, ayah: parseInt(v.ref.split(":")[1]) }], null, err => {
-      if (err) document.getElementById("clFb").innerHTML = `<span style="color:var(--red);font-size:13px">Recitation needs a connection — it streams from everyayah.com.</span>`;
-    });
+    const playVerse = () => {
+      clearAdv();
+      playRecitation([{ n: s.n, ayah: parseInt(v.ref.split(":")[1]) }], null, err => {
+        if (err && document.getElementById("clFb")) document.getElementById("clFb").innerHTML = `<span style="color:var(--red);font-size:13px">Recitation needs a connection — it streams from everyayah.com.</span>`;
+      });
+    };
     document.getElementById("clPlay").onclick = playVerse;
     playVerse();
     document.querySelectorAll("#clOpts button").forEach(b => b.onclick = () => {
-      const ok = opts[+b.dataset.i] === v.en;
+      clearAdv();
+      const ok = opts[+b.dataset.i] === targetEar;
       if (ok) right++;
+      const sKey = `s:q:${s.id}:${vi}`;
       logEvent({ e: "qlisten-q", surah: s.id, ref: v.ref, ok });
+      logEvent({ e: "qlisten-test", key: sKey, surah: s.id, ok });
       if (window.SRS && SRS.rate) {
-        SRS.rate(`s:q:${s.id}:${vi + 1}`, ok ? "yes" : "no");
+        SRS.rate(sKey, ok ? "yes" : "no");
         if (Array.isArray(v.words)) {
           const srsNow = typeof getSrs === "function" ? getSrs() : {};
           v.words.forEach((_, wi) => {
             const wk = `qw:${s.id}:${vi}:${wi}`;
-            if (ok || (srsNow[wk] && srsNow[wk].u)) SRS.rate(wk, ok ? "yes" : "no");
+            if (ok || (srsNow[wk] && srsNow[wk].u)) {
+              SRS.rate(wk, ok ? "yes" : "no");
+              logEvent({ e: "alisten-grade", key: wk, ok, src: "qlisten" });
+            }
           });
         }
       }
       document.querySelectorAll("#clOpts button").forEach(x => {
         x.disabled = true;
-        if (opts[+x.dataset.i] === v.en) { x.style.borderColor = "var(--accent)"; x.style.background = "var(--accent-soft)"; }
+        if (opts[+x.dataset.i] === targetEar) { x.style.borderColor = "var(--accent)"; x.style.background = "var(--accent-soft)"; }
       });
       if (!ok) { b.style.borderColor = "var(--red)"; b.style.background = "var(--red-soft)"; }
-      document.getElementById("clFb").innerHTML = `${ok ? '<span style="color:var(--accent);font-weight:700">✓</span>' : '<span style="color:var(--red);font-weight:700">✗</span>'}
-        <span class="arabic" style="font-size:22px" dir="rtl">${v.ar}</span>`;
+      const fbEl = document.getElementById("clFb");
+      if (fbEl) {
+        fbEl.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap">
+          <span>${ok ? '<span style="color:var(--accent);font-weight:700">✓</span>' : '<span style="color:var(--red);font-weight:700">✗</span>'}</span>
+          <span class="arabic" style="font-size:22px" dir="rtl">${v.ar}</span>
+          <button type="button" id="clNext" class="small" style="margin-left:6px">Next verse →</button>
+        </div>${!ok ? `<div style="font-size:13px;color:var(--muted);margin-top:6px">${targetEar}</div>` : ""}`;
+        const nextBtn = document.getElementById("clNext");
+        if (nextBtn) nextBtn.onclick = () => { clearAdv(); ask(); };
+      }
       pos++;
-      setTimeout(ask, ok ? 1400 : 3000);
+      if (ok) advTimer = setTimeout(() => { clearAdv(); ask(); }, 1600);
     });
   }
   function finish() {
+    clearAdv();
     stopRecitation();
     const total = order.length;
     const pass = right >= Math.ceil(total * 0.85);
@@ -1399,8 +1472,8 @@ function renderSurah(s, mode) {
       <div class="verse-ref" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
         <span>${v.ref}</span>
         <span style="display:inline-flex;align-items:center;gap:7px">
-          ${SRS.dotHtml(`s:q:${s.id}:${vi + 1}`, { lg: true })}
-          ${mode === "study" ? SRS.rateBarHtml(`s:q:${s.id}:${vi + 1}`, "rateSurahAyah", [s.id, vi], { compact: true, noDot: true, retire: false }) : ""}
+          ${SRS.dotHtml(`s:q:${s.id}:${vi}`, { lg: true })}
+          ${mode === "study" ? SRS.rateBarHtml(`s:q:${s.id}:${vi}`, "rateSurahAyah", [s.id, vi], { compact: true, noDot: true, retire: false }) : ""}
         </span>
       </div>
       <div class="verse-ar"${mode === "test" ? " data-nopeek" : ""}>${arHtml} <span class="sent-play">🔊</span></div>
@@ -1514,7 +1587,7 @@ function renderSurah(s, mode) {
         gradeCard(`qw:${s.id}:${vi}:${wi}`, ok ? "good" : "again");
       });
       if (window.SRS && SRS.rate && total > 0) {
-        SRS.rate(`s:q:${s.id}:${vi + 1}`, right === total ? "yes" : right >= Math.ceil(total * 0.6) ? "maybe" : "no");
+        SRS.rate(`s:q:${s.id}:${vi}`, right === total ? "yes" : right >= Math.ceil(total * 0.6) ? "maybe" : "no");
       }
       verseResults[vi] = { right, total };
       const btn = versesEl.querySelector(`.vcheck[data-vi="${vi}"]`);

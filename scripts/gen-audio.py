@@ -92,6 +92,8 @@ for f in sorted(os.listdir(DATA)):
     for t in st.get("translate", []): add("ar", t.get("ar"))
 for s in loadd("verses.json")["surahs"]:
     for v in s["verses"]:
+        if v.get("en"): add("en", v["en"])
+        if v.get("enShort"): add("en", v["enShort"])
         for w in v["words"]: add("en", w[2])
 
 # the conversational phrase deck — full sentences, both languages
@@ -129,25 +131,17 @@ for v in sen["verbs"]:
             en_verb = v["past"] if tk == "past" else ("will " + v["base"] if tk == "fut" else v["base"])
             add("en", f'{PERSON_EN.get(pk, pk)} {en_verb} {v["obj"]["en"]}')
 
-# Chapter sentences and vocabulary from index.html (Daily Reader)
+# Chapter sentences and vocabulary from data/chapters.json
 try:
-    index_txt = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-    m_chap = re.search(r'const CHAPTERS = (\[[\s\S]*?\n\]);', index_txt)
-    if m_chap:
-        chaps = json.loads(m_chap.group(1))
-        for c in chaps:
-            for s in c.get("sentences", []):
-                if s.get("ar"): add("ar", s["ar"])
-                if s.get("en"): add("en", s["en"])
-                for w in s.get("words", []):
-                    if len(w) > 0 and w[0]: add("ar", w[0])
-                    if len(w) > 1 and w[1]: add("en", w[1])
-    else:
-        for m in re.finditer(r'["\']ar["\']:\s*["\']([^"\']+)["\'],\s*["\']en["\']:\s*["\']([^"\']+)["\']', index_txt):
-            add("ar", m.group(1))
-            add("en", m.group(2))
+    for c in loadd("chapters.json").get("chapters", []):
+        for s in c.get("sentences", []):
+            if s.get("ar"): add("ar", s["ar"])
+            if s.get("en"): add("en", s["en"])
+            for w in s.get("words", []):
+                if len(w) > 0 and w[0]: add("ar", w[0])
+                if len(w) > 1 and w[1]: add("en", w[1])
 except Exception as e:
-    print("Warning: could not parse index.html chapters", e)
+    print("Warning: could not parse chapters.json", e)
 
 # Preply classes and sentences from data/classes.json
 try:

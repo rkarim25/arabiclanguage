@@ -43,6 +43,40 @@ const earLog = n => fatiha.slice(0, n).map(k => ({ e: "alisten-grade", key: k, o
   yes(!C.evalCriterion(c, ctx({ log: stale })).met, "earCoverage: ear results older than 45 days no longer certify");
   const screen = fatiha.slice(0, 25).map(k => ({ e: "sheet", key: k, ok: true, t: NOW - 86400000 }));
   yes(!C.evalCriterion(c, ctx({ log: screen })).met, "earCoverage: SCREEN recall does not count as by-ear (the honest gap)");
+
+  // M1.1 Cold Listen & Commute Qur'an earEvidence regression checks
+  const PM = require(path.join(ROOT, "js", "progress-model.js"));
+  const fatihaSurah = verses.surahs.find(s => s.id === "fatiha");
+  const simLog = [];
+  const tEv = NOW - 86400000;
+  for (let vi = 0; vi < 6; vi++) {
+    simLog.push({ e: "qlisten-test", key: `s:q:fatiha:${vi}`, surah: "fatiha", ok: true, t: tEv });
+    (fatihaSurah.verses[vi].words || []).forEach((_, wi) => {
+      simLog.push({ e: "alisten-grade", key: `qw:fatiha:${vi}:${wi}`, ok: true, src: "qlisten", t: tEv });
+    });
+  }
+  simLog.push({ e: "qlisten-test", surah: "fatiha", score: 6, total: 7, pass: true, t: tEv });
+  const ev = PM.earEvidence(simLog);
+  yes(!!(ev["s:q:fatiha:0"] && ev["qw:fatiha:0:0"] && !ev[undefined]),
+    "earEvidence credits per-verse qlisten-test and qw: alisten-grade while ignoring keyless summary");
+  const cf = PM.connectedFactor(simLog);
+  yes(cf.n === 1.5,
+    `connectedFactor processes only the 1 summary qlisten-test event (n=${cf.n}) and ignores the 6 per-verse events`);
+  yes(C.evalCriterion(c, ctx({ log: simLog })).met === true,
+    "earCoverage: simulated Cold Listen qlisten + alisten-grade on 6/7 Fatiha verses (20/29 words) meets 60%");
+
+  const quranSrc = fs.readFileSync(path.join(ROOT, "quran.html"), "utf8");
+  const audioSrc = fs.readFileSync(path.join(ROOT, "audio.html"), "utf8");
+  const appSrc = fs.readFileSync(path.join(ROOT, "js", "app.js"), "utf8");
+  yes(/logEvent\(\{\s*e:\s*"qlisten-test",\s*key:\s*sKey/.test(quranSrc) &&
+      /logEvent\(\{\s*e:\s*"alisten-grade",\s*key:\s*wk,\s*ok,\s*src:\s*"qlisten"\s*\}\)/.test(quranSrc),
+    "quran.html renderListenTest emits qlisten-test (with key) and alisten-grade on qw: tokens");
+  yes(/rateQuranStructure[\s\S]*?bucket,[\s\S]*?ar:/.test(quranSrc),
+    "quran.html rateQuranStructure includes ar and bucket on vocab-rate");
+  yes(/function gradeSent[\s\S]*?alisten-grade[\s\S]*?qw:/.test(audioSrc),
+    "audio.html gradeSent emits alisten-grade on constituent qw: keys");
+  yes(/x\.e === "qlisten-test" && x\.score !== undefined/.test(appSrc),
+    "js/app.js progressSummary guards qlisten-test history on x.score !== undefined");
 }
 {
   /* Built from the REAL deck, not ten invented cards. A fixture that invents its

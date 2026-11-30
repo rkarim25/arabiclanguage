@@ -8,8 +8,8 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>Daily Reader — Arabic العربية</title>
-  <link rel="stylesheet" href="css/fonts.css?v=mx2wkws1">
-  <link rel="stylesheet" href="css/style.css?v=mx2wkws1">
+  <link rel="stylesheet" href="css/fonts.css?v=mx33ihl6">
+  <link rel="stylesheet" href="css/style.css?v=mx33ihl6">
   <style>
     .reader-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border-strong); padding-bottom: 5px; }
     .reader-header h1 { border-bottom: 0; padding-bottom: 0; margin: 0; }
@@ -253,16 +253,16 @@
   <p id="packLine" style="font-size:12px;color:var(--muted);text-align:center;margin:14px 0 0">📥 Loading offline audio pack…</p>
 </main>
 
-<script src="js/progress-model.js?v=mx2wkws1"></script>
-<script src="js/curriculum.js?v=mx2wkws1"></script>
-<script src="js/srs.js?v=mx2wkws1"></script>
-<script src="js/match.js?v=mx2wkws1"></script>
-<script src="js/errors.js?v=mx2wkws1"></script>
-<script src="js/frames.js?v=mx2wkws1"></script>
-<script src="js/app.js?v=mx2wkws1"></script>
-<script src="js/tracker.js?v=mx2wkws1"></script>
-<script src="js/plan.js?v=mx2wkws1"></script>
-<script src="js/account.js?v=mx2wkws1"></script>
+<script src="js/progress-model.js?v=mx33ihl6"></script>
+<script src="js/curriculum.js?v=mx33ihl6"></script>
+<script src="js/srs.js?v=mx33ihl6"></script>
+<script src="js/match.js?v=mx33ihl6"></script>
+<script src="js/errors.js?v=mx33ihl6"></script>
+<script src="js/frames.js?v=mx33ihl6"></script>
+<script src="js/app.js?v=mx33ihl6"></script>
+<script src="js/tracker.js?v=mx33ihl6"></script>
+<script src="js/plan.js?v=mx33ihl6"></script>
+<script src="js/account.js?v=mx33ihl6"></script>
 <script>
 renderNav("chapters");
 trackPage("chapters");
@@ -275,6 +275,7 @@ const CHAPTERS = [
     "title": "Chapter 1: Everyday Foundations",
     "surahId": "ikhlas",
     "grammar": {
+      "id": "nominal",
       "title": "The Nominal Sentence (الجُمْلَة الاسْمِيَّة)",
       "text": "Arabic has no verb for 'is' or 'are' in the present tense. Placing a subject next to an attribute completes the sentence: <b>اللَّهُ أَحَدٌ</b> means <i>Allah [is] One</i>; <b>أَنَا جَائِعٌ</b> means <i>I [am] hungry</i>."
     },
@@ -530,6 +531,7 @@ const CHAPTERS = [
     "title": "Chapter 2: Wants, Needs & Requests",
     "surahId": "falaq",
     "grammar": {
+      "id": "tenses",
       "title": "Wanting: أُرِيدُ + Thing vs. أُرِيدُ أَنْ + Action",
       "text": "To want a thing, <b>أُرِيدُ</b> takes the noun directly: <b>أُرِيدُ فِنْجَانَ قَهْوَةٍ</b> = <i>I want a cup of coffee</i>. To want an action, bridge with <b>أَنْ</b> and the verb takes a soft -a ending: <b>أُرِيدُ أَنْ آكُلَ شَيْئًا</b> = <i>I want to eat something</i>. Needing uses إِلَى: <b>أَحْتَاجُ إِلَى هَذَا الكِتَابِ</b> = <i>I need this book</i>."
     },
@@ -587,8 +589,8 @@ const CHAPTERS = [
         ],
         "pattern": "have",
         "frames": [
-          "have",
           "questions",
+          "have",
           "nominal"
         ]
       },
@@ -813,6 +815,7 @@ const CHAPTERS = [
     "title": "Chapter 3: Hotel, Taxis & Travel",
     "surahId": "nas",
     "grammar": {
+      "id": "have",
       "title": "Having with 'Indi — and the Iḍāfa (مِفْتَاحُ الغُرْفَةِ)",
       "text": "Arabic expresses possession with the prepositional phrase <b>عِنْدِي</b> (literally 'at me / with me'). <b>عِنْدِي حَجْزٌ</b> = <i>I have a reservation</i>. To negate: <b>لَيْسَ عِنْدِي</b> or <b>مَا عِنْدِي</b> = <i>I do not have</i>. <br><br>And when two nouns glue together — <b>مِفْتَاحُ الغُرْفَةِ</b> (<i>the room key</i>) — that is the <b>إِضَافَة</b>, and the first noun <u>never</u> takes الـ. Saying <b>المِفْتَاح الغُرْفَة</b> is the classic slip: the الـ belongs only on the second word — مِفْتَاحُ السَّيَّارَةِ (the car key), بَابُ الفُنْدُقِ (the hotel door). One more: مِفْتَاح is masculine, so it is <b>هَذَا</b> مِفْتَاحُ الغُرْفَةِ, never هَذِهِ."
     },
@@ -934,7 +937,7 @@ const CHAPTERS = [
       {
         "ar": "هَذِهِ أَمْتِعَتِي فِي السَّيَّارَةِ.",
         "en": "This is my luggage in the car.",
-        "tr": "hādhihi amtīʿatī fī s-sayyārah.",
+        "tr": "hādhihi amtiʿatī fī s-sayyārah.",
         "hint": "Luggage handling",
         "words": [
           [
@@ -1038,9 +1041,10 @@ const CHAPTERS = [
             "is missing / lost"
           ]
         ],
-        "pattern": "tenses",
+        "pattern": "nominal",
         "frames": [
-          "tenses"
+          "pronouns",
+          "nominal"
         ]
       },
       {
@@ -1107,6 +1111,7 @@ const CHAPTERS = [
     "title": "Chapter 4: Time, Routine & Actions",
     "surahId": "asr",
     "grammar": {
+      "id": "past-tu",
       "title": "Past ـتُ vs. Present أَـ (Verb Tense)",
       "text": "Past-tense 'I' verbs end in <b>ـتُ</b>: <b>قَرَأْتُ</b> = <i>I read (already done)</i>, <b>كَتَبْتُ</b> = <i>I wrote</i>. Present 'I' verbs start with <b>أَ</b>: <b>أَعْرِفُ</b> = <i>I know</i>. For the future just add <b>سَـ</b> to the present: <b>سَأَذْهَبُ</b> = <i>I will go</i>."
     },
@@ -1396,6 +1401,7 @@ const CHAPTERS = [
     "title": "Chapter 5: Questions & Meeting People",
     "surahId": "kawthar",
     "grammar": {
+      "id": "questions",
       "title": "The Question Toolkit (أَدَوَات الاسْتِفْهَام)",
       "text": "<b>هَلْ</b> opens a yes/no question: <b>هَلْ يُمْكِنُ أَنْ تُسَاعِدَنِي؟</b> = <i>is it possible you help me?</i>. The others ask for information: <b>مَا</b> = <i>what</i> (مَا اسْمُكَ؟), <b>مِنْ أَيْنَ</b> = <i>from where</i> (مِنْ أَيْنَ أَنْتَ؟), and <b>كَيْفَ</b> = <i>how</i> (كَيْفَ الحَالُ؟)."
     },
@@ -1545,7 +1551,7 @@ const CHAPTERS = [
             "and good health"
           ]
         ],
-        "pattern": "nominal",
+        "pattern": "lam-li",
         "frames": [
           "lam-li",
           "pronouns",
@@ -1669,11 +1675,11 @@ const CHAPTERS = [
             "and His protection"
           ]
         ],
-        "pattern": "dual",
+        "pattern": "nominal",
         "frames": [
-          "dual",
-          "tenses",
-          "pronouns"
+          "idafa",
+          "pronouns",
+          "nominal"
         ]
       }
     ],
@@ -1685,6 +1691,7 @@ const CHAPTERS = [
     "title": "Chapter 6: Home & Furniture",
     "surahId": "qadr",
     "grammar": {
+      "id": "plurals",
       "title": "Describing Rooms (Adjective Agreement)",
       "text": "Non-human plurals and feminine nouns take feminine singular adjectives: <b>غُرْفَةٌ جَمِيلَةٌ</b> (a beautiful room); <b>شُقَقٌ وَاسِعَةٌ</b> (spacious flats)."
     },
@@ -1848,14 +1855,14 @@ const CHAPTERS = [
         ]
       },
       {
-        "ar": "عَلَى المَائِدَةِ كَرَاسِي كَثِيرَةٌ.",
+        "ar": "حَوْلَ المَائِدَةِ كَرَاسِي كَثِيرَةٌ.",
         "en": "Around the dining table are many chairs.",
-        "tr": "ʿalā l-māʾidati karāsiyyu kathīrah.",
+        "tr": "ḥawla l-māʾidati karāsī kathīrah.",
         "hint": "Dining area",
         "words": [
           [
-            "عَلَى",
-            "around / upon"
+            "حَوْلَ",
+            "around"
           ],
           [
             "المَائِدَةِ",
@@ -1997,6 +2004,7 @@ const CHAPTERS = [
     "title": "Chapter 7: Shopping & The Market",
     "surahId": "quraysh",
     "grammar": {
+      "id": "demonstratives",
       "title": "This & That: هَذَا / هَذِهِ / ذَاكَ",
       "text": "Pointing words stand alone before an indefinite word: <b>هَذَا رَخِيصٌ وَذَاكَ غَالٍ</b> = <i>this is cheap and that is expensive</i>. Before a noun with الـ they mean 'this X': كَمْ سِعْرُ <b>هَذَا القَمِيصِ</b>؟ = <i>how much is this shirt?</i>. Feminine nouns take <b>هَذِهِ</b>: هَذِهِ النُّقُودُ = <i>this money</i>."
     },
@@ -2057,8 +2065,8 @@ const CHAPTERS = [
         "pattern": "demonstratives",
         "frames": [
           "demonstratives",
-          "tenses",
-          "pronouns"
+          "pronouns",
+          "nominal"
         ]
       },
       {
@@ -2177,9 +2185,9 @@ const CHAPTERS = [
         ],
         "pattern": "have",
         "frames": [
-          "have",
           "questions",
-          "tenses"
+          "have",
+          "nominal"
         ]
       },
       {
@@ -2289,9 +2297,8 @@ const CHAPTERS = [
             "your business / trade"
           ]
         ],
-        "pattern": "have",
+        "pattern": "prep-pron",
         "frames": [
-          "have",
           "prep-pron",
           "tenses",
           "pronouns"
@@ -2306,6 +2313,7 @@ const CHAPTERS = [
     "title": "Chapter 8: The Conversation Repair Kit",
     "surahId": "kafirun",
     "grammar": {
+      "id": "imperative",
       "title": "Polite Commands (فِعْل الأَمْر)",
       "text": "Command verbs are short and direct: <b>كَرِّرْ</b> = <i>repeat</i>, <b>تَكَلَّمْ</b> = <i>speak</i>, <b>اكْتُبْ</b> = <i>write</i>, <b>انْتَظِرْ</b> = <i>wait</i>. Soften any of them with مِنْ فَضْلِكَ or لَوْ سَمَحْتَ. To say what did NOT happen, use لَمْ + present verb: <b>لَمْ أَفْهَمْ</b> = <i>I did not understand</i>."
     },
@@ -2427,8 +2435,9 @@ const CHAPTERS = [
             "you permit / please"
           ]
         ],
-        "pattern": "tenses",
+        "pattern": "imperative",
         "frames": [
+          "imperative",
           "tenses"
         ]
       },
@@ -2510,12 +2519,11 @@ const CHAPTERS = [
             "your favor / please"
           ]
         ],
-        "pattern": "have",
+        "pattern": "imperative",
         "frames": [
-          "have",
+          "imperative",
           "prep-pron",
-          "pronouns",
-          "nominal"
+          "pronouns"
         ]
       },
       {
@@ -2602,6 +2610,7 @@ const CHAPTERS = [
     "title": "Chapter 9: The Mosque & Worship",
     "surahId": "fatiha",
     "grammar": {
+      "id": "who-acts",
       "title": "We Did It: the ـنَا Ending",
       "text": "A past verb ending in <b>ـنَا</b> means 'we did it': <b>صَلَّيْنَا جَمَاعَةً</b> = <i>we prayed in congregation</i>. In du'ā formulas the ـكَ on the verb is 'you': <b>جَزَاكَ اللَّهُ خَيْرًا</b> = <i>may Allah reward you</i> — literally 'may Allah reward YOU with good'."
     },
@@ -2651,9 +2660,8 @@ const CHAPTERS = [
             "for the adhan"
           ]
         ],
-        "pattern": "dual",
+        "pattern": "questions",
         "frames": [
-          "dual",
           "questions",
           "lam-li",
           "tenses"
@@ -2789,7 +2797,7 @@ const CHAPTERS = [
             "for reading"
           ]
         ],
-        "pattern": "tenses",
+        "pattern": "lam-li",
         "frames": [
           "lam-li",
           "tenses"
@@ -2847,9 +2855,8 @@ const CHAPTERS = [
             "with success"
           ]
         ],
-        "pattern": "have",
+        "pattern": "prep-pron",
         "frames": [
-          "have",
           "prep-pron",
           "tenses"
         ]
@@ -2893,18 +2900,19 @@ const CHAPTERS = [
     "title": "Chapter 10: Days, Weeks & Plans",
     "surahId": "nasr",
     "grammar": {
+      "id": "kana",
       "title": "Time Phrases with فِي, and كَانَ for 'Was'",
-      "text": "<b>فِي</b> anchors a time of day: <b>فِي الصَّبَاحِ أَشْرَبُ الشَّايَ</b> = <i>in the morning I drink tea</i>. The present needs no 'is' (اليَوْمَ هُوَ يَوْمُ الجُمُعَةِ), but the past needs <b>كَانَ</b>: <b>أَمْسِ كَانَ يَوْمَ الخَمِيسِ</b> = <i>yesterday was Thursday</i>."
+      "text": "<b>فِي</b> anchors a time of day: <b>فِي الصَّبَاحِ أَشْرَبُ الشَّايَ</b> = <i>in the morning I drink tea</i>. The present needs no 'is' (اليَوْمُ هُوَ يَوْمُ الجُمُعَةِ), but the past needs <b>كَانَ</b>: <b>أَمْسِ كَانَ يَوْمَ الخَمِيسِ</b> = <i>yesterday was Thursday</i>."
     },
     "sentences": [
       {
-        "ar": "اليَوْمَ هُوَ يَوْمُ الجُمُعَةِ.",
+        "ar": "اليَوْمُ هُوَ يَوْمُ الجُمُعَةِ.",
         "en": "Today is Friday.",
-        "tr": "al-yawma huwa yawmu l-jumuʿah.",
+        "tr": "al-yawmu huwa yawmu l-jumuʿah.",
         "hint": "Day of the week",
         "words": [
           [
-            "اليَوْمَ",
+            "اليَوْمُ",
             "today"
           ],
           [
@@ -2986,7 +2994,7 @@ const CHAPTERS = [
         "pattern": "have",
         "frames": [
           "have",
-          "tenses"
+          "nominal"
         ]
       },
       {
@@ -3084,16 +3092,15 @@ const CHAPTERS = [
             "tea"
           ]
         ],
-        "pattern": "nominal",
+        "pattern": "tenses",
         "frames": [
-          "nominal",
           "tenses"
         ]
       },
       {
         "ar": "فِي المَسَاءِ أَقْرَأُ كِتَابًا.",
         "en": "In the evening I read a book.",
-        "tr": "fī l-masāʾi aqraʾu kitābā.",
+        "tr": "fī l-masāʾi aqraʾu kitāban.",
         "hint": "Evening routine",
         "words": [
           [
@@ -3628,16 +3635,34 @@ function handleSentenceRowClick(event, origIdx) {
       loadFamIdx()
     ]);
     if (typeof registerWordKeys === "function" && typeof normalizeAr === "function") {
+      const normVocs = new Map();
+      const trackNorm = ar => {
+        const raw = normalizeAr(ar || "");
+        const bare = raw === "الله" ? raw : raw.replace(/^ال/, "");
+        const vk = typeof vocKey === "function" ? vocKey(ar) : bare;
+        if (!bare || !vk) return;
+        if (!normVocs.has(bare)) normVocs.set(bare, new Set());
+        normVocs.get(bare).add(vk);
+      };
+      ((qcRes && qcRes.words) || []).forEach(w => trackNorm(w.ar));
+      ((evRes && evRes.groups) || []).forEach(g => (g.members || []).forEach(m => trackNorm(m.ar)));
+      ((famRes && famRes.families) || []).forEach(f => (f.members || []).forEach(m => trackNorm(m.ar)));
+      const ambigNorms = new Set([...normVocs.entries()].filter(([, s]) => s.size > 1).map(([b]) => b));
+
       const wkMap = {};
+      const vocMap = {};
       const addWk = (k, ar) => {
         if (!k || !ar) return;
-        const n = normalizeAr(ar).replace(/^ال/, "");
-        if (n && !wkMap[n]) wkMap[n] = k;
+        const rawN = normalizeAr(ar);
+        const n = rawN === "الله" ? rawN : rawN.replace(/^ال/, "");
+        if (n && !ambigNorms.has(n) && !wkMap[n]) wkMap[n] = k;
+        const vk = typeof vocKey === "function" ? vocKey(ar) : "";
+        if (vk && !vocMap[vk]) vocMap[vk] = k;
       };
-      ((evRes && evRes.groups) || []).forEach(g => (g.members || []).forEach((m, i) => addWk(`ev-${g.id}:${i}`, m.ar)));
       ((qcRes && qcRes.words) || []).forEach((w, i) => addWk(`qc:${i}`, w.ar));
+      ((evRes && evRes.groups) || []).forEach(g => (g.members || []).forEach((m, i) => addWk(`ev-${g.id}:${i}`, m.ar)));
       ((famRes && famRes.families) || []).forEach(f => (f.members || []).forEach((m, i) => addWk(`fam-${f.id}:${i}`, m.ar)));
-      registerWordKeys(wkMap);
+      registerWordKeys(wkMap, vocMap, ambigNorms);
     }
   } catch (e) { console.error("Could not load initial data", e); }
 
@@ -3781,26 +3806,30 @@ function buildChapterAiPrompt(chap) {
   p += `   - Swap pronouns/subjects (e.g. I want ↔ do you want / he wants; I am hungry ↔ are you hungry).\n`;
   p += `   - Substitute objects/nouns (e.g. water ↔ tea / coffee / food; hotel ↔ station / room).\n`;
   p += `   - Practice question formation using هَلْ (is/do?), أَيْنَ (where?), مَتَى (when?), كَمْ (how much/many?).\n`;
-  p += `   - Priority Drill Challenge (Sunday 29 Nov Post-Sunday Comeback Unlock, Verb-Flip Reset & Cooled-Card Refresh — Prompt YY):\n`;
-  p += `     * Active Chapter 4 (Daily Routine, Times & Days) + Verb-Flip Slips + 🌱 Gentle Comeback Refresh (373 🟢 / 753 🟡 after 545 cooled, 5.5d since Tue ratings) + 3 Verb Engines + Past Negation + Cold-Ear Al-Fātiḥah:\n`;
-  p += `       - 1. Exact Verb-Flip Slips & Tonight's Queued Comeback Batch 1 (Sun 29 Nov — 6 review items):\n`;
-  p += `         a) Past ↔ Present Verb Flips (Tue's 3 slips: gt:tenses:2 "عَلِمَ → يَعْلَمُ / أَعْلَمُ" rated no [queued in Batch 1!], gt:tenses:1 "قَالُوا → يَقُولُونَ" rated maybe, & qc:116 "سَأَلَ → يَسْأَلُ" he asked rated no): drill rapid flips ("عَلِمَ / يَعْلَمُ / أَعْلَمُ" · "قَالُوا / يَقُولُونَ" · "سَأَلَ / يَسْأَلُ / سَأَلْتُ" · "قَرَأْتُ / أَقْرَأُ / سَأَقْرَأُ" · "أَرَدْتُ / أُرِيدُ").\n`;
-  p += `         b) Tonight's Queued Comeback Batch 1 (6 review items, 100% consolidation): "إِنَّ" (qc:6), "عَبَدْتُ اللهَ" (s:vb:19 I worshipped Allah), "يَعْلَمُ" (gt:tenses:2), "اليَوْم" (ph-time:0 today), "السَّرِيرُ مُرِيحٌ." (cls:c-2026-08-30:37 — clean nominal!), and "مَٰلِكِ يَوْمِ ٱلدِّينِ" (1:4!).\n`;
-  p += `         c) Keep Recent Momentum Alive (373 🟢 green, 918 Box ≥ 2, lc:verb-tenses Box 3 🟢, nominal 3/3 100%, 40% Mushaf!): feminine -ki to wife Saba ("كَيْفَ كَانَ يَوْمُكِ؟" vs "كَيْفَ كَانَ يَوْمُكَ؟"), "المِصْبَاحُ صَغِيرٌ" · "الجَوُّ بَارِدٌ اليَوْمَ." · "أُمِّي مُعَلِّمَةٌ" · "عِنْدِي اجْتِمَاعٌ فِي الصَّبَاحِ." · "أَعُودُ إِلَى البَيْتِ فِي المَسَاءِ." · "تَقَبَّلَ اللهُ" · "أُحِبُّ القَهْوَةَ كَثِيرًا" · "المَسَاءُ لِلْعَائِلَةِ" · "مَا شَاءَ الله".\n`;
-  p += `       - 2. 3 Past → Present Verb Engines (lc:verb-patterns — unseen on site, drill live!) & 8 Core Persons (lc:arabic-persons):\n`;
-  p += `         a) Plain 3-letter root (Form I): عَلِمَ → يَعْلَمُ · سَأَلَ → يَسْأَلُ · ذَهَبَ → أَذْهَبُ / يَذْهَبُ · قَرَأَ → أَقْرَأُ (1st root letter squeezed silent!).\n`;
-  p += `         b) "Yu-" Engine (Forms II & IV): doubled middle (عَلَّمَ → يُعَلِّمُ, رَتَّبَ → أُرَتِّبُ) or opening أَ- (أَرَادَ → يُرِيدُ / أُرِيدُ) ALWAYS flips to yu-/u- + -i-.\n`;
-  p += `         c) "Ta-" & "Ista-" Keepers (Forms V & X): تَـ verbs KEEP تَـ (تَعَلَّمَ → أَتَعَلَّمُ / يَتَعَلَّمُ — 2 t's in تَتَعَلَّمُ!); اِسْتَـ drops i- (اِسْتَيْقَظَ → أَسْتَيْقِظُ).\n`;
-  p += `         d) Core 8 (أَنَا · أَنْتَ · أَنْتِ · هُوَ · هِيَ · نَحْنُ · أَنْتُمْ · هُمْ) covers ~97% of speech; duals (هُمَا / أَنْتُمَا) & fem. plurals (هُنَّ / أَنْتُنَّ) are ear-only for now.\n`;
-  p += `       - 3. 5 Arabic Negations (lc:negation — still unseen!) & Sunday Post-Preply / New-Week Routine (Ch 4):\n`;
-  p += `         a) NEVER say "✗ لَا ذَهَبْتُ"! Drill both valid past negations: "لَمْ أَذْهَبْ إِلَى العَمَلِ" (standard MSA/Qur'an) AND "مَا ذَهَبْتُ إِلَى العَمَلِ" (spoken MSA), vs "لَا أَذْهَبُ" (don't) vs "لَنْ أَذْهَبَ" (won't) vs "لَيْسَ عِنْدِي" (don't have).\n`;
-  p += `         b) Sunday & Monday work-week routine (Chapter 4): "اليَوْمُ يَوْمُ الأَحَدِ — كَانَ دَرْسُ العَرَبِيَّةِ فِي السَّاعَةِ السَّابِعَةِ صَبَاحًا" · "غَدًا يَوْمُ الاِثْنَيْنِ — يَوْمُ العَمَلِ" · "أَسْتَيْقِظُ مُبَكِّرًا" · "أُرَتِّبُ الغُرْفَةَ" · "قَرَأْتُ القُرْآنَ بَعْدَ الفَجْرِ".\n`;
-  p += `       - 4. Quick By-Ear Qur'ān & Al-Fātiḥah Unlock (0/18 Al-Fātiḥah ear words & 0 ear checks in 7d — holding Qur'ān A1 at 0%!):\n`;
-  p += `         * Ask 1–2 short ayahs/cues without English first: "مَٰلِكِ يَوْمِ ٱلدِّينِ" (1:4 — queued in Batch 1!) · "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ" (1:5) · "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ" (1:3 → Box 4!) · "فِيهَا سُرُرٌ مَّرْفُوعَةٌ" (88:13 → 🟢 green) · "حَاسِدٍ إِذَا حَسَدَ" (113:5) · "أَمَّا بَعْدُ" · "عِبَادَ اللَّهِ" · "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً".\n`;
-  p += `     * Earlier Priority Slips & Anchors to Keep Sharp:\n`;
-  p += `       1. مِصْعَد (lift/elevator) vs طَابِق (floor) · الآنَ (now) · مَرَّة (time/occasion: مَرَّةً أُخْرَى) · الاثْنَيْن (Monday) vs الجُمُعَة (Friday).\n`;
-  p += `       2. حَفْلَة (party) · تَكَلَّمْ بِبُطْءٍ مِنْ فَضْلِكَ (Speak slowly, please) · هَلْ يُمْكِنُكَ مُسَاعَدَتِي؟.\n`;
-  p += `       3. Look-Alikes & Price Triplet: أَعُودُ (return) vs أَعُوذُ (seek refuge); جَوْزَة (walnut) vs زَوْجَة (wife); ثَمَن (value) vs سِعْر (tag) vs أُجْرَة (fare); صُدُور vs قُلُوب.\n\n`;
+  const caps = (typeof store !== "undefined" && store.get) ? store.get("ats-capabilities", null) : null;
+  const srsNow = (typeof getSrs === "function") ? getSrs() : {};
+  const shakyChapLines = (chap.sentences || []).filter((s, idx) => {
+    const c = srsNow[`chap:${chap.num}:${idx}`];
+    return c && (c.g === "no" || c.g === "maybe" || (c.box || 0) <= 1);
+  }).slice(0, 4);
+  p += `   - Live Learner Priorities & Conceptual Drills:\n`;
+  if (caps && caps.vocab && caps.sentences) {
+    p += `     * Current Snapshot: ${caps.vocab.held} words held, ${caps.sentences.held} sentences held (${caps.sentences.provenActive || 0} proven spoken/typed)`;
+    if (caps.quran) p += `, ${caps.quran.coreWordsHeld || 0}/${caps.quran.coreWordsTotal || 151} Core Qur'an words held (${caps.quran.earChecks7d || 0} ear checks in 7d)`;
+    p += `.\n`;
+    if (caps.gaps && caps.gaps.length) p += `     * Priority Gaps: ${caps.gaps.slice(0, 3).join(" · ")}\n`;
+  }
+  if (shakyChapLines.length) {
+    p += `     * Shaky Sentences in This Chapter (reinforce first): ${shakyChapLines.map(s => `"${s.ar}"`).join(" · ")}\n`;
+  }
+  p += `     * 3 Past → Present Verb Engines & 8 Core Persons:\n`;
+  p += `       a) Plain 3-letter root (Form I): عَلِمَ → يَعْلَمُ / أَعْلَمُ · سَأَلَ → يَسْأَلُ · ذَهَبَ → أَذْهَبُ / يَذْهَبُ · قَرَأَ → أَقْرَأُ (1st root letter squeezed silent).\n`;
+  p += `       b) "Yu-" Engine (Forms II & IV): doubled middle (عَلَّمَ → يُعَلِّمُ, رَتَّبَ → أُرَتِّبُ) or opening أَ- (أَرَادَ → يُرِيدُ / أُرِيدُ) flips to yu-/u- + -i-.\n`;
+  p += `       c) "Ta-" & "Ista-" Keepers (Forms V & X): تَـ verbs keep تَـ (تَعَلَّمَ → أَتَعَلَّمُ / تَتَعَلَّمُ); اِسْتَـ drops i- (اِسْتَيْقَظَ → أَسْتَيْقِظُ).\n`;
+  p += `       d) 8 Core Persons (أَنَا · أَنْتَ · أَنْتِ · هُوَ · هِيَ · نَحْنُ · أَنْتُمْ · هُمْ): include feminine أَنْتِ / -ki (e.g. كَيْفَ كَانَ يَوْمُكِ؟) and هُمْ plural (ذَهَبُوا / يَذْهَبُونَ).\n`;
+  p += `     * 5 Arabic Negations (never say "✗ لَا ذَهَبْتُ"!): drill past لَمْ أَذْهَبْ and مَا ذَهَبْتُ vs present لَا أَذْهَبُ vs future لَنْ أَذْهَبَ vs nominal لَيْسَ عِنْدِي.\n`;
+  p += `     * Quick By-Ear Qur'an & Mosque Check (ask 1–2 short lines without English first): مَٰلِكِ يَوْمِ ٱلدِّينِ · إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ · حَاسِدٍ إِذَا حَسَدَ · أَمَّا بَعْدُ · عِبَادَ اللَّهِ · رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً.\n`;
+  p += `     * Look-Alikes & Nuances: أَعُودُ (return) vs أَعُوذُ (seek refuge); جَوْزَة (walnut) vs زَوْجَة (wife); ثَمَن (value) vs سِعْر (price tag) vs أُجْرَة (fare); صُدُور vs قُلُوب.\n\n`;
 
   p += `3. Strict Voice Mode Rules:\n`;
   p += `   - Keep every reply strictly under 2 sentences in spoken Modern Standard Arabic (MSA) with full vowels (tashkeel).\n`;
@@ -4025,8 +4054,10 @@ function renderChapterMasteryStrip() {
   const vocabList = typeof getChapterVocabList === "function" ? getChapterVocabList(curChap) : [];
   const vc = SRS.summaryCounts(vocabList.map(v => {
     const ck = resolveChapVocabKey(v.ar);
-    const norm = typeof normalizeAr === "function" ? normalizeAr(v.ar).replace(/^ال/, "") : "";
-    return { key: ck, altKeys: [v.ar, norm ? "tw:" + norm : ""].filter(Boolean) };
+    const rawN = typeof normalizeAr === "function" ? normalizeAr(v.ar) : "";
+    const norm = rawN === "الله" ? rawN : rawN.replace(/^ال/, "");
+    const isAmbig = typeof _ambigNorms !== "undefined" && _ambigNorms && _ambigNorms.has(norm);
+    return { key: ck, altKeys: [v.ar, (!isAmbig && norm) ? "tw:" + norm : ""].filter(Boolean) };
   }));
   const gPct = sc.total ? Math.round((sc.green / sc.total) * 100) : 0;
   const aPct = sc.total ? Math.round((sc.amber / sc.total) * 100) : 0;
@@ -4119,7 +4150,7 @@ function renderQuranSection(surahId) {
                 <button type="button" class="sym-badge" onclick="playQuranAyah(${surah.n}, ${vIdx + 1})" title="Recitation by Mishary Rashid Alafasy" aria-label="Recite">🔊</button>
                 <button type="button" class="sym-badge ${isEnShown ? 'active' : ''}" id="btn-qen-${vIdx}" onclick="toggleQuranEn(${vIdx})" title="Toggle English translation" aria-label="Translation">🌐</button>
                 <button type="button" class="sym-badge ${allQuranWbwVisible ? 'active' : ''}" id="btn-qwbw-${vIdx}" onclick="toggleQuranWbw(${vIdx})" title="Toggle word-by-word breakdown" aria-label="Word breakdown">🧩</button>
-                ${SRS.rateBarHtml(`s:q:${surah.id}:${vIdx + 1}`, "rateChapQuranAyah", [surah.id, vIdx], { compact: true, retire: false })}
+                ${SRS.rateBarHtml(`s:q:${surah.id}:${vIdx}`, "rateChapQuranAyah", [surah.id, vIdx], { compact: true, retire: false })}
               </div>
             </div>
           </div>
@@ -5503,7 +5534,7 @@ function runChapterTest() {
   const bigAr = ar => `<b class="arabic" style="font-size:22px;color:var(--accent)">${ar}</b>`;
   const questions = [];
 
-  // 5 sentence questions on a fresh random draw, so a retake is never the same test
+  // 5 sentence questions on a fresh random draw, so a retake is never the same test (2 active EN -> AR production + 3 AR -> EN)
   shuffle(s.map((_, i) => i)).slice(0, 5).forEach((idx, n) => {
     const others = shuffle(s.filter((_, i) => i !== idx)).slice(0, 2);
     if (n % 2 === 0) {
@@ -5511,7 +5542,16 @@ function runChapterTest() {
       questions.push({ q: `What is the meaning of: ${bigAr(s[idx].ar)}?`, opts, correct: opts.indexOf(s[idx].en), srsKey: `chap:${curChap.num}:${idx}` });
     } else {
       const opts = shuffle([s[idx].ar, others[0].ar, others[1].ar]);
-      questions.push({ q: `How do you say in Arabic: <i>"${s[idx].en}"</i>?`, opts, correct: opts.indexOf(s[idx].ar), srsKey: `chap:${curChap.num}:${idx}` });
+      questions.push({
+        type: "produce",
+        q: `Say or write in Arabic: <i>"${s[idx].en}"</i>`,
+        targetAr: s[idx].ar,
+        en: s[idx].en,
+        tr: s[idx].tr || "",
+        opts,
+        correct: opts.indexOf(s[idx].ar),
+        srsKey: `chap:${curChap.num}:${idx}`
+      });
     }
   });
 
@@ -5534,7 +5574,7 @@ function runChapterTest() {
     questions.push({ q: `Chapter vocabulary — what does ${bigAr(v.ar)} mean?`, opts, correct: opts.indexOf(v.en), srsKey: resolveChapVocabKey(v.ar) });
   });
 
-  // Up to 2 Chapter Qur'ān ayah questions when loaded, updating s:q:<surah>:<ayah> earned dots
+  // Up to 2 Chapter Qur'ān ayah questions when loaded, updating s:q:<surah>:<vi> earned dots
   const qSurah = VERSES_DATA && Array.isArray(VERSES_DATA.surahs) ? VERSES_DATA.surahs.find(qs => qs.id === (currentQuranSurahId || curChap.surahId)) : null;
   if (qSurah && Array.isArray(qSurah.verses) && qSurah.verses.length >= 3) {
     const vPool = qSurah.verses.slice(0, 5);
@@ -5547,7 +5587,7 @@ function runChapterTest() {
         q: `🕌 Surah ${qSurah.nameEn.split("—")[0].trim()} (${v.ref}) — what is the meaning of: ${bigAr(v.ar)}?`,
         opts,
         correct: opts.indexOf(v.en),
-        srsKey: `s:q:${qSurah.id}:${vIdx + 1}`,
+        srsKey: `s:q:${qSurah.id}:${vIdx}`,
         qWords: (v.words || []).map((_, wIdx) => `qw:${qSurah.id}:${vIdx}:${wIdx}`)
       });
     });
@@ -5566,10 +5606,32 @@ function runChapterTest() {
     }
   }
 
-  let curQ = 0, score = 0;
+  let curQ = 0, score = 0, qAnswered = false;
   const area = document.getElementById("testArea");
+  const escT = str => String(str == null ? "" : str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  function rateChapTestSrs(qItem, isOk) {
+    if (qItem.srsKey && typeof SRS === "object" && SRS && SRS.rate) {
+      SRS.rate(qItem.srsKey, isOk ? "yes" : "no");
+      if (isOk && Array.isArray(qItem.qWords)) {
+        qItem.qWords.forEach(wk => SRS.rate(wk, "yes"));
+      }
+      if (isOk && qItem.srsKey.startsWith("chap:") && curChap && Array.isArray(curChap.sentences)) {
+        const sIdx = parseInt(qItem.srsKey.split(":")[2], 10);
+        const sObj = curChap.sentences[sIdx];
+        const srsNow = getSrs();
+        if (sObj && Array.isArray(sObj.words)) {
+          sObj.words.forEach(w => {
+            const canon = resolveChapVocabKey(w[0]);
+            if (canon && !(srsNow[canon] && srsNow[canon].b === "never")) SRS.rate(canon, "yes");
+          });
+        }
+      }
+    }
+  }
 
   function renderQ() {
+    qAnswered = false;
     if (curQ >= questions.length) {
       const pct = Math.round((score / questions.length) * 100);
       const passed = pct >= 80;
@@ -5615,6 +5677,34 @@ function runChapterTest() {
     }
 
     const qItem = questions[curQ];
+    if (qItem.type === "produce") {
+      const hasMic = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+      area.innerHTML = `
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Question ${curQ + 1} of ${questions.length} · 🗣 Active Production</div>
+        <div style="font-size:15.5px;margin-bottom:12px">${qItem.q}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          ${hasMic ? `<button type="button" class="book-toggle-pill" id="chapMicBtn" onclick="micChapProd()">🎤 Say it</button>` : ""}
+          <input type="text" id="chapTestInp" class="arabic" placeholder="Write in Arabic (English letters convert automatically)" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();checkChapProd();}" style="flex:1;min-width:210px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:18px">
+          <button type="button" class="primary" id="chapCheckBtn" onclick="checkChapProd()">✓ Check</button>
+        </div>
+        <div id="chapProdStatus" style="margin-top:8px;font-size:13.5px"></div>
+        <details style="margin-top:10px">
+          <summary style="cursor:pointer;font-size:12.5px;color:var(--muted);user-select:none">Need a hint? Pick from choices</summary>
+          <div style="margin-top:6px">
+            ${qItem.opts.map((opt, i) => `
+              <button type="button" class="q-opt" onclick="checkAnswer(${i}, ${qItem.correct}, this)">${opt}</button>
+            `).join("")}
+          </div>
+        </details>
+      `;
+      const inp = document.getElementById("chapTestInp");
+      if (inp && typeof attachInlineTranslit === "function") {
+        attachInlineTranslit(inp, { lexicon: String(qItem.targetAr || "").replace(/[.،؟!]/g, "").split(/\s+/).filter(Boolean) });
+        if (window.innerWidth > 700) inp.focus();
+      }
+      return;
+    }
+
     area.innerHTML = `
       <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Question ${curQ + 1} of ${questions.length}</div>
       <div style="font-size:15.5px;margin-bottom:12px">${qItem.q}</div>
@@ -5626,7 +5716,89 @@ function runChapterTest() {
     `;
   }
 
+  function finishChapProd(qItem, isOk, how, pickedText, extraMsg) {
+    if (qAnswered) return;
+    qAnswered = true;
+    const inp = document.getElementById("chapTestInp");
+    const chk = document.getElementById("chapCheckBtn");
+    const micB = document.getElementById("chapMicBtn");
+    if (inp) inp.disabled = true;
+    if (chk) chk.disabled = true;
+    if (micB) micB.disabled = true;
+    area.querySelectorAll(".q-opt").forEach(b => b.disabled = true);
+
+    const frames = (window.Frames && qItem.targetAr) ? Frames.detect(qItem.targetAr).frames : undefined;
+    logEvent({ e: "sent-drill", key: qItem.srsKey, ok: isOk, how, en: qItem.en, src: "chap-test", frames, t: Date.now() });
+    logEvent({
+      e: "test-item",
+      test: "chapter",
+      chap: curChap.id,
+      qIdx: curQ,
+      question: qItem.q.replace(/<[^>]*>/g, ""),
+      picked: pickedText,
+      target: qItem.targetAr,
+      ok: isOk,
+      how,
+      t: Date.now()
+    });
+    rateChapTestSrs(qItem, isOk);
+    if (isOk) score++;
+    else if (typeof speak === "function") speak(qItem.targetAr, 0.8);
+
+    const stEl = document.getElementById("chapProdStatus");
+    if (stEl) {
+      stEl.innerHTML = `${isOk ? `<span style="color:var(--accent);font-weight:700">✓ Correct!</span>` : `<span style="color:var(--red);font-weight:700">✗ Model answer:</span>`} <span class="arabic" dir="rtl" style="font-size:20px;margin-left:6px">${qItem.targetAr}</span>${extraMsg ? `<div style="font-size:12px;color:var(--muted);margin-top:3px">${extraMsg}</div>` : ""}`;
+    }
+    setTimeout(() => { curQ++; renderQ(); }, 1300);
+  }
+
+  window.checkChapProd = () => {
+    const qItem = questions[curQ];
+    const inp = document.getElementById("chapTestInp");
+    if (!qItem || !inp || qAnswered) return;
+    const typed = inp.value.trim();
+    if (!typed) { inp.focus(); return; }
+    const model = String(qItem.targetAr || "").replace(/[.،؟!]/g, "");
+    const exact = arMatch(typed, model);
+    const gm = exact ? null : writeMatchAr(typed, model);
+    const isOk = !!(exact || (gm && gm.ok));
+    finishChapProd(qItem, isOk, "typed", typed);
+  };
+
+  window.micChapProd = async () => {
+    const qItem = questions[curQ];
+    if (!qItem || qAnswered || typeof micListen !== "function") return;
+    const stEl = document.getElementById("chapProdStatus");
+    const micB = document.getElementById("chapMicBtn");
+    if (micB) micB.disabled = true;
+    if (typeof stopAllAudio === "function") stopAllAudio();
+    if (stEl) stEl.innerHTML = `🔴 Listening… speak now`;
+    const nWords = String(qItem.targetAr || "").replace(/[.،؟!]/g, "").split(/\s+/).filter(Boolean).length;
+    const windowMs = Math.min(30000, Math.max(10000, 4000 + 2200 * nWords));
+    const ctl = {};
+    let quiet = null;
+    const r = await micListen("ar-SA", windowMs, txt => {
+      if (stEl) stEl.innerHTML = `🔴 Listening: <span class="arabic" dir="rtl">${escT(txt)}</span>`;
+      if (quiet) clearTimeout(quiet);
+      quiet = setTimeout(() => { if (ctl.stop) ctl.stop(); }, 3500);
+    }, ctl);
+    if (quiet) clearTimeout(quiet);
+    if (micB) micB.disabled = false;
+    if (r && r.err === "no-sr") {
+      if (stEl) stEl.innerHTML = `Speech recognition unavailable — type your answer or pick from choices.`;
+      return;
+    }
+    const heard = (r && r.heard) || "";
+    const m = heard && window.Match ? Match.spoken(heard, qItem.targetAr) : { score: 0, ok: false, exact: false };
+    const exact = m.exact || (heard ? arMatch(heard, qItem.targetAr) : false);
+    const isOk = !!(heard && (exact || m.ok));
+    if (heard) logEvent({ e: "prompt", en: qItem.en, heard, score: exact ? 1 : m.score, src: "chap-test", via: "tryit", t: Date.now() });
+    finishChapProd(qItem, isOk, "mic", heard, heard ? `Heard: <span class="arabic" dir="rtl">${escT(heard)}</span>` : "No speech detected.");
+  };
+
   window.checkAnswer = (picked, correct, btn) => {
+    if (qAnswered) return;
+    qAnswered = true;
     const btns = area.querySelectorAll(".q-opt");
     btns.forEach(b => b.disabled = true);
     const qItem = questions[curQ];
@@ -5642,23 +5814,7 @@ function runChapterTest() {
       ok: isOk,
       t: Date.now()
     });
-    if (qItem.srsKey && typeof SRS === "object" && SRS && SRS.rate) {
-      SRS.rate(qItem.srsKey, isOk ? "yes" : "no");
-      if (isOk && Array.isArray(qItem.qWords)) {
-        qItem.qWords.forEach(wk => SRS.rate(wk, "yes"));
-      }
-      if (isOk && qItem.srsKey.startsWith("chap:") && curChap && Array.isArray(curChap.sentences)) {
-        const sIdx = parseInt(qItem.srsKey.split(":")[2], 10);
-        const sObj = curChap.sentences[sIdx];
-        const srsNow = getSrs();
-        if (sObj && Array.isArray(sObj.words)) {
-          sObj.words.forEach(w => {
-            const canon = resolveChapVocabKey(w[0]);
-            if (canon && !(srsNow[canon] && srsNow[canon].b === "never")) SRS.rate(canon, "yes");
-          });
-        }
-      }
-    }
+    rateChapTestSrs(qItem, isOk);
     if (isOk) {
       btn.classList.add("correct");
       score++;
