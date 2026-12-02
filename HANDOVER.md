@@ -1,7 +1,7 @@
 # Handover & Living Architecture — `rkarim25/arabiclanguage`
 
 **Live URL:** https://rkarim25.github.io/arabiclanguage/  
-**Last Updated:** 2026-12-01  
+**Last Updated:** 2026-12-02  
 **Primary Learner:** Reza Karim (`rkarim88@gmail.com`) — senior investment manager with a **young family** and **demanding job** who struggles with consistency · **Secondary Learner:** Saba Khan (`sabatarif.15@gmail.com`, additive-only rule)
 
 ## 0. The Headmaster Charter (Read First)
@@ -77,7 +77,17 @@
 
 ---
 
-## 2. Current Verified State (1 Dec 2026 — Tuesday Coach Check, Live Site & Speak with AI Prompt AAA)
+## 2. Current Verified State (2 Dec 2026 — Wednesday Coach Check, Live Site & Speak with AI Prompt BBB)
+
+- **Telemetry & SRS Progress (`data:rkarim88@gmail.com` as of `2026-12-02T15:29:18Z`, computed at `2026-12-02T18:03Z`):** `4,574` total telemetry events (`+14` today — Wed 2 Dec `06:38–06:50Z` and `11:41Z` Home check-ins keeping **`3/4` target active days** `M, T, W` in `⚡ Steady Core (10 units)` mode, `alias-adopt` + `tw-adopt`, `pack` 35/35); `1,309` tracked SRS cards (**`394` 🟢 green** across 2+ days & `R ≥ 85%` incl. `103` retired, **`806` 🟡 amber** after `24` more Box ≥ 2 cards cooled below `85%` R overnight → `592` cooled, **`92` 🔴 red**, **`17` ⚪ grey**; **`986` Box ≥ 2**). Zero new `#72+` pen notes (`71` total) or voice/Preply pastes in KV (`22` `img:` entries, latest `2026-11-14T07:13Z`).
+- **Capabilities & Curriculum (`Practice.summarizeCapabilities` & `Curriculum.levels`):**
+  - **Vocabulary & Qur'ān Top 151 Core:** `164/871` words held (`233` seen, `10` learning, `59` slips); `62/151` Core Qur'ān words held (**`43.4%`** Mushaf occurrences, `33,622` tokens; **`361` `i+1` ayahs unlocked — up `+5` today!**; `6/61` Salah ayahs held incl. `1:4` retired & `1:3` Box 4 🟢; `3/5` Qur'ān cards held); `5/17` Lesson Cards seen (`1` green `lc:verb-tenses` Box 3 🟢, `lc:quran-active-passive` Box 1 🟡, `3` slips, `12` unseen incl. `lc:quran-plural-story` queued at `#1`, `lc:verb-patterns`, `lc:arabic-persons`, `lc:negation`); `1/22` grammar rules solid (`nominal` 3/3 100%; `shakyPatterns`: `past vs present`, `sentences with no verb at all`); `43` sentences held (`2` proven active, `40` passive-only, `54` slips; Ch 4 `0/10` with `chap:4:0` queued next!); `0/60` Mosque cues rated yet (`قَالَ رَسُولُ اللَّه ﷺ` queued). Curriculum calibration: Qur'ān A1 at `67%`, Conversation A1 at `78%`.
+  - **#1 Bottleneck Gap:** **By-ear Qur'ān check at ZERO (`0/18` Al-Fātiḥah words caught by ear in `Curriculum.levels`, `0` ear checks in 7d holding Qur'ān A1 at `67%`) + Active Slips (`مِصْعَد` `maybe` Tue, `سَأَلَ` `no` Mon, `يَعْلَمُ` `no → maybe`):** Today's queued **Batch 1** (`lc:quran-plural-story` `آمَنُوا`, `حَفْلَة`, `chap:4:0` `مَاذَا تَفْعَلُ اليَوْمَ؟`, `أُرَتِّبُ`, `gt:tenses:2` `يَعْلَمُ`, `قَالَ رَسُولُ اللَّه ﷺ`, `qc:82` `أَرَادَ`, `1:7` `صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ...`, `تَقَبَّلَ الله`, `ما شاءَ الله`, `gt:nominal:0` `المِصْبَاحُ صَغِيرٌ`) plus 1–2 quick Cold Listen checks on `quran.html` break the `0/18` Qur'ān A1 zero cleanly.
+- **Speak with AI & Associated Docs Updated (Prompt BBB — Wednesday 2 Dec Mid-Week Steady Core, Qur'ān Plural Story & Cold-Ear Al-Fātiḥah Unlock):**
+  - Updated `chapters.html` (`buildChapterAiPrompt`), `class.html` (`buildClassAiPrompt`), `SPEAK_WITH_AI.md` (Option C → Prompt BBB, Prompt BBB current, Prompt AAA archived), `LEARNER_CONTEXT.md`, `MASTER_PLAN.md`, and `HANDOVER.md`.
+- **Sunday Preply Lesson Check:** **Sunday 29 Nov 07:00 UK** class (alongside Sun 22 Nov and Sun 15 Nov) remains unlogged (`classes.json` latest is `c-2026-10-11`); asking Reza first thing for any unlogged Sunday lesson notes/photos.
+
+### 2.0n. Earlier 1 Dec Snapshot (Tuesday Coach Check & Prompt AAA)
 
 - **Telemetry & SRS Progress (`data:rkarim88@gmail.com` as of `2026-12-01T06:50:54Z`, computed at `2026-12-01T18:04Z`):** `4,560` total telemetry events (**`3/4` target active days** in capability ledger — Wed, Mon 30 Nov Comeback Batch 1 + Batch 2 start, and **Tue 1 Dec morning engaged Batch 1 in `⚡ Steady Core (10 units)` mode**); `1,309` tracked SRS cards (**`418` 🟢 green** across 2+ days & `R ≥ 85%` incl. `103` retired — up `+6`!, **`782` 🟡 amber** incl. `568` Box ≥ 2 cards cooled below `85%` R, **`92` 🔴 red**, **`17` ⚪ grey**; **`986` Box ≥ 2** — up `+16`!). Zero new `#72+` pen notes (`71` total) or voice/Preply pastes in KV (`22` `img:` entries, latest `2026-11-14T07:13Z`).
 - **Today's Morning Activity (`Tue 1 Dec 06:44–06:50Z`) & Capabilities (`Practice.summarizeCapabilities` & `Curriculum.levels`):**

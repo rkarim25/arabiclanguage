@@ -8,8 +8,8 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>Teacher &amp; Master Plan — Arabic العربية</title>
-  <link rel="stylesheet" href="css/fonts.css?v=mx50d6n5">
-  <link rel="stylesheet" href="css/style.css?v=mx50d6n5">
+  <link rel="stylesheet" href="css/fonts.css?v=mx6ftxlr">
+  <link rel="stylesheet" href="css/style.css?v=mx6ftxlr">
   <style>
     .class-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: var(--radius); background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); font-size: 12.5px; font-weight: 500; margin-bottom: 8px; }
     .passage-box { background: transparent; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 14px 0; margin: 14px 0; }
@@ -567,19 +567,19 @@
   </details>
 </main>
 
-<script src="js/progress-model.js?v=mx50d6n5"></script>
-<script src="js/curriculum.js?v=mx50d6n5"></script>
-<script src="js/srs.js?v=mx50d6n5"></script>
-<script src="js/frames.js?v=mx50d6n5"></script>
-<script src="js/freetry.js?v=mx50d6n5"></script>
-<script src="js/practice.js?v=mx50d6n5"></script>
-<script src="js/lesson-cards.js?v=mx50d6n5"></script>
-<script src="js/match.js?v=mx50d6n5"></script>
-<script src="js/app.js?v=mx50d6n5"></script>
-<script src="js/tracker.js?v=mx50d6n5"></script>
-<script src="js/errors.js?v=mx50d6n5"></script>
-<script src="js/plan.js?v=mx50d6n5"></script>
-<script src="js/account.js?v=mx50d6n5"></script>
+<script src="js/progress-model.js?v=mx6ftxlr"></script>
+<script src="js/curriculum.js?v=mx6ftxlr"></script>
+<script src="js/srs.js?v=mx6ftxlr"></script>
+<script src="js/frames.js?v=mx6ftxlr"></script>
+<script src="js/freetry.js?v=mx6ftxlr"></script>
+<script src="js/practice.js?v=mx6ftxlr"></script>
+<script src="js/lesson-cards.js?v=mx6ftxlr"></script>
+<script src="js/match.js?v=mx6ftxlr"></script>
+<script src="js/app.js?v=mx6ftxlr"></script>
+<script src="js/tracker.js?v=mx6ftxlr"></script>
+<script src="js/errors.js?v=mx6ftxlr"></script>
+<script src="js/plan.js?v=mx6ftxlr"></script>
+<script src="js/account.js?v=mx6ftxlr"></script>
 <script>
 renderNav("classes");
 trackPage("classes");
@@ -2551,7 +2551,7 @@ function buildClassAiPrompt(cls) {
     }
     p += `   - 3 Past → Present Verb Engines: (1) Plain 3-letter root squeezes 1st letter silent (عَلِمَ → يَعْلَمُ / أَعْلَمُ, سَأَلَ → يَسْأَلُ, ذَهَبَ → أَذْهَبُ / يَذْهَبُ); (2) Doubled middle (عَلَّمَ → يُعَلِّمُ) or opening أَ- (أَرَادَ → يُرِيدُ / أُرِيدُ) flips to yu-/u- + -i-; (3) تَـ verbs keep تَـ (تَعَلَّمَ → أَتَعَلَّمُ / تَتَعَلَّمُ) and اِسْتَـ drops i- (اِسْتَيْقَظَ → أَسْتَيْقِظُ).\n`;
     p += `   - 8 Core Persons (incl. feminine أَنْتِ / -ki: هَلْ ذَهَبْتِ؟ / كَيْفَ كَانَ يَوْمُكِ؟) & 5 Arabic Negations: NEVER say "✗ لَا ذَهَبْتُ"! Drill لَمْ أَذْهَبْ and مَا ذَهَبْتُ (past) vs لَا أَذْهَبُ (present) vs لَنْ أَذْهَبَ (future) vs لَيْسَ عِنْدِي (nominal).\n`;
-    p += `   - By-Ear Qur'an & Mosque Check (ask without English first): إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ · صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ · حَاسِدٍ إِذَا حَسَدَ · قَالَ رَسُولُ اللَّه ﷺ · أَمَّا بَعْدُ · عِبَادَ اللَّهِ · رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً.\n`;
+    p += `   - By-Ear Qur'an & Mosque Check (ask without English first): إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ · صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ · إِلَّا الَّذِينَ آمَنُوا · حَاسِدٍ إِذَا حَسَدَ · قَالَ رَسُولُ اللَّه ﷺ · أَمَّا بَعْدُ · عِبَادَ اللَّهِ · رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً.\n`;
     p += `   - Nuances & Look-Alikes: price triplet (ثَمَن value / سِعْر price tag / أُجْرَة fare); look-alikes (أَعُودُ return vs أَعُوذُ seek refuge; جَوْزَة walnut vs زَوْجَة wife); مِصْعَد (lift) vs طَابِق (floor).\n`;
   } else {
     p += `Here is the reading dialogue we covered (Samer looking for a flat):\n`;
