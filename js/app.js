@@ -2463,7 +2463,7 @@ function reciteVerse(surahN, ayah, fallbackText, rate) {
    the lesson looked like unrelated nonsense. Stamping the data URLs makes the
    pairing impossible: a new build asks for a URL the old cache does not hold.
    The service worker still answers offline via its ignoreSearch fallback. */
-const DATA_V = "mx6ftxlr";
+const DATA_V = "mx82vmt7";
 if (typeof window !== "undefined" && window.fetch) {
   const _f = window.fetch.bind(window);
   window.fetch = (u, o) => (typeof u === "string" && /^data\/[^?]+\.json$/.test(u))
@@ -4652,7 +4652,7 @@ function generateLearnerDossierMarkdown(currentContext) {
   md += `  - *Housing & The Flat:* flat (شَقَّة), building (عِمَارَة), floor (طَابِق / دَوْر), lift/elevator (مِصْعَد), bedroom (غُرْفَة نَوْم), living room (غُرْفَة جُلُوس), kitchen (مَطْبَخ), bathroom (حَمَّام), bed (سَرِير), sofa (أَرِيكَة), oven (فُرْن), fridge (ثَلَّاجَة), curtain (سِتَارَة), cupboards (خَزَائِن), rug (سَجَّادَة), days of the week (السبت..الجمعة), maternal relatives (خال، خالة، خالان)\n`;
   md += `  - *Daily Routine & Chores (27 Sep):* work day (يَوْم العَمَل), day off (يَوْم العُطْلَة), wake early (أَسْتَيْقِظُ مُبَكِّرًا), wake late (مُتَأَخِّرًا), clothes (مَلَابِس), wash (أَغْسِلُ), return (أَعُودُ), breakfast (الفَطُور), newspaper (صَحِيفَة), help (أُسَاعِدُ), sweep (كَنَس), dishes (أَطْبَاق), tidy (أُرَتِّبُ), party (حَفْلَة), trip (رِحْلَة), sleep (أَنَامُ), now (الآن), but I (لَكِنَّنِي), because I (لِأَنَّنِي)\n`;
   md += `  - *Protection Concepts (Falaq & Nas, 27 Sep):* refuge (أَعُوذُ), daybreak (الْفَلَق), nightfall (غَاسِق), penetrating darkness (وَقَبَ), knots (عُقَد), envier (حَاسِد), King (مَلِك), whisperer (الْوَسْوَاس), whispers (يُوَسْوِسُ), slinker (الْخَنَّاس), chests (صُدُور)\n`;
-  md += `- **Core High-Frequency Verbs:** يَبْحَثُ عَنْ (looks for), يَسْكُنُ / أَسْكُنُ (lives), تَتَكَلَّمُ / أَتَكَلَّمُ (speaks), فَهِمَ / أَفْهَمُ (understands), نَسِيتُ (forgot), يَشْرَبُ / أَشْرَبُ (drinks), يَقْرَأُ / قَرَأْتُ (reads), ذَهَبَ / ذَهَبُوا / يَذْهَبُ / يَذْهَبُونَ / سَأَذْهَبُ (goes across all persons including هُمْ plural), أَسْتَيْقِظُ (I wake up), أَعُودُ (I return), أُسَاعِدُ (I help), أُرَتِّبُ (I arrange)\n`;
+  md += `- **Core High-Frequency Verbs:** يَبْحَثُ عَنْ (looks for), يَسْكُنُ / أَسْكُنُ (lives), تَتَكَلَّمُ / أَتَكَلَّمُ (speaks), فَهِمَ / أَفْهَمُ (understands), نَسِيتُ (forgot), أَرَادَ / يُرِيدُ / أُرِيدُ (wants), يَشْرَبُ / أَشْرَبُ (drinks), يَقْرَأُ / قَرَأْتُ (reads), ذَهَبَ / ذَهَبُوا / يَذْهَبُ / يَذْهَبُونَ / سَأَذْهَبُ (goes across all persons including هُمْ plural), أَسْتَيْقِظُ (I wake up), أَعُودُ (I return), أُسَاعِدُ (I help), أُرَتِّبُ (I arrange/tidy), كَنَس (sweeping)\n`;
   md += `- **Core High-Frequency Frames:** Greetings (*السَّلَامُ عَلَيْكُمْ*), Wants (*أُرِيدُ أَنْ*), Directions (*أَيْنَ*), Price & Shopping (*كَمِ السِّعْرُ*), Time & Routine (*مَتَى* / *فِي السَّاعَةِ*), Possession (*عِنْدِي*), Repair (*لَمْ أَفْهَمْ، تَكَلَّمْ بِبُطْءٍ*), Worship & Mosque (*أَيْنَ مَكَانُ الوُضُوءِ*)\n`;
   md += `- **Qur'an Surahs & Mosque Listening:** 13 Salah Surahs (Al-Fatiha 1, Ayat al-Kursi 2:255, Al-Qadr 97, Al-Asr 103, Al-Fil 105, Quraysh 106, Al-Ma'un 107, Al-Kawthar 108, Al-Kafirun 109, An-Nasr 110, Al-Masad 111, Al-Ikhlas 112, Al-Falaq 113, An-Nas 114) + 4-Layer Qur'an Decoding Engine + Pillar 5 (Friday Khutbahs, Common Du'as & What the Imam Says)\n\n`;
   md += `## 3. Strict Rules for AI Voice Sessions\n`;
