@@ -1,7 +1,7 @@
 # Handover & Living Architecture — `rkarim25/arabiclanguage`
 
 **Live URL:** https://rkarim25.github.io/arabiclanguage/  
-**Last Updated:** 2026-12-06  
+**Last Updated:** 2026-12-12  
 **Primary Learner:** Reza Karim (`rkarim88@gmail.com`) — senior investment manager with a **young family** and **demanding job** who struggles with consistency · **Secondary Learner:** Saba Khan (`sabatarif.15@gmail.com`, additive-only rule)
 
 ## 0. The Headmaster Charter (Read First)
@@ -77,7 +77,17 @@
 
 ---
 
-## 2. Current Verified State (6 Dec 2026 — Sunday Coach Check, Live Site & Speak with AI Prompt DDD)
+## 2. Current Verified State (12 Dec 2026 — Saturday Coach Check, Live Site & Speak with AI Prompt EEE)
+
+- **Telemetry & SRS Progress (`data:rkarim88@gmail.com` as of `2026-12-12T17:20:02.501Z`):** `4,635` total telemetry events (`+7` today at `17:17–17:20Z` — Reza opened Home `index.html`, triggering `practice-batch` in **`🌱 Gentle Comeback (6 units, 100% review)`** mode after **`9.4d`** since Thu 3 Dec's ratings + `10` `alias-adopt` + `14` `tw-adopt`); `1,313` tracked SRS cards (**`398` 🟢 green** across 2+ days & `R ≥ 85%` incl. `113` alias-adopted / `103` raw retired, **`810` 🟡 amber** incl. `595` cooled below `85%` R, **`88` 🔴 red**, **`17` ⚪ grey**; **`993` alias-adopted / `990` raw Box ≥ 2**). Zero new `#72+` pen notes (`71` total) or voice/Preply pastes in KV (`22` `img:` entries, latest `2026-11-14T07:13Z`); Saba (`sabatarif.15@gmail.com`) remains `404` (not started).
+- **Capabilities & Curriculum (`Practice.summarizeCapabilities` & `Curriculum.levels`):**
+  - **Vocabulary & Qur'ān Top 151 Core:** `165/871` words held (`235` seen, `10` learning, `60` slips); `62/151` Core Qur'ān words held (**`43.4%`** Mushaf occurrences, `33,622` tokens; `361` `i+1` ayahs unlocked; `6/61` Salah ayahs held; `8/18` Al-Fātiḥah ear words still valid inside 45d window while `earChecks7d` rolled to `0`); `6/17` Lesson Cards seen (`2` held Box ≥ 2, `1` currently 🟢 green: `lc:quran-glue-chains` Box 4 🟢 after `lc:verb-tenses` Box 3 cooled to 🟡; `lc:quran-plural-story` Box 1 🟡 = `4/5` Qur'ān cards held; `11` unseen); `1/22` grammar solid (`nominal` 3/3 100%, `gt:tenses:2` `يَعْلَمُ` Box 1 🟡; `shakyPatterns`: `past vs present`, `sentences with no verb at all`); `44` sentences held (`2` proven active, `38` passive-only, `56` slips; Ch 4 `chap:4:0` `مَاذَا تَفْعَلُ اليَوْمَ؟` queued in Comeback Batch 1, `chap:4:1` `سَأَذْهَبُ إِلَى الدَّرْسِ غَدًا` next); `1/60` Mosque cues held (`قَالَ رَسُولُ اللَّه ﷺ`). Curriculum calibration: **Qur'ān A1 at `82%` (`8/18` ear words)**, **Conversation A1 at `78%` (`9/26` greeting/asking solid)**.
+  - **#1 Bottleneck Gap:** **Passive-only sentences (`38/44` passive-only, `2` proven active, Conv A1 `78%`) + 7-day by-ear check rolloff (`0` ear checks in 7d) + `9.4d` gap:** Today's live **6-unit Gentle Comeback Batch 1** (`qc:116` `سَأَلَ` `🔴`, `ph-deen:7` `تَقَبَّلَ الله`, `gt:nominal:2` `أُمِّي مُعَلِّمَةٌ`, `ev-lesson-routine:1` `يَوْمُ العَمَلِ`, `chap:4:0` `مَاذَا تَفْعَلُ اليَوْمَ؟`, `s:q:fatiha:4` `1:5` `إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ`) warms everything back up in 5 minutes without overload!
+- **Speak with AI & Associated Docs Updated (Prompt EEE — Saturday 12 Dec Gentle Comeback Reset, Ch 4 Next Line, Routine Slips & Al-Fātiḥah `1:5–6` Ear Refresh):**
+  - Updated `chapters.html` (`buildChapterAiPrompt`), `class.html` (`buildClassAiPrompt`), `SPEAK_WITH_AI.md` (Option C → Prompt EEE, Prompt EEE current, Prompt DDD archived), `LEARNER_CONTEXT.md`, `MASTER_PLAN.md`, and `HANDOVER.md`.
+- **Sunday Preply Lesson Check:** **Sunday 6 Dec 07:00 UK** (plus Sun 29 Nov, Sun 22 Nov, Sun 15 Nov) remains unlogged (`classes.json` latest is `c-2026-10-11`, and no `homework` contract is set in KV); tomorrow is **Sunday 13 Dec 07:00 UK** — asking Reza first thing for any unlogged Sunday lesson notes/photos.
+
+### 2.0q. Earlier 6 Dec Snapshot (Sunday Coach Check & Prompt DDD)
 
 - **Telemetry & SRS Progress (`data:rkarim88@gmail.com` as of `2026-12-05T15:12:04Z`, computed at `2026-12-06T18:02Z`):** `4,628` total telemetry events (`+19` since 3 Dec — Fri 4 Dec `10:00Z` & `21:32Z` Home check-ins + Sat 5 Dec `15:12Z` `plan-gen` `rehearse` on top of **`4/4` target active days `M, T, W, T`** in `⚡ Steady Core` 10-unit mode; **`3.5d` / `83.2h`** since Thu morning's ratings, so 1 quick session tonight keeps `⚡ Steady Core` unbroken before Monday's 96h comeback shift!); `1,313` tracked SRS cards (**`400` alias-adopted / `390` raw 🟢 green** across 2+ days & `R ≥ 85%` incl. `113`/`103` retired, **`808`/`818` 🟡 amber** incl. `593`/`600` cooled below `85%` R, **`88` 🔴 red**, **`17` ⚪ grey**; **`993`/`990` Box ≥ 2**). Zero new `#72+` pen notes (`71` total) or voice/Preply pastes in KV (`22` `img:` entries, latest `2026-11-14T07:13Z`); Saba (`sabatarif.15@gmail.com`) remains `404` (not started).
 - **Capabilities & Curriculum (`Practice.summarizeCapabilities` & `Curriculum.levels`):**

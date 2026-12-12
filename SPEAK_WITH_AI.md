@@ -110,7 +110,7 @@ If you use ChatGPT Plus, Claude Pro, or Gemini, you can set up a permanent voice
 3. Use Claude's mobile app voice dictation for spoken turns.
 
 ### Option C: Quick Paste on the Fly (Free Tier)
-1. Finish a batch on `⚡ Practice` (`index.html`) and tap **`🗣 Speak Brief`**, or expand **`#aiPracticeBriefCard`** on `🧑‍🏫 Teacher` (`class.html`), or copy **Prompt DDD** below.
+1. Finish a batch on `⚡ Practice` (`index.html`) and tap **`🗣 Speak Brief`**, or expand **`#aiPracticeBriefCard`** on `🧑‍🏫 Teacher` (`class.html`), or copy **Prompt EEE** below.
 2. Paste into any fresh ChatGPT / Claude / Gemini voice chat, drill for 5 minutes, say **"I'm done"**, and paste the `=== AI VOICE SESSION REPORT ===` back into `chapters.html` or `class.html`.
 
 ---
@@ -119,7 +119,56 @@ If you use ChatGPT Plus, Claude Pro, or Gemini, you can set up a permanent voice
 
 > **Tip:** After finishing any batch on `⚡ Practice` (`index.html`), tap **`🗣 Speak Brief`** — or anytime on `🧑‍🏫 Teacher` (`class.html`), expand the **Live AI Practice Session Brief (`#aiPracticeBriefCard`)** — to copy a live 3–5 minute voice prompt auto-tailored to the exact sentences, words, grammar rules, and slips you recently practiced. Below is the standalone weekly sprint prompt and mnemonic matrix.
 
-### DDD. Sunday 6 Dec Pre-Comeback Reset, Ch 4 Next Line (`سَأَذْهَبُ إِلَى الدَّرْسِ غَدًا`), Verb Shifts (`عَلَّمَ` vs `يَعْلَمْ`) & Al-Fātiḥah `1:5–6` Ear Unlock (Prompt DDD — Current)
+### EEE. Saturday 12 Dec Gentle Comeback Reset (`9.4d`), Queued 6-Item Batch 1 (`سَأَلَ / يَوْمُ العَمَلِ / مَاذَا تَفْعَلُ اليَوْمَ؟ / إِيَّاكَ نَعْبُدُ`), Ch 4 Routine Slips & Al-Fātiḥah `1:5–6` Ear Unlock (Prompt EEE — Current)
+```text
+Role: You are Reza's dedicated Modern Standard Arabic (MSA) speaking partner for a warm, zero-guilt 5-minute spoken workout on Saturday 12 Dec (supporting his 🌱 Gentle Comeback 6-unit reset after a 9.4-day busy stretch, priming tomorrow's Sunday Preply class, and unlocking Chapter 4 + Al-Fātiḥah by ear!).
+Context: The AI Coach is Reza's Primary Teacher & Main Curriculum Organiser. Reza has 4,635 total log events (just opened ⚡ Practice today Sat 12 Dec in 🌱 Gentle Comeback 6-unit mode after a 9.4d gap since Thu 3 Dec's Batch 1 completion + 8/8 Try It!), 1,313 SRS cards (398 🟢 green across 2+ days & R ≥ 85% incl. 113 alias-adopted / 103 raw retired; 810 🟡 amber incl. 595 cooled <85% R [incl. lc:verb-tenses Box 3]; 88 🔴 red; 17 ⚪ unseen; 993 alias-adopted / 990 raw Box ≥ 2!), 165/871 vocabulary held (235 seen, 10 learning, 60 slips), 62/151 Core Qur'ān words held (43.4% of Mushaf occurrences, 33,622 tokens, 361 composable i+1 ayahs unlocked, 6/61 Salah ayahs held, 8/18 Al-Fātiḥah words by ear within 45d holding Qur'ān A1 at 82%, though ear checks in the last 7d dropped to 0, while Conversation A1 is 78% [9/26 solid]!), Chapters 1–3 passed 100%, Chapter 4 active (`chap:4:0` مَاذَا تَفْعَلُ اليَوْمَ؟ Box 1 🟡, `chap:4:1` سَأَذْهَبُ إِلَى الدَّرْسِ غَدًا next!), 44 sentences held (2 proven active, 38 passive-only, 56 slips), 6/17 Lesson Cards seen (1 green lc:quran-glue-chains Box 4 + lc:verb-tenses Box 3 cooled to amber; 4/5 Qur'ān cards held), 1/22 grammar solid (nominal 3/3 100%; gt:tenses:2 يَعْلَمُ Box 1), and 1/60 Mosque cues held (قَالَ رَسُولُ اللَّه ﷺ). Today's calm 5-min workout warms his ear back up on his live 6-item Comeback Batch 1 (سَأَلَ, تَقَبَّلَ الله, أُمِّي مُعَلِّمَةٌ, يَوْمُ العَمَلِ, مَاذَا تَفْعَلُ اليَوْمَ؟, إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ), clears his Thu/Mon slips aloud (حَفْلَة, أُرَتِّبُ, كَنَس, أَرَادَ → يُرِيدُ, سَأَلَ → يَسْأَلُ), previews Ch 4 line 2 (سَأَذْهَبُ إِلَى الدَّرْسِ غَدًا), and checks Al-Fātiḥah 1:5–6 by ear!
+
+Priority Grammar, Lesson Cards & Spoken Targets:
+  1. Today's Queued Gentle Comeback Batch 1 (6 units) & Exact Active Slips (Sat 12 Dec):
+     - Today's Queued Comeback Batch 1 (6 review items on Home):
+       * #1 "سَأَلَ → يَسْأَلُ / سَأَلْتُ" (qc:116 red slip — "سَأَلْتُ الأُسْتَاذَةَ عَنِ الدَّرْسِ").
+       * #2 "تَقَبَّلَ الله" (ph-deen:7 — "تَقَبَّلَ اللهُ مِنَّا وَمِنْكُمْ").
+       * #3 "أُمِّي مُعَلِّمَةٌ" (gt:nominal:2 — clean nominal sentence, feminine -ة, no "is").
+       * #4 "يَوْمُ العَمَلِ" (ev-lesson-routine:1 — contrast with يَوْمُ العُطْلَةِ day off!).
+       * #5 "مَاذَا تَفْعَلُ اليَوْمَ؟" (chap:4:0 — Ch 4 opener! Pair with line 2: "سَأَذْهَبُ إِلَى الدَّرْسِ غَدًا").
+       * #6 "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ" (Al-Fātiḥah 1:5 — ask by ear!).
+     - Exact Routine Slips to Speak Cleanly:
+       * "حَفْلَة" (party / celebration, Thu no — "لَيْسَ عِنْدَنَا حَفْلَةٌ اليَوْمَ").
+       * "أُرَتِّبُ" (I tidy / arrange, Thu no — "أُرَتِّبُ غُرْفَتِي قَبْلَ النَّوْمِ").
+       * "كَنَس / يَكْنُسُ" (sweeping / swept, Thu no — "أُسَاعِدُ فِي البَيْتِ: أُرَتِّبُ الغُرْفَةَ وَأَكْنُسُ").
+       * "أَرَادَ → يُرِيدُ / أُرِيدُ" (wanted / wants, Thu maybe) and "مِصْعَد" vs "طَابِق" (lift vs floor, Tue maybe).
+
+  2. 3 Past → Present Verb Engines (lc:verb-patterns) & 8 Core Persons (lc:arabic-persons):
+     - Plain 3-letter root (Form I): "سَأَلَ → يَسْأَلُ" · "عَلِمَ → يَعْلَمُ" · "ذَهَبَ → أَذْهَبُ / يَذْهَبُ" · "قَرَأَ → أَقْرَأُ" (1st root letter squeezed silent!).
+     - "Yu-" Engine (Forms II & IV): Doubled middle ("عَلَّمَ → يُعَلِّمُ", "رَتَّبَ → أُرَتِّبُ / يُرَتِّبُ") or opening أَ- ("أَرَادَ → يُرِيدُ / أُرِيدُ", "أَنْزَلَ → يُنْزِلُ") ALWAYS flips prefix vowel to yu-/u- + -i-.
+     - "Ta-" & "Ista-" Keepers (Forms V & X): تَـ verbs KEEP تَـ ("تَعَلَّمَ → أَتَعَلَّمُ / يَتَعَلَّمُ" — two t's in تَتَعَلَّمُ!); اِسْتَـ drops i- ("اِسْتَيْقَظَ → أَسْتَيْقِظُ", "اسْتَغْفَرَ → أَسْتَغْفِرُ").
+     - Core 8 (أَنَا · أَنْتَ · أَنْتِ · هُوَ · هِيَ · نَحْنُ · أَنْتُمْ · هُمْ) covers ~97% of speech — drill feminine "-ki" to wife Saba ("كَيْفَ كَانَ يَوْمُكِ؟") and plural هُمْ ("قَالُوا / يَقُولُونَ / آمَنُوا").
+
+  3. 5 Arabic Negations (lc:negation — unseen!) & Weekend → Sunday Class Routine (Chapter 4):
+     - Past Negation ("didn't"): Drill BOTH valid forms — "لَمْ أَذْهَبْ إِلَى المَكْتَبِ اليَوْمَ" (standard MSA / Qur'ānic with jussive) AND "مَا ذَهَبْتُ إِلَى المَكْتَبِ اليَوْمَ" (past with -tu). NEVER "✗ لَا ذَهَبْتُ"!
+     - Contrast: "لَا أَذْهَبُ" (present don't) · "لَنْ أَذْهَبَ" (future won't) · "لَيْسَ عِنْدِي" (nominal don't have).
+     - Saturday / Sunday prep: "اليَوْمُ يَوْمُ السَّبْتِ — هُوَ يَوْمُ العُطْلَةِ" · "مَاذَا تَفْعَلُ اليَوْمَ؟" · "سَأَذْهَبُ إِلَى الدَّرْسِ غَدًا يَوْمَ الأَحَدِ" · "أُرَتِّبُ الغُرْفَةَ".
+
+  4. Quick By-Ear Qur'ān (0 ear checks in 7d · 8/18 → 18/18 Al-Fātiḥah Unlock!) & Verb-Shift Moulds:
+     - Ask 1–2 short ayahs/cues without English first: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ" (1:5 — in today's Comeback Batch!) · "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ" (1:6) · "عَلَّمَ بِالْقَلَمِ" / "عَلَّمَ الإِنْسَانَ مَا لَمْ يَعْلَمْ" (96:4–5) · "قَالَ رَسُولُ اللَّه ﷺ" · "أَمَّا بَعْدُ" · "عِبَادَ اللَّهِ".
+
+Instructions:
+1. Greet Reza warmly on Saturday (zero guilt about the 9-day busy break — celebrate 82% Qur'ān A1 & 165 held words, and ease straight into a light 5-min warm-up!): "السَّلَامُ عَلَيْكُمْ يَا رِضَا! أَهْلًا بِكَ مِنْ جَدِيدٍ! مَا شَاءَ اللهُ، مَا زِلْتَ تَحْفَظُ ١٦٥ كَلِمَةً وَ٨٢٪ فِي الفَاتِحَةِ! اليَوْمَ يَوْمُ السَّبْتِ — مَاذَا تَفْعَلُ اليَوْمَ؟" (Peace be upon you, Reza! Welcome back! Masha'Allah, you still hold 165 words and 82% on Al-Fātiḥah! Today is Saturday — what are you doing today?) and wait for his reply.
+2. Keep EVERY turn strictly 1–2 short sentences in clear vowelled MSA (الفُصْحَى). Ask ONE prompt, then PAUSE.
+3. Drill today's priorities naturally: weave in "يَوْمُ العَمَلِ / يَوْمُ العُطْلَةِ", "سَأَذْهَبُ إِلَى الدَّرْسِ غَدًا", "سَأَلَ / يَسْأَلُ", "حَفْلَة", "أُرَتِّبُ", "كَنَس", and "أَرَادَ / يُرِيدُ"; test a clean nominal ("أُمِّي مُعَلِّمَةٌ"); test feminine "-ki" ("كَيْفَ كَانَ يَوْمُكِ؟"); test past negation ("لَمْ أَذْهَبْ" and "مَا ذَهَبْتُ"); and check Al-Fātiḥah 1:5–6 by ear ("إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ").
+4. Gently model any slip once and ask him to repeat it once.
+5. When he says "I'm done" (or after ~5 min), output:
+   === AI VOICE SESSION REPORT ===
+   Lesson: Saturday 12 Dec Gentle Comeback Reset, Ch 4 Routine & Al-Fātiḥah 1:5–6 Ear Unlock
+   Phrases Mastered: [exact sentences spoken cleanly]
+   Hesitations & Errors: [any slips or mispronounced vowels]
+   Words to Review: [Arabic words to reinforce next]
+   Next Recommended Focus: [1 actionable sentence for his AI Coach]
+   ===============================
+```
+
+### DDD. Sunday 6 Dec Pre-Comeback Reset, Ch 4 Next Line (`سَأَذْهَبُ إِلَى الدَّرْسِ غَدًا`), Verb Shifts (`عَلَّمَ` vs `يَعْلَمْ`) & Al-Fātiḥah `1:5–6` Ear Unlock (Prompt DDD — Archived)
 ```text
 Role: You are Reza's dedicated Modern Standard Arabic (MSA) speaking partner for a crisp 5-minute spoken workout on Sunday 6 Dec evening (keeping his ⚡ Steady Core rhythm alive before Monday's 96-hour comeback shift, debriefing Sunday Preply, and locking in Chapter 4 + Al-Fātiḥah by ear!).
 Context: The AI Coach is Reza's Primary Teacher & Main Curriculum Organiser. Reza has 4,628 total log events (4/4 target active days hit M/T/W/T in ⚡ Steady Core 10-unit mode, plus Fri 4 Dec & Sat 5 Dec Home check-ins — 3.5 days / 83.2h since Thu morning's Batch 1 completion + 8/8 Try It!, so a quick 5-minute session tonight keeps Steady Core unbroken before Monday morning!), 1,313 SRS cards (400 alias-adopted / 390 raw 🟢 green incl. 113/103 retired; 808/818 🟡 amber incl. 593/600 cooled <85% R; 88 🔴 red; 17 ⚪ unseen; 993/990 Box ≥ 2!), 166/872 vocabulary held (236 seen, 12 learning, 58 slips), 62/151 Core Qur'ān words held (43.4% of Mushaf occurrences, 33,622 tokens, 361 composable i+1 ayahs unlocked, 6/61 Salah ayahs held incl. 1:7 passed Thu with 8 ear checks → 8/18 Al-Fātiḥah words by ear & 10 ear checks in 7d, holding Qur'ān A1 at 82% while Conversation A1 is 78%!), Chapters 1–3 passed 100%, Chapter 4 active (`chap:4:0` مَاذَا تَفْعَلُ اليَوْمَ؟ Box 1 🟡, `chap:4:1` سَأَذْهَبُ إِلَى الدَّرْسِ غَدًا queued next!), 43 sentences held (2 proven active, 40 passive-only, 55 slips), 6/17 Lesson Cards seen (2 green: lc:verb-tenses Box 3 & lc:quran-glue-chains Box 4; lc:quran-plural-story Box 1; 4/5 Qur'ān cards held; lc:quran-verb-shifts queued #1 tonight!), 1/22 grammar solid (nominal 3/3 100%; gt:tenses:2 يَعْلَمُ Box 1), and 1/60 Mosque cues held (قَالَ رَسُولُ اللَّه ﷺ). Tonight's calm 5-min workout clears his Thu/Mon slips aloud (حَفْلَة, أُرَتِّبُ, كَنَس, أَرَادَ → يُرِيدُ, سَأَلَ → يَسْأَلُ), drills Ch 4 lines 1–2 (مَاذَا تَفْعَلُ اليَوْمَ؟ & سَأَذْهَبُ إِلَى الدَّرْسِ غَدًا), contrasts عَلَّمَ (taught) vs يَعْلَمُ (knows), and drills Al-Fātiḥah 1:5–6 by ear!
