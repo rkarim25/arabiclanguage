@@ -1203,6 +1203,9 @@ const bank = D("sentence-bank.json");
     yes(!!(chapPromptM && classPromptM && dossierM) &&
       !staleOrKeyRe.test(chapPromptM[0]) && !staleOrKeyRe.test(classPromptM[0]) && !staleOrKeyRe.test(dossierM[0]),
       "buildChapterAiPrompt, buildClassAiPrompt & generateLearnerDossierMarkdown contain zero stale dates, Prompt YY, or raw SRS keys");
+    const aiBriefFnM = classSrcNow.match(/function renderAiPracticeBrief\(ctx\)[\s\S]*?\n\}/);
+    yes(!!aiBriefFnM && (aiBriefFnM[0].match(/=== AI VOICE SESSION REPORT ===/g) || []).length === 1 && /indexOf\(reportHeader\)/.test(aiBriefFnM[0]),
+      "class.html renderAiPracticeBrief deduplicates Practice.buildSpeakingBrief's report block cleanly");
 
     // 3. everyday.json & EVERYDAY_LIST
     const evData = D("everyday.json");

@@ -2463,7 +2463,7 @@ function reciteVerse(surahN, ayah, fallbackText, rate) {
    the lesson looked like unrelated nonsense. Stamping the data URLs makes the
    pairing impossible: a new build asks for a URL the old cache does not hold.
    The service worker still answers offline via its ignoreSearch fallback. */
-const DATA_V = "mxkow4br";
+const DATA_V = "mxkq70l9";
 if (typeof window !== "undefined" && window.fetch) {
   const _f = window.fetch.bind(window);
   window.fetch = (u, o) => (typeof u === "string" && /^data\/[^?]+\.json$/.test(u))
@@ -4618,11 +4618,19 @@ function enhanceInlineArabic(html) {
 
 /* ---------- AI Tutors & Learner Dossier Export ---------- */
 function generateLearnerDossierMarkdown(currentContext) {
-  const wordsState = store.get("ats-srs", store.get("ats-words", {}));
+  const rawState = store.get("ats-srs", store.get("ats-words", {}));
+  const wordsState = Object.assign({}, rawState);
+  if (typeof window !== "undefined" && window.SRS && typeof window.SRS.adoptAliases === "function") {
+    try { window.SRS.adoptAliases(wordsState); } catch (e) {}
+  }
   const log = store.get("ats-log", []);
 
   let totalTracked = 0, solidCount = 0, learningCount = 0, weakCount = 0, retiredCount = 0;
-  Object.values(wordsState).forEach(item => {
+  let greenDots = 0, amberDots = 0, redDots = 0;
+  const now = Date.now();
+  const hasMastery = typeof window !== "undefined" && window.SRS && typeof window.SRS.masteryState === "function";
+  Object.keys(wordsState).forEach(k => {
+    const item = wordsState[k];
     if (!item) return;
     totalTracked++;
     const b = (item.box !== undefined) ? item.box : 0;
@@ -4630,6 +4638,12 @@ function generateLearnerDossierMarkdown(currentContext) {
     else if (b >= 3 || item.b === "know" || item.b === "strong") solidCount++;
     else if (b >= 1 || item.b === "learning" || item.b === "medium") learningCount++;
     else weakCount++;
+    if (hasMastery) {
+      const lvl = window.SRS.masteryState(k, { srs: wordsState, now }).level;
+      if (lvl === "green") greenDots++;
+      else if (lvl === "amber") amberDots++;
+      else if (lvl === "red") redDots++;
+    }
   });
 
   const masteredChapTests = log.filter(x => x.e === "chap-test" && x.pass).length;
@@ -4643,7 +4657,7 @@ function generateLearnerDossierMarkdown(currentContext) {
   md += `- **Learner:** ${me.full || me.name}${me.email ? ` (${me.email})` : ""} — ${me.email === "rkarim88@gmail.com" ? "Senior investment manager with a young family & demanding job (high-yield 5–10 min windows; warm, zero-guilt consistency support)" : "beginner, learning alongside family"}\n`;
   md += `- **Ranked Goals:** (1) Understand Qur'an by ear (Qari: Mishary Rashid Alafasy), (2) Spoken MSA conversation\n`;
   md += `- **Educational Governance (Headmaster Model):** AI Coach on site = Headmaster, Primary Teacher, Motivator & Mentor controlling 100% of curriculum via Practice & Commute sessions; Sunday Preply tutor & AI Voice sessions serve as supplementary spoken practice under the Headmaster's syllabus\n`;
-  md += `- **Vocabulary Status:** ${solidCount} solid words (Box ≥3 / Know), ${learningCount} active learning, ${weakCount} need review (${totalTracked} total tracked)\n`;
+  md += `- **SRS Status (${totalTracked} tracked cards):** ${solidCount} solid (Box ≥3 / Know), ${retiredCount} retired effortless, ${learningCount} active learning, ${weakCount} need review${hasMastery ? ` · Live Earned Mastery Dots: ${greenDots} 🟢 green, ${amberDots} 🟡 amber, ${redDots} 🔴 red` : ""}\n`;
   md += `- **Milestones Cleared:** ${masteredChapTests} chapters mastered, ${masteredClasses} teacher lessons mastered\n\n`;
 
   md += `## 2. Active Curriculum Domains & Known Vocabulary\n`;
