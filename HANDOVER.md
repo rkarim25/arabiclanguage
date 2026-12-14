@@ -1,7 +1,7 @@
 # Handover & Living Architecture — `rkarim25/arabiclanguage`
 
 **Live URL:** https://rkarim25.github.io/arabiclanguage/  
-**Last Updated:** 2026-12-13  
+**Last Updated:** 2026-12-14  
 **Primary Learner:** Reza Karim (`rkarim88@gmail.com`) — senior investment manager with a **young family** and **demanding job** who struggles with consistency · **Secondary Learner:** Saba Khan (`sabatarif.15@gmail.com`, additive-only rule)
 
 ## 0. The Headmaster Charter (Read First)
@@ -77,7 +77,18 @@
 
 ---
 
-## 2. Current Verified State (13 Dec 2026 — Sunday Coach Check, Live Site & Speak with AI Prompt FFF)
+## 2. Current Verified State (14 Dec 2026 — Monday Coach Check, Preply Paused / Solo AI Teacher, Live Site & Speak with AI Prompt GGG)
+
+- **Pen Note #72 Processed (`2026-12-14T06:39:40.846Z`):** *"I have paused preply for now. you are the only teacher."* — Acknowledged in KV `coach:rkarim88@gmail.com` and reflected across `class.html`, `chapters.html`, `js/app.js` (`generateLearnerDossierMarkdown`), `SPEAK_WITH_AI.md`, `LEARNER_CONTEXT.md`, `MASTER_PLAN.md`, and `HANDOVER.md`. Stopped Sunday Preply nagging; archived past classes remain intact while AI Coach + AI Voice Sparring own 100% of instruction. Zero new `img:` uploads (`22` total, latest `2026-11-14T07:13Z`); Saba (`sabatarif.15@gmail.com`) remains `404` (not started).
+- **Telemetry & SRS Progress (`data:rkarim88@gmail.com` as of `2026-12-14T06:49:59.972Z`):** `4,709` total telemetry events (`+74` this morning `06:35–06:49Z` — Reza completed **Batch 1 Comeback 6-unit `plan-done` + Batch 2 Review+ 10-unit + `8/8` `tryit-free-done`** and started **Batch 3 Deep Review 10-unit**! `2/4` target active days in 7d, `activeMode: "steady"` `⚡ Steady Core`); `1,313` tracked SRS cards (**`414` alias-adopted / `404` raw 🟢 green** across 2+ days & `R ≥ 85%` incl. `113`/`103` retired, **`795`/`805` 🟡 amber** incl. `586`/`593` Box ≥ 2 cards cooled below `85%` R, **`87` 🔴 red**, **`17` ⚪ grey**; **`1,000` alias-adopted / `997` raw Box ≥ 2**).
+- **Capabilities & Curriculum (`Practice.summarizeCapabilities` & `Curriculum.levels`):**
+  - **Morning Wins (Mon 14 Dec):** **Al-Fātiḥah by ear jumped `8/18 → 15/18` (`95.4%` Qur'ān A1!)** after nailing `1:5` (`إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ` + 4 words) and `1:6` (`ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ` + 3 words) with `10` ear checks in 7d; **`lc:quran-active-passive` promoted to Box 4 🟢** (2nd green Lesson Card alongside `lc:quran-glue-chains` Box 4 🟢); **`tenses` 3/3 + `nominal` 3/3** (`2/22` grammar solid); cleared `حَفْلَة` (Box 1 🟡), `مِصْبَاح` (Box 4 🟢), `قَالَ رَسُولُ اللَّه ﷺ` (Box 4 🟢), `أَذَانُ الفَجْر` (Box 5 🟢), `ما هٰذا؟` (Box 5 🟢).
+  - **Vocabulary & Qur'ān Top 151 Core:** `196/954` words held (`280` seen, `12` learning, `72` slips); `62/151` Core Qur'ān words held (**`43.4%`** Mushaf occurrences, `33,622` tokens; `356` `i+1` ayahs unlocked; `8/61` Salah ayahs held; **`15/18` Al-Fātiḥah ear words (`1:2` `ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ` + `1:1`/`1:3`/`1:4` hold the final 3 tokens for 100% Qur'ān A1!)**); `6/17` Lesson Cards seen (`3` held Box ≥ 2, `2` 🟢; `4/5` Qur'ān cards seen); `2/22` grammar solid; `51` sentences held (`3` proven active, `45` passive-only, `61` slips; Ch 4 `chap:4:0` `مَاذَا تَفْعَلُ اليَوْمَ؟` Box 1 🟡, `chap:4:1` `سَأَذْهَبُ إِلَى الدَّرْسِ غَدًا` next); `1/60` Mosque cues held. Curriculum calibration: **Qur'ān A1 at `95.4%` (`15/18` ear words)**, **Conversation A1 at `78%` (`9/26` greeting/asking solid)**.
+  - **#1 Bottleneck Gap:** **Passive-only sentences (`45/51` passive-only, `3` proven active, Conv A1 `78%`) + Monday's uncleared slips (`أُرَتِّبُ` repeat `no` 🔴, `يَوْمَ الثُّلَاثَاءِ` `no` 🔴, `هٰذا صَحِيح` `no` 🔴, `سَأَلَ` `maybe` 🔴, `عُقَد` `maybe` 🔴) + 3 words left to unlock Qur'ān A1:** Finishing Batch 3 + 1 quick Cold Listen on Al-Fātiḥah `1:2` (`ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ`) + speaking today's 4 slips via **Prompt GGG** locks in Qur'ān A1 100% and converts passive words into active speech!
+- **Speak with AI & Associated Docs Updated (Prompt GGG — Monday 14 Dec Solo-Teacher Pivot, Al-Fātiḥah `1:2` Unlock & Routine Slips):**
+  - Updated `SPEAK_WITH_AI.md` (Option C → Prompt GGG, Prompt GGG current, Prompt FFF archived), `chapters.html` (`buildChapterAiPrompt`), `class.html` (Preply-paused framing + `buildClassAiPrompt`), `js/app.js` (`generateLearnerDossierMarkdown`), `LEARNER_CONTEXT.md`, `MASTER_PLAN.md`, and `HANDOVER.md`.
+
+### 2.0s. Earlier 13 Dec Snapshot (Sunday Coach Check & Prompt FFF)
 
 - **Telemetry & SRS Progress (`data:rkarim88@gmail.com` as of `2026-12-12T17:20:02.501Z`, computed at `2026-12-13T18:04Z`):** `4,635` total telemetry events (**`10.5d`** since Thu 3 Dec's ratings; Sat 12 Dec opened Home `index.html`, triggering `practice-batch` in **`🌱 Gentle Comeback (6 units, 100% review)`** mode + `10` `alias-adopt` + `14` `tw-adopt`); `1,313` tracked SRS cards (**`397` 🟢 green** across 2+ days & `R ≥ 85%` incl. `113` alias-adopted / `103` raw retired, **`811` 🟡 amber** incl. `596` Box ≥ 2 cards cooled below `85%` R, **`88` 🔴 red**, **`17` ⚪ grey**; **`993` alias-adopted / `990` raw Box ≥ 2**). Zero new `#72+` pen notes (`71` total) or voice/Preply pastes in KV (`22` `img:` entries, latest `2026-11-14T07:13Z`); Saba (`sabatarif.15@gmail.com`) remains `404` (not started).
 - **Capabilities & Curriculum (`Practice.summarizeCapabilities` & `Curriculum.levels`):**
