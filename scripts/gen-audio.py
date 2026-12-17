@@ -64,6 +64,9 @@ for entry in lex.values():
 def loadd(f): return json.load(open(os.path.join(DATA, f), encoding="utf-8"))
 for g in loadd("everyday.json")["groups"]:
     for m in g["members"]: add("en", m.get("en"))
+if os.path.exists(os.path.join(DATA, "synonyms.json")):
+    for grp in loadd("synonyms.json").get("groups", []):
+        for it in grp.get("items", []): add("ar", it.get("ar"))
 for f in loadd("families.json")["families"]:
     for m in f["members"]: add("en", m.get("en"))
 for w in loadd("quran-core.json")["words"]: add("en", w.get("en"))

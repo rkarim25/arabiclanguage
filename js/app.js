@@ -2463,7 +2463,7 @@ function reciteVerse(surahN, ayah, fallbackText, rate) {
    the lesson looked like unrelated nonsense. Stamping the data URLs makes the
    pairing impossible: a new build asks for a URL the old cache does not hold.
    The service worker still answers offline via its ignoreSearch fallback. */
-const DATA_V = "mxr72egi";
+const DATA_V = "mxr7hb9y";
 if (typeof window !== "undefined" && window.fetch) {
   const _f = window.fetch.bind(window);
   window.fetch = (u, o) => (typeof u === "string" && /^data\/[^?]+\.json$/.test(u))
@@ -3240,6 +3240,74 @@ function whoami() {
    fallback covers phrases. */
 let MNEM = {};
 fetch("data/mnemonics.json").then(r => r.json()).then(d => { MNEM = d; }).catch(() => {});
+/* ---------- common synonyms (≈ Also: ...) ----------
+   Bidirectional high-frequency MSA & Qur'ānic synonyms in data/synonyms.json.
+   Displayed on word cards across index.html, words.html, sets.html, chapters.html,
+   class.html, quran.html, and word-tap popovers. */
+let SYN_IDX = new Map();
+let _synPromise = null;
+function _synKeysFor(ar) {
+  const keys = [];
+  const exact = String(ar || "").trim();
+  if (!exact) return keys;
+  keys.push(exact);
+  const bareFull = stripTashkeel(exact).replace(/[^؀-ۿ\s]/g, "").replace(/\s+/g, " ").trim();
+  if (bareFull && bareFull !== exact) keys.push(bareFull);
+  const bare = bareFull === "الله" ? bareFull : bareFull.replace(/^ال/, "").trim();
+  if (bare && bare !== bareFull) keys.push(bare);
+  const normFull = normalizeAr(exact);
+  if (normFull && !keys.includes(normFull)) keys.push(normFull);
+  const norm = normFull === "الله" ? normFull : normFull.replace(/^ال/, "").trim();
+  if (norm && !keys.includes(norm)) keys.push(norm);
+  return keys;
+}
+function _indexSynonyms(data) {
+  SYN_IDX = new Map();
+  ((data && data.groups) || []).forEach(g => {
+    const items = (g && Array.isArray(g.items)) ? g.items.filter(x => x && x.ar) : [];
+    if (items.length < 2) return;
+    items.forEach(it => {
+      _synKeysFor(it.ar).forEach(k => {
+        if (!SYN_IDX.has(k)) SYN_IDX.set(k, items);
+      });
+    });
+  });
+}
+function loadSynonyms() {
+  if (_synPromise) return _synPromise;
+  _synPromise = fetch("data/synonyms.json")
+    .then(r => r.json())
+    .then(d => { _indexSynonyms(d); return SYN_IDX; })
+    .catch(() => SYN_IDX);
+  return _synPromise;
+}
+loadSynonyms();
+function synonymsFor(ar) {
+  if (!ar || !SYN_IDX.size) return [];
+  const keys = _synKeysFor(ar);
+  let group = null;
+  for (const k of keys) {
+    if (SYN_IDX.has(k)) { group = SYN_IDX.get(k); break; }
+  }
+  if (!group) return [];
+  const selfSet = new Set(keys);
+  return group.filter(it => !_synKeysFor(it.ar).some(k => selfSet.has(k)));
+}
+function synonymHtml(ar, opts) {
+  const list = synonymsFor(ar);
+  if (!list.length) return "";
+  opts = opts || {};
+  const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const cls = "s-word-syn" + (opts.compact ? " compact" : "");
+  const label = opts.label || "≈ Also:";
+  const itemsHtml = list.map(it => {
+    const enc = encodeURIComponent(it.ar);
+    const trHtml = it.tr ? `<span class="syn-tr">${esc(it.tr)}</span>` : "";
+    const tagHtml = it.tag ? `<span class="syn-tag">(${esc(it.tag)})</span>` : "";
+    return `<span class="syn-item" onclick="event.stopPropagation(); if(typeof speak==='function') speak(decodeURIComponent('${enc}'), 0.85)" title="Tap to hear synonym"><span class="arabic syn-ar" dir="rtl">${esc(it.ar)}</span>${trHtml}${tagHtml}</span>`;
+  }).join(`<span style="color:var(--border-strong)">·</span>`);
+  return `<div class="${cls}" onclick="event.stopPropagation()"><span class="syn-lbl">${esc(label)}</span>${itemsHtml}</div>`;
+}
 /* one word, one card: the alias map, and the strongest card adopted across each group */
 fetch("data/aliases.json").then(r => r.json()).then(d => {
   if (!(typeof SRS === "object" && SRS && SRS.setAliases)) return;
@@ -4180,6 +4248,7 @@ function showWordPop(word, x, y, o) {
       ? `<div style="color:var(--muted,#888);font-size:12.5px;margin-top:4px">meaning hidden — you're mid-test 🤫</div>`
       : hit ? `<div style="font-weight:600;margin-top:4px">${hit[2]}</div>`
             : `<div style="color:var(--muted,#888);font-size:12.5px;margin-top:4px">Tap ＋ Learn to add this word to your review deck</div>`}
+    ${!o.hideMeaning && o.syns && o.syns.length ? `<div style="border-top:1px dashed var(--border,#ddd);margin-top:8px;padding-top:7px;text-align:left">${synonymHtml(disp, { compact: true })}</div>` : ""}
     ${!o.hideMeaning && o.mnem ? `<div style="border-top:1px dashed var(--border,#ddd);margin-top:8px;padding-top:7px;font-size:12.5px;color:var(--muted,#888);text-align:left">💡 ${o.mnem}</div>` : ""}
     ${!o.hideMeaning && o.fam ? `<div style="border-top:1px dashed var(--border,#ddd);margin-top:8px;padding-top:7px;font-size:12.5px;color:var(--muted,#888)">
       🌿 root <b dir="rtl" class="arabic" style="font-size:14px">${o.fam.root.split("(")[0].trim()}</b> —
@@ -4267,16 +4336,17 @@ function initWordTap() {
     if (e.target.closest("input,textarea,select,button,a,label,[contenteditable],nav,#notePen,#noteOverlay")) { closeWordPop(); return; }
     const word = wordAtPoint(e.clientX, e.clientY);
     if (!word) { closeWordPop(); return; }
-    await Promise.all([loadLexicon(), loadFamIdx(), loadConj()]);
+    await Promise.all([loadLexicon(), loadFamIdx(), loadConj(), loadSynonyms()]);
     const hit = lexLookup(word);
     if (window._activeHlPen) setWordHighlight(word, window._activeHlPen, hit && hit[0]);
     const fam = famLookup(word);
     const conj = conjLookup(word);
     const mnem = mnemFor(word);
+    const syns = synonymsFor((hit && hit[0]) || word);
     const row = e.target.closest("tr");
     const tested = e.target.closest("[data-nopeek]") || (row && row.querySelector("input:not([disabled])"));
     const qEl = e.target.closest("[data-qkey]");
-    showWordPop(word, e.clientX, e.clientY, { hit, fam, conj, mnem, hideMeaning: !!tested, qkey: qEl && qEl.dataset.qkey });
+    showWordPop(word, e.clientX, e.clientY, { hit, fam, conj, mnem, syns, hideMeaning: !!tested, qkey: qEl && qEl.dataset.qkey });
     logEvent({ e: "wtap", ar: normalizeAr(word), hit: !!hit, ...(conj ? { conj: conj.v.id } : {}), ...(tested ? { hidden: true } : {}) });
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeWordPop(); });

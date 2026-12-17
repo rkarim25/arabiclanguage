@@ -1,0 +1,513 @@
+{
+  "note": "Common MSA & Qur'ānic synonyms shown on word cards across the site (index.html, words.html, sets.html, chapters.html, class.html, quran.html, and word-tap popovers). Keep groups bidirectional and only include genuinely common, high-frequency synonyms.",
+  "groups": [
+    {
+      "items": [
+        { "ar": "صَحِيفَة", "tr": "ṣaḥīfah" },
+        { "ar": "جَرِيدَة", "tr": "jarīdah", "tag": "everyday" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "بَيْت", "tr": "bayt" },
+        { "ar": "مَنْزِل", "tr": "manzil", "tag": "home / residence" },
+        { "ar": "دَار", "tr": "dār", "tag": "abode, fem." }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "أُسْرَة", "tr": "usrah" },
+        { "ar": "عَائِلَة", "tr": "ʿāʾilah", "tag": "everyday" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "والِد", "tr": "wālid" },
+        { "ar": "أَب", "tr": "ab", "tag": "everyday" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "والِدَة", "tr": "wālidah" },
+        { "ar": "أُمّ", "tr": "umm", "tag": "everyday" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "اِبْنَة", "tr": "ibnah" },
+        { "ar": "بِنْت", "tr": "bint", "tag": "everyday" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "أَوْلاد", "tr": "awlād" },
+        { "ar": "أَطْفَال", "tr": "aṭfāl", "tag": "young children" },
+        { "ar": "أَبْنَاء", "tr": "abnāʾ", "tag": "sons / children" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "غُرْفَة", "tr": "ghurfah" },
+        { "ar": "حُجْرَة", "tr": "ḥujrah", "tag": "chamber / room" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "شُبَّاك", "tr": "shubbāk" },
+        { "ar": "نَافِذَة", "tr": "nāfidhah", "tag": "formal MSA" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "مَائِدَة", "tr": "māʾidah", "tag": "dining table" },
+        { "ar": "طَاوِلَة", "tr": "ṭāwilah", "tag": "everyday table" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "طَابِق", "tr": "ṭābiq" },
+        { "ar": "دَوْر", "tr": "dawr", "tag": "everyday" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "سُلَّم", "tr": "sullam" },
+        { "ar": "دَرَج", "tr": "daraj", "tag": "steps / stairs" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "حَمّام", "tr": "ḥammām" },
+        { "ar": "دَوْرَةُ المِيَاه", "tr": "dawrat al-miyāh", "tag": "restroom / signs" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "مَلَابِس", "tr": "malābis" },
+        { "ar": "ثِيَاب", "tr": "thiyāb", "tag": "garments" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "أَطْبَاق", "tr": "aṭbāq" },
+        { "ar": "صُحُون", "tr": "ṣuḥūn", "tag": "plates / dishes" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "كَأْس", "tr": "kaʾs" },
+        { "ar": "كُوب", "tr": "kūb", "tag": "everyday glass / cup" },
+        { "ar": "فِنْجَان", "tr": "finjān", "tag": "small coffee / tea cup" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "مَتْجَر", "tr": "matjar" },
+        { "ar": "مَحَلّ", "tr": "maḥall", "tag": "everyday shop" },
+        { "ar": "دُكَّان", "tr": "dukkān", "tag": "small shop" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "سِعْر", "tr": "siʿr", "tag": "sticker / market price" },
+        { "ar": "ثَمَن", "tr": "thaman", "tag": "price paid / value" },
+        { "ar": "أُجْرَة", "tr": "ujrah", "tag": "fare / fee / rent" },
+        { "ar": "قِيمَة", "tr": "qīmah", "tag": "worth / value" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "سَيَّارَةُ أُجْرَة", "tr": "sayyārat ujrah" },
+        { "ar": "تَاكْسِي", "tr": "tāksī", "tag": "everyday" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "حَافِلَة", "tr": "ḥāfilah" },
+        { "ar": "بَاص", "tr": "bāṣ", "tag": "everyday" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "أَمْتِعَة", "tr": "amtiʿah" },
+        { "ar": "حَقَائِب", "tr": "ḥaqāʾib", "tag": "bags / suitcases" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "طَرِيق", "tr": "ṭarīq", "tag": "road / way" },
+        { "ar": "سَبِيل", "tr": "sabīl", "tag": "Qur'ānic path" },
+        { "ar": "صِرَاط", "tr": "ṣirāṭ", "tag": "straight path" },
+        { "ar": "شَارِع", "tr": "shāriʿ", "tag": "street" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "شَهِيّ", "tr": "shahiyy" },
+        { "ar": "لَذِيذ", "tr": "ladhīdh", "tag": "everyday" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "جَائِع", "tr": "jāʾiʿ" },
+        { "ar": "جَوْعَان", "tr": "jawʿān", "tag": "everyday" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "طَعَام", "tr": "ṭaʿām" },
+        { "ar": "أَكْل", "tr": "akl", "tag": "everyday" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "عُطْلَة", "tr": "ʿuṭlah" },
+        { "ar": "إِجَازَة", "tr": "ijāzah", "tag": "leave / holiday" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "عَمَل", "tr": "ʿamal" },
+        { "ar": "شُغْل", "tr": "shughl", "tag": "everyday work" },
+        { "ar": "وَظِيفَة", "tr": "waẓīfah", "tag": "job / post" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "رِحْلَة", "tr": "riḥlah" },
+        { "ar": "سَفَر", "tr": "safar", "tag": "travel / journey" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "صَدِيق", "tr": "ṣadīq" },
+        { "ar": "صَاحِب", "tr": "ṣāḥib", "tag": "companion" },
+        { "ar": "رَفِيق", "tr": "rafīq", "tag": "travel / close companion" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "مُعَلِّم", "tr": "muʿallim" },
+        { "ar": "أُسْتَاذ", "tr": "ustādh", "tag": "teacher / professor" },
+        { "ar": "مُدَرِّس", "tr": "mudarris", "tag": "instructor" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "طَبِيب", "tr": "ṭabīb" },
+        { "ar": "دُكْتُور", "tr": "duktūr", "tag": "everyday" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "مَسْجِد", "tr": "masjid" },
+        { "ar": "جَامِع", "tr": "jāmiʿ", "tag": "Jumu'ah mosque" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "مِنْ فَضْلِكَ", "tr": "min faḍlik" },
+        { "ar": "لَوْ سَمَحْتَ", "tr": "law samaḥta", "tag": "excuse me / please" },
+        { "ar": "رَجَاءً", "tr": "rajāʾan", "tag": "please (signs)" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "آسِف", "tr": "āsif" },
+        { "ar": "عَفْوًا", "tr": "ʿafwan", "tag": "pardon / excuse me" },
+        { "ar": "المَعْذِرَة", "tr": "al-maʿdhirah", "tag": "pardon me" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "طَبْعًا", "tr": "ṭabʿan" },
+        { "ar": "بِالطَّبْعِ", "tr": "bi-ṭ-ṭabʿ" },
+        { "ar": "بِالتَّأْكِيدِ", "tr": "bi-t-taʾkīd", "tag": "certainly" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "رُبَّمَا", "tr": "rubbamā" },
+        { "ar": "مُمْكِن", "tr": "mumkin", "tag": "possible / maybe" },
+        { "ar": "لَعَلَّ", "tr": "laʿalla", "tag": "Qur'ānic perhaps" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "طَيِّب", "tr": "ṭayyib" },
+        { "ar": "حَسَنًا", "tr": "ḥasanan", "tag": "formal okay / fine" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "أُرِيدُ", "tr": "urīdu" },
+        { "ar": "أَوَدُّ", "tr": "awaddu", "tag": "polite: I'd like" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "أَسْتَطِيعُ", "tr": "astaṭīʿu" },
+        { "ar": "أَقْدِرُ", "tr": "aqdiru", "tag": "I am able" },
+        { "ar": "يُمْكِنُنِي", "tr": "yumkinunī", "tag": "I can" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "أَعْرِفُ", "tr": "aʿrifu", "tag": "know / be familiar with" },
+        { "ar": "أَعْلَمُ", "tr": "aʿlamu", "tag": "know a fact" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "أَظُنُّ", "tr": "aẓunnu" },
+        { "ar": "أَعْتَقِدُ", "tr": "aʿtaqidu", "tag": "I believe / think" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "أَعُودُ", "tr": "aʿūdu" },
+        { "ar": "أَرْجِعُ", "tr": "arjiʿu", "tag": "everyday" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "أَتَنَاوَلُ", "tr": "atanāwalu", "tag": "have a meal" },
+        { "ar": "آكُلُ", "tr": "ākulu", "tag": "I eat" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "أُرَتِّبُ", "tr": "urattibu" },
+        { "ar": "أُنَظِّمُ", "tr": "unaẓẓimu", "tag": "organise / arrange" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "أُسَاعِدُ", "tr": "usāʿidu" },
+        { "ar": "أُعَاوِنُ", "tr": "uʿāwinu", "tag": "assist" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "أَعِدْ", "tr": "aʿid" },
+        { "ar": "كَرِّرْ", "tr": "karrir", "tag": "repeat!" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "قِفْ هُنَا", "tr": "qif hunā" },
+        { "ar": "تَوَقَّفْ هُنَا", "tr": "tawaqqaf hunā", "tag": "stop here!" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "عَلَى طُول", "tr": "ʿalā ṭūl" },
+        { "ar": "مُبَاشَرَةً", "tr": "mubāsharatan", "tag": "straight / directly" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "يَسَار", "tr": "yasār" },
+        { "ar": "شِمَال", "tr": "shimāl", "tag": "left / north" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "مُبَكِّرًا", "tr": "mubakkiran" },
+        { "ar": "بَاكِرًا", "tr": "bākiran", "tag": "early" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "القَادِم", "tr": "al-qādim" },
+        { "ar": "المُقْبِل", "tr": "al-muqbil", "tag": "upcoming" },
+        { "ar": "التَّالِي", "tr": "at-tālī", "tag": "following" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "جَوّ", "tr": "jaww" },
+        { "ar": "طَقْس", "tr": "ṭaqs", "tag": "weather forecast" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "رَائِع", "tr": "rāʾiʿ" },
+        { "ar": "مُمْتَاز", "tr": "mumtāz", "tag": "excellent" },
+        { "ar": "جَمِيل", "tr": "jamīl", "tag": "beautiful" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "أَلَم", "tr": "alam" },
+        { "ar": "وَجَع", "tr": "wajaʿ", "tag": "ache / pain" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "حَرَارَة", "tr": "ḥarārah", "tag": "temperature / fever" },
+        { "ar": "حُمَّى", "tr": "ḥummā", "tag": "fever" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "دَوَاء", "tr": "dawāʾ" },
+        { "ar": "عِلَاج", "tr": "ʿilāj", "tag": "treatment / remedy" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "عَذَاب", "tr": "ʿadhāb", "tag": "torment / suffering" },
+        { "ar": "عِقَاب", "tr": "ʿiqāb", "tag": "penalty / consequence" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "فَوْز", "tr": "fawz", "tag": "triumph / success" },
+        { "ar": "نَصْر", "tr": "naṣr", "tag": "victory / aid" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "مَجَاعَة", "tr": "majāʿah", "tag": "everyday famine" },
+        { "ar": "مَسْغَبَة", "tr": "masghabah", "tag": "Qur'ān 90:14" },
+        { "ar": "مَخْمَصَة", "tr": "makhmaṣah", "tag": "Qur'ān 5:3 severe hunger" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "جَاءَ", "tr": "jāʾa" },
+        { "ar": "أَتَى", "tr": "atā", "tag": "Qur'ān & MSA" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "آتَى", "tr": "ātā", "tag": "Qur'ān: gave" },
+        { "ar": "أَعْطَى", "tr": "aʿṭā", "tag": "everyday & Qur'ān" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "شَاءَ", "tr": "shāʾa", "tag": "willed" },
+        { "ar": "أَرَادَ", "tr": "arāda", "tag": "wanted / intended" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "خَافَ", "tr": "khāfa" },
+        { "ar": "خَشِيَ", "tr": "khashiya", "tag": "feared with awe" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "غَفَرَ", "tr": "ghafara", "tag": "covered / forgave" },
+        { "ar": "عَفَا", "tr": "ʿafā", "tag": "pardoned / erased" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "كُلّ", "tr": "kull" },
+        { "ar": "جَمِيع", "tr": "jamīʿ", "tag": "all together" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "عَظِيم", "tr": "ʿaẓīm", "tag": "tremendous / great" },
+        { "ar": "كَبِير", "tr": "kabīr", "tag": "big / great" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "مُبِين", "tr": "mubīn", "tag": "Qur'ān: clear" },
+        { "ar": "وَاضِح", "tr": "wāḍiḥ", "tag": "everyday clear" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "نُور", "tr": "nūr", "tag": "radiance / light" },
+        { "ar": "ضَوْء", "tr": "ḍawʾ", "tag": "everyday light" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "خَيْر", "tr": "khayr", "tag": "good / better" },
+        { "ar": "جَيِّد", "tr": "jayyid", "tag": "everyday good" },
+        { "ar": "حَسَن", "tr": "ḥasan", "tag": "fine / good" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "هَادِئ", "tr": "hādiʾ" },
+        { "ar": "سَاكِن", "tr": "sākin", "tag": "still / calm" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "وَاسِع", "tr": "wāsiʿ" },
+        { "ar": "فَسِيح", "tr": "fasīḥ", "tag": "spacious" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "الآنَ", "tr": "al-ān" },
+        { "ar": "حَالِيًّا", "tr": "ḥāliyyan", "tag": "currently" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "سُدُّوا الخَلَل", "tr": "suddū l-khalal" },
+        { "ar": "سُدُّوا الفُرَجَ", "tr": "suddū l-furaj" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "اِسْتَوُوا", "tr": "istawū" },
+        { "ar": "اِعْتَدِلُوا", "tr": "iʿtadilū" },
+        { "ar": "سَوُّوا صُفُوفَكُمْ", "tr": "sawwū ṣufūfakum" },
+        { "ar": "أَقِيمُوا الصُّفُوفَ", "tr": "aqīmū ṣ-ṣufūf" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "كِتَاب", "tr": "kitāb" },
+        { "ar": "مُصْحَف", "tr": "muṣḥaf", "tag": "written Qur'ān copy" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "النَّاس", "tr": "an-nās" },
+        { "ar": "البَشَر", "tr": "al-bashar", "tag": "humankind" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "رَسُول", "tr": "rasūl", "tag": "messenger" },
+        { "ar": "نَبِيّ", "tr": "nabiyy", "tag": "prophet" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "مَال", "tr": "māl", "tag": "wealth / money" },
+        { "ar": "نُقُود", "tr": "nuqūd", "tag": "cash / money" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "مَطَر", "tr": "maṭar" },
+        { "ar": "غَيْث", "tr": "ghayth", "tag": "life-giving rain" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "سَنَة", "tr": "sanah" },
+        { "ar": "عَام", "tr": "ʿām", "tag": "year" }
+      ]
+    },
+    {
+      "items": [
+        { "ar": "قَلْب", "tr": "qalb" },
+        { "ar": "فُؤَاد", "tr": "fuʾād", "tag": "Qur'ān: inner heart" }
+      ]
+    }
+  ]
+}

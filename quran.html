@@ -8,8 +8,8 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>Quran — Arabic</title>
-  <link rel="stylesheet" href="css/fonts.css?v=mxr72egi">
-  <link rel="stylesheet" href="css/style.css?v=mxr72egi">
+  <link rel="stylesheet" href="css/fonts.css?v=mxr7hb9y">
+  <link rel="stylesheet" href="css/style.css?v=mxr7hb9y">
   <style>
     .verse-block { border-bottom: 1px dashed var(--border); padding: 18px 0; }
     .verse-block:last-child { border-bottom: none; }
@@ -103,12 +103,12 @@
   <div id="content">Loading…</div>
 </main>
 
-<script src="js/srs.js?v=mxr72egi"></script>
-<script src="js/practice.js?v=mxr72egi"></script>
-<script src="js/lesson-cards.js?v=mxr72egi"></script>
-<script src="js/app.js?v=mxr72egi"></script>
-<script src="js/tracker.js?v=mxr72egi"></script>
-<script src="js/plan.js?v=mxr72egi"></script>
+<script src="js/srs.js?v=mxr7hb9y"></script>
+<script src="js/practice.js?v=mxr7hb9y"></script>
+<script src="js/lesson-cards.js?v=mxr7hb9y"></script>
+<script src="js/app.js?v=mxr7hb9y"></script>
+<script src="js/tracker.js?v=mxr7hb9y"></script>
+<script src="js/plan.js?v=mxr7hb9y"></script>
 <script>
 renderNav("quran");
 trackPage("quran");
@@ -184,6 +184,7 @@ Promise.all([
   fetch("data/lesson-cards.json").then(r => r.json()).catch(() => ({ cards: [] })),
   fetch("data/grammar.json").then(r => r.json()).catch(() => ({ patterns: [] })),
   fetch("data/quran-sentences.json").then(r => r.json()).catch(() => ({ sentences: [] })),
+  (typeof loadSynonyms === "function" ? loadSynonyms() : Promise.resolve()),
   fetch("data/families.json").then(r => r.json()).catch(() => ({ families: [] })),
   fetch("data/everyday.json").then(r => r.json()).catch(() => ({ groups: [] }))
 ]).then(([vRes, qcRes, lcRes, grRes, qsRes, famRes, evRes]) => {
@@ -771,7 +772,7 @@ function renderCoreWordsTab() {
                 <td>
                   ${hideEn
                     ? `<button type="button" class="q-reveal-btn" onclick="revealCoreRow('${w.key}')">Show meaning →</button>`
-                    : `<span style="font-family:var(--font-ui);font-size:16.5px;font-weight:450;color:var(--ink)">${w.en}</span>`
+                    : `<span style="font-family:var(--font-ui);font-size:16.5px;font-weight:450;color:var(--ink)">${w.en}</span>${rev && typeof synonymHtml === "function" ? synonymHtml(w.ar, { compact: true }) : ""}`
                   }
                 </td>
                 <td style="text-align:right">

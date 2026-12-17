@@ -1267,6 +1267,19 @@ const bank = D("sentence-bank.json");
     }
   }
 
+  // Common Synonyms on Word Cards (data/synonyms.json + js/app.js + all 6 content tabs)
+  const synData = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "synonyms.json"), "utf8"));
+  yes(Array.isArray(synData.groups) && synData.groups.length >= 60, `data/synonyms.json has curated bidirectional synonym groups (${(synData.groups || []).length})`);
+  yes(synData.groups.every(g => Array.isArray(g.items) && g.items.length >= 2 && g.items.every(it => it.ar && it.tr)),
+    "every group in data/synonyms.json has >=2 items with Arabic and transliteration");
+  yes(/function synonymsFor\(ar\)/.test(appSrc) && /function synonymHtml\(ar/.test(appSrc) && /function loadSynonyms\(\)/.test(appSrc),
+    "js/app.js exposes loadSynonyms, synonymsFor, and synonymHtml");
+  ["index.html", "words.html", "sets.html", "chapters.html", "class.html", "quran.html"].forEach(pg => {
+    const pgSrc = fs.readFileSync(path.join(ROOT, pg), "utf8");
+    yes(/synonymHtml\(/.test(pgSrc) && /loadSynonyms/.test(pgSrc),
+      `${pg} loads data/synonyms.json and renders synonymHtml on word cards`);
+  });
+
   const autoSyncBlockMatch = trackerSrcNow.match(/let _syncing =[\s\S]*?\n\}/);
   yes(!!autoSyncBlockMatch, "js/tracker.js exposes autoSync queue block");
   if (autoSyncBlockMatch) {

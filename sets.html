@@ -8,8 +8,8 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>Sets — Arabic</title>
-  <link rel="stylesheet" href="css/fonts.css?v=mxr72egi">
-  <link rel="stylesheet" href="css/style.css?v=mxr72egi">
+  <link rel="stylesheet" href="css/fonts.css?v=mxr7hb9y">
+  <link rel="stylesheet" href="css/style.css?v=mxr7hb9y">
   <style>
     /* 🗂 SETS — his 2 Nov 2026 pen note from Say your day: "I want to learn days of the
        week, numbers, directions. For sets like this can you create a tab where the
@@ -60,11 +60,11 @@
   <div id="kbDock"></div>
 </main>
 
-<script src="js/srs.js?v=mxr72egi"></script>
-<script src="js/lesson-cards.js?v=mxr72egi"></script>
-<script src="js/app.js?v=mxr72egi"></script>
-<script src="js/tracker.js?v=mxr72egi"></script>
-<script src="js/plan.js?v=mxr72egi"></script>
+<script src="js/srs.js?v=mxr7hb9y"></script>
+<script src="js/lesson-cards.js?v=mxr7hb9y"></script>
+<script src="js/app.js?v=mxr7hb9y"></script>
+<script src="js/tracker.js?v=mxr7hb9y"></script>
+<script src="js/plan.js?v=mxr7hb9y"></script>
 <script>
 renderNav("sets");
 trackPage("sets");
@@ -120,6 +120,7 @@ Promise.all([
   fetch("data/everyday.json").then(r => r.json()),
   fetch("data/grammar.json").then(r => r.json()).catch(() => ({ patterns: [] })),
   fetch("data/lesson-cards.json").then(r => r.json()).catch(() => ({ cards: [] })),
+  (typeof loadSynonyms === "function" ? loadSynonyms() : Promise.resolve()),
 ]).then(([e, g, lc]) => {
   EV = e.groups;
   PATTERNS = g.patterns || [];
@@ -340,8 +341,9 @@ function buildTable(id) {
   g.members.forEach((m, mi) => {
     const tr = document.createElement("tr");
     const mn = typeof mnemFor === "function" ? mnemFor(m.ar) : null;
+    const synHtml = typeof synonymHtml === "function" ? synonymHtml(m.ar, { compact: true }) : "";
     tr.innerHTML = `
-      <td class="en-cell">${m.en}${m.note ? `<div class="note-cell">${m.note}</div>` : ""}</td>
+      <td class="en-cell">${m.en}${m.note ? `<div class="note-cell">${m.note}</div>` : ""}${synHtml}</td>
       <td class="ar-cell"><div>${m.ar}</div>${m.tr ? `<div class="tr-cell" dir="ltr" style="font-size:12px;color:var(--muted);font-style:italic;margin-top:2px;text-align:right">${m.tr}</div>` : ""}${m.hear ? `<div style="font-size:13px;color:var(--amber);font-weight:600">🗣 ${m.hear}</div>` : ""}</td>
       <td><span class="row-speak" title="hear it">🔊</span>${mn ? ` <span class="mnem-btn" title="memory hook">💡</span>` : ""}</td>
       <td><div class="bucket-slot"></div></td>`;

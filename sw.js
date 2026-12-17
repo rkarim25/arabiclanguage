@@ -9,7 +9,7 @@
      connection the cached copy answers while the network write-back continues.
    - Audio lives in its own persistent cache so 26MB of clips survive deploys.
    The CACHE version is stamped by scripts/bump-version.js on every deploy. */
-const CACHE = "ats-mxr72egi";
+const CACHE = "ats-mxr7hb9y";
 const AUDIO_CACHE = "ats-audio-v1";
 const CORE = [
   "index.html", "chapters.html", "stories.html", "vocab.html", "quran.html", "grammar.html", "speaking.html",
@@ -45,6 +45,7 @@ const CORE = [
   "js/match.js",                      // the one grader for spoken answers
   "js/errors.js",                     // the error ledger
   "data/aliases.json",                // one word, one card
+  "data/synonyms.json",               // common MSA & Qur'anic synonyms on word cards
   "class.html", "words.html", "weekly.html",
   "sets.html",                        // 🗂 days, numbers, directions… grouped, grammar underneath (2 Nov)
 ];

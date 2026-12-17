@@ -75,6 +75,10 @@
    - Both `words.html` (`📋 All Words` + `⚡ Quick 10-Word Drill`) and `sentences.html` feature direct **`Review: [All | 🇬🇧 EN → AR | 🇸🇦 AR → EN]`** tap-to-reveal prompts (auto-playing audio on reveal) and frozen **`📉 Weakest First`** sorting (`↻ Resort` when ready) so rows never jump while marking `✗ · ≈ · ✓`.
    - Every standalone test and table across the site — Chapter tests (`chapters.html`, including sentence, vocab, Qur'ān ayah, and grammar items), Qur'ān Cold Listen & word tests (`quran.html`), Grammar 1-minute tests (`grammar.html`), live Set tables (`sets.html`), and Preply Class Mastery Tests (`class.html`) — feeds directly into `SRS.rate()` + `data/aliases.json` so Earned Mastery Dots (`⚪ / 🔴 / 🟡 / 🟢`) stay 100% unified everywhere.
 
+9. **Common Synonyms on Word Cards (`data/synonyms.json`, `js/app.js` `loadSynonyms` / `synonymsFor` / `synonymHtml`):**
+   - Curated bidirectional MSA & Qur'ānic synonym groups (`data/synonyms.json`, 81 groups starting with `صَحِيفَة` ↔ `جَرِيدَة`, `بَيْت` ↔ `مَنْزِل` ↔ `دَار`, `طَابِق` ↔ `دَوْر`, `أَعُودُ` ↔ `أَرْجِعُ`, `شُبَّاك` ↔ `نَافِذَة`, `عُطْلَة` ↔ `إِجَازَة`, etc.) render automatically (`≈ Also:`) with clickable neural audio on revealed word cards across `index.html`, `words.html`, `sets.html`, `chapters.html`, `class.html`, `quran.html`, and word-tap popovers.
+   - **Ongoing Rule:** Whenever adding new vocabulary words anywhere on the site, always check for common everyday MSA or Qur'ānic synonyms, add them to `data/synonyms.json` (with tashkeel, transliteration, and optional nuance tag), and run `python scripts/gen-audio.py` so every synonym has natural neural audio.
+
 ---
 
 ## 2. Current Verified State (17 Dec 2026 — Thursday Coach Check, Live Site QA & Speak with AI Prompt III)

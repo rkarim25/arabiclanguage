@@ -8,8 +8,8 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>Practice — Arabic العربية</title>
-  <link rel="stylesheet" href="css/fonts.css?v=mxr72egi">
-  <link rel="stylesheet" href="css/style.css?v=mxr72egi">
+  <link rel="stylesheet" href="css/fonts.css?v=mxr7hb9y">
+  <link rel="stylesheet" href="css/style.css?v=mxr7hb9y">
   <style>
     .s-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1.5px solid var(--border-strong); }
     .s-header h1 { border-bottom: 0; padding-bottom: 0; margin: 0; }
@@ -302,20 +302,20 @@
   <p id="packLine" style="font-size:12px;color:var(--muted);text-align:center;margin:14px 0 0">📥 Loading offline audio pack…</p>
 </main>
 
-<script src="js/progress-model.js?v=mxr72egi"></script>
-<script src="js/curriculum.js?v=mxr72egi"></script>
-<script src="js/srs.js?v=mxr72egi"></script>
-<script src="js/frames.js?v=mxr72egi"></script>
-<script src="js/freetry.js?v=mxr72egi"></script>
-<script src="js/practice.js?v=mxr72egi"></script>
-<script src="js/lesson-cards.js?v=mxr72egi"></script>
-<script src="js/match.js?v=mxr72egi"></script>
-<script src="js/errors.js?v=mxr72egi"></script>
-<script src="js/tryit.js?v=mxr72egi"></script>
-<script src="js/app.js?v=mxr72egi"></script>
-<script src="js/tracker.js?v=mxr72egi"></script>
-<script src="js/plan.js?v=mxr72egi"></script>
-<script src="js/account.js?v=mxr72egi"></script>  <!-- after tracker.js: plan.js wraps logEvent, which tracker.js defines -->
+<script src="js/progress-model.js?v=mxr7hb9y"></script>
+<script src="js/curriculum.js?v=mxr7hb9y"></script>
+<script src="js/srs.js?v=mxr7hb9y"></script>
+<script src="js/frames.js?v=mxr7hb9y"></script>
+<script src="js/freetry.js?v=mxr7hb9y"></script>
+<script src="js/practice.js?v=mxr7hb9y"></script>
+<script src="js/lesson-cards.js?v=mxr7hb9y"></script>
+<script src="js/match.js?v=mxr7hb9y"></script>
+<script src="js/errors.js?v=mxr7hb9y"></script>
+<script src="js/tryit.js?v=mxr7hb9y"></script>
+<script src="js/app.js?v=mxr7hb9y"></script>
+<script src="js/tracker.js?v=mxr7hb9y"></script>
+<script src="js/plan.js?v=mxr7hb9y"></script>
+<script src="js/account.js?v=mxr7hb9y"></script>  <!-- after tracker.js: plan.js wraps logEvent, which tracker.js defines -->
 <script>
 renderNav("home");
 trackPage("home");
@@ -427,7 +427,8 @@ function allPracticeItems() {
       fetch("data/frequency.json").then(r => r.json()).catch(() => ({ words: {} })),
       fetch("data/verses.json").then(r => r.json()).catch(() => ({ surahs: [] })),
       loadFamIdx(),
-      (typeof loadConj === "function" ? loadConj() : Promise.resolve())
+      (typeof loadConj === "function" ? loadConj() : Promise.resolve()),
+      (typeof loadSynonyms === "function" ? loadSynonyms() : Promise.resolve())
     ]);
     DATA = senRes;
     FREQ_WORDS = (freqRes && freqRes.words) || {};
@@ -2105,10 +2106,13 @@ function cardHtml(s, idx) {
   const wordNoteHtml = (s.kind === "word" && visibleNote)
     ? `<div class="s-word-note">${typeof enhanceInlineArabic === "function" ? enhanceInlineArabic(visibleNote) : visibleNote}</div>`
     : "";
+  const wordSynHtml = (s.kind === "word" && typeof synonymHtml === "function")
+    ? synonymHtml(s.ar)
+    : "";
   const sentNoteHtml = (s.kind !== "word" && visibleNote && !gVerbHtml)
     ? `<div class="s-hint-line">💡 ${typeof enhanceInlineArabic === "function" ? enhanceInlineArabic(visibleNote) : visibleNote}</div>`
     : "";
-  const hasExtras = isOpen && (hasWbwBlock || !!wordNoteHtml || !!sentNoteHtml || !!gramHtml || !!gVerbHtml || !!wVerbHtml);
+  const hasExtras = isOpen && (hasWbwBlock || !!wordNoteHtml || !!wordSynHtml || !!sentNoteHtml || !!gramHtml || !!gVerbHtml || !!wVerbHtml);
   const dockToolsHtml = isOpen && ((s.words && s.words.length > 1) || s.tr || srcMeta)
     ? `<button type="button" class="sym-badge sym-more" onclick="event.stopPropagation(); this.closest('.sym-group').classList.toggle('open')" title="Word breakdown, transliteration &amp; source" aria-label="More">⋯</button><span class="sym-hid">${s.words && s.words.length > 1 ? `<button type="button" class="sym-badge ${showWbwOpen ? 'active' : ''}" id="btn-drill-wbw-${idx}" onclick="event.stopPropagation(); toggleDrillWbw(${idx})" title="Toggle word-by-word breakdown" aria-label="Word breakdown">🧩</button>` : ''}${s.tr ? `<button type="button" class="sym-badge ${showTrOpen ? 'active' : ''}" id="btn-drill-tr-${idx}" onclick="event.stopPropagation(); toggleDrillTr(${idx})" title="Toggle transliteration" aria-label="Transliteration">🔤</button>` : ''}${srcMeta ? `<a class="sym-badge" href="${srcMeta.href}" onclick="event.stopPropagation()" title="${srcMeta.title}" aria-label="${cleanSrcLbl}" style="text-decoration:none">↗</a>` : ''}</span>`
     : '';
@@ -2177,6 +2181,7 @@ function cardHtml(s, idx) {
               </div>
             ` : ''}
             ${wordNoteHtml}
+            ${wordSynHtml}
             ${wVerbHtml}
             ${sentNoteHtml}
             ${gVerbHtml}
@@ -2190,7 +2195,7 @@ function cardHtml(s, idx) {
 }
 
 function handleCardClick(idx, e) {
-  if (e.target.closest("button") || e.target.closest("a") || e.target.closest("details") || e.target.closest("summary") || e.target.closest(".s-gram-box") || e.target.closest(".lc-wrap") || e.target.closest(".tryit") || e.target.closest(".s-rate-bar") || e.target.closest(".rate-btn") || e.target.closest(".wbw-chip-sm") || e.target.closest(".wbw-chip") || e.target.closest(".line-toggle-btn")) return;
+  if (e.target.closest("button") || e.target.closest("a") || e.target.closest("details") || e.target.closest("summary") || e.target.closest(".s-gram-box") || e.target.closest(".s-word-syn") || e.target.closest(".lc-wrap") || e.target.closest(".tryit") || e.target.closest(".s-rate-bar") || e.target.closest(".rate-btn") || e.target.closest(".wbw-chip-sm") || e.target.closest(".wbw-chip") || e.target.closest(".line-toggle-btn")) return;
   if (practiceViewMode === "read") {
     const s = ACTIVE_SENTENCES[idx];
     if (s && s.kind === "lesson-card" && !REVEALED.has(idx)) {

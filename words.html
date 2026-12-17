@@ -8,8 +8,8 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>Vocabulary Practice & Master Library — Arabic العربية</title>
-  <link rel="stylesheet" href="css/fonts.css?v=mxr72egi">
-  <link rel="stylesheet" href="css/style.css?v=mxr72egi">
+  <link rel="stylesheet" href="css/fonts.css?v=mxr7hb9y">
+  <link rel="stylesheet" href="css/style.css?v=mxr7hb9y">
   <style>
     .v-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border-strong); padding-bottom: 5px; }
     .v-header h1 { border-bottom: 0; padding-bottom: 0; margin: 0; }
@@ -281,16 +281,16 @@
   </div>
 </main>
 
-<script src="js/progress-model.js?v=mxr72egi"></script>
-<script src="js/curriculum.js?v=mxr72egi"></script>
-<script src="js/srs.js?v=mxr72egi"></script>
-<script src="js/match.js?v=mxr72egi"></script>
-<script src="js/errors.js?v=mxr72egi"></script>
-<script src="js/tryit.js?v=mxr72egi"></script>
-<script src="js/app.js?v=mxr72egi"></script>
-<script src="js/tracker.js?v=mxr72egi"></script>
-<script src="js/plan.js?v=mxr72egi"></script>
-<script src="js/account.js?v=mxr72egi"></script>
+<script src="js/progress-model.js?v=mxr7hb9y"></script>
+<script src="js/curriculum.js?v=mxr7hb9y"></script>
+<script src="js/srs.js?v=mxr7hb9y"></script>
+<script src="js/match.js?v=mxr7hb9y"></script>
+<script src="js/errors.js?v=mxr7hb9y"></script>
+<script src="js/tryit.js?v=mxr7hb9y"></script>
+<script src="js/app.js?v=mxr7hb9y"></script>
+<script src="js/tracker.js?v=mxr7hb9y"></script>
+<script src="js/plan.js?v=mxr7hb9y"></script>
+<script src="js/account.js?v=mxr7hb9y"></script>
 <script>
 renderNav("words");
 trackPage("words");
@@ -413,6 +413,7 @@ const BATCH_SIZE = 10;
       fetch("data/everyday.json").then(r => r.json()).catch(() => ({ groups: [] })),
       fetch("data/families.json").then(r => r.json()).catch(() => ({ families: [] })),
       loadFamIdx(),
+      (typeof loadSynonyms === "function" ? loadSynonyms() : Promise.resolve()),
       (typeof loadConj === "function" ? loadConj() : Promise.resolve())
     ]);
 
@@ -590,6 +591,7 @@ function render10Cards() {
     const isRevealed = REVEALED.has(idx);
     const dots = [1, 2, 3, 4, 5].map(b => b <= exp.box ? "●" : "○").join("");
     const visNote = (w.note && !isTagWordNote(w.note)) ? w.note : "";
+    const synHtml = (typeof synonymHtml === "function") ? synonymHtml(w.ar, { compact: true }) : "";
 
     return `
       <tr class="sheet-row ${isRevealed ? 'revealed' : ''}" id="wrow-${idx}" onclick="handleCardClick(${idx}, event)">
@@ -616,9 +618,11 @@ function render10Cards() {
               </div>
               ${w.tr ? `<div class="tr-text" dir="ltr" style="text-align:right;margin-top:2px">${w.tr}</div>` : ''}
               ${visNote ? `<div class="revealed-note" dir="rtl">${visNote}</div>` : ''}
+              ${synHtml}
             ` : `
               <div class="revealed-en">${w.en}</div>
               ${visNote ? `<div class="revealed-note">${visNote}</div>` : ''}
+              ${synHtml}
             `}
             ${(() => {
               const fam = w.fam || famLookup(w.ar);
@@ -819,6 +823,7 @@ function renderMasterTable() {
     const isRevealed = wordReviewMode === "all" || MASTER_REVEALED.has(w.key);
     const vHit = (isRevealed && typeof findRelevantVerb === "function" && typeof relevantVerbConjHtml === "function") ? findRelevantVerb(w.ar, "") : null;
     const visNote = (w.note && !isTagWordNote(w.note)) ? w.note : "";
+    const synHtml = (typeof synonymHtml === "function") ? synonymHtml(w.ar, { compact: true }) : "";
     const arCellHtml = (wordReviewMode === "en-only" && !isRevealed)
       ? `<div style="text-align:right">
            <button type="button" class="book-cue ar-side" onclick="revealMasterWord('${escKey}', '${encAr}')">Show Arabic →</button>
@@ -832,7 +837,8 @@ function renderMasterTable() {
     const enCellHtml = (wordReviewMode === "ar-only" && !isRevealed)
       ? `<button type="button" class="book-cue" onclick="revealMasterWord('${escKey}', '${encAr}')">Show meaning →</button>`
       : `<div class="m-en-cell">${w.en}</div>
-         ${visNote ? `<div style="font-size:11.5px;color:var(--muted)">${visNote}</div>` : ''}`;
+         ${visNote ? `<div style="font-size:11.5px;color:var(--muted)">${visNote}</div>` : ''}
+         ${isRevealed ? synHtml : ''}`;
 
     return `
       <tr>
