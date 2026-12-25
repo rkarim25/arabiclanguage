@@ -8,8 +8,8 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>Daily Reader — Arabic العربية</title>
-  <link rel="stylesheet" href="css/fonts.css?v=my1vif3l">
-  <link rel="stylesheet" href="css/style.css?v=my1vif3l">
+  <link rel="stylesheet" href="css/fonts.css?v=my3ay3lb">
+  <link rel="stylesheet" href="css/style.css?v=my3ay3lb">
   <style>
     .reader-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border-strong); padding-bottom: 5px; }
     .reader-header h1 { border-bottom: 0; padding-bottom: 0; margin: 0; }
@@ -253,16 +253,16 @@
   <p id="packLine" style="font-size:12px;color:var(--muted);text-align:center;margin:14px 0 0">📥 Loading offline audio pack…</p>
 </main>
 
-<script src="js/progress-model.js?v=my1vif3l"></script>
-<script src="js/curriculum.js?v=my1vif3l"></script>
-<script src="js/srs.js?v=my1vif3l"></script>
-<script src="js/match.js?v=my1vif3l"></script>
-<script src="js/errors.js?v=my1vif3l"></script>
-<script src="js/frames.js?v=my1vif3l"></script>
-<script src="js/app.js?v=my1vif3l"></script>
-<script src="js/tracker.js?v=my1vif3l"></script>
-<script src="js/plan.js?v=my1vif3l"></script>
-<script src="js/account.js?v=my1vif3l"></script>
+<script src="js/progress-model.js?v=my3ay3lb"></script>
+<script src="js/curriculum.js?v=my3ay3lb"></script>
+<script src="js/srs.js?v=my3ay3lb"></script>
+<script src="js/match.js?v=my3ay3lb"></script>
+<script src="js/errors.js?v=my3ay3lb"></script>
+<script src="js/frames.js?v=my3ay3lb"></script>
+<script src="js/app.js?v=my3ay3lb"></script>
+<script src="js/tracker.js?v=my3ay3lb"></script>
+<script src="js/plan.js?v=my3ay3lb"></script>
+<script src="js/account.js?v=my3ay3lb"></script>
 <script>
 renderNav("chapters");
 trackPage("chapters");
@@ -3830,7 +3830,7 @@ function buildChapterAiPrompt(chap) {
   p += `       d) 8 Core Persons (أَنَا · أَنْتَ · أَنْتِ · هُوَ · هِيَ · نَحْنُ · أَنْتُمْ · هُمْ): include feminine أَنْتِ / -ki (e.g. كَيْفَ كَانَ يَوْمُكِ؟) and هُمْ plural (ذَهَبُوا / يَذْهَبُونَ).\n`;
   p += `     * 5 Arabic Negations (#1 unseen grammar gap across 81 bank sentences — never say "✗ لَا ذَهَبْتُ"!): drill past لَمْ أَذْهَبْ and مَا ذَهَبْتُ vs present لَا أَذْهَبُ vs future لَنْ أَذْهَبَ vs nominal لَيْسَ عِنْدِي.\n`;
   p += `     * Quick By-Ear Qur'an & Mosque Check (ask 1–2 short lines without English first — 15/18 Al-Fātiḥah words done, 0 ear checks in 7d, only 3 away from Qur'ān A1!): ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ (1:2) · بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ (1:1) · مَٰلِكِ يَوۡمِ ٱلدِّينِ (1:4) · صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ (1:7) · فِيهَا سُرُرٌ مَّرۡفُوعَةٌ (88:13) · إِلَّا الَّذِينَ آمَنُوا · حَاسِدٍ إِذَا حَسَدَ · قَالَ رَسُولُ اللَّه ﷺ · عِبَادَ اللَّه · أَمَّا بَعْدُ.\n`;
-  p += `     * Look-Alikes, Ch 4 Routine & Current Priorities (Thu 24 Dec Gentle Comeback — 6 units, 1 Cold Listen on 1:2 away from 100% Qur'ān A1 [15/18 ear words], Conv A1 at 9/26): سَأَلَ → يَسْأَلُ (asked/asks — Comeback #1!) · السَّلَامُ عَلَيْكُمْ (#2) · كَيْفَ كَانَ يَوْمُكِ / يَوْمُكَ؟ (pronoun -ki vs -ka, Comeback #3!) · شُكْرًا جَزِيلًا (#4) · أُرِيدُ مَاءً مِنْ فَضْلِكَ (#5) · فِيهَا سُرُرٌ مَّرۡفُوعَةٌ (88:13, Comeback #6!) · مِصْعَد (lift/elevator — latest slip!) vs طَابِق (floor) & سُلَّم (stairs) · يَوْمَ الخَمِيسِ / يَوْمَ الثُّلَاثَاءِ (today IS Thursday — drill Thursday, Friday & Tuesday!) · مَاذَا تَفْعَلُ اليَوْمَ؟ (green!) & سَأَذْهَبُ إِلَى الدَّرْسِ غَدًا (Ch 4 line 2) & قَرَأْتُ القُرْآنَ بَعْدَ الفَجْرِ · أُرَتِّبُ (I tidy/arrange — repeat slip!) · كَنَس (sweeping) · السَّاعَةُ الثَّانِيَةَ عَشْرَةَ (twelve o'clock) · ما رَأْيُك؟ (what do you think?) · هٰذا صَحِيح (that's right) · أَنَا جَوْعَانُ / أَنَا عَطْشَانُ / بِالهَنَاءِ وَالشِّفَاءِ · عُقَد (knots) · هَذَا الكِتَابُ لِي (mine -ī!) · صَحِيفَة / جَرِيدَة (newspaper) · أَعُودُ إِلَى البَيْتِ فِي المَسَاءِ (green!) · أَرَادَ → يُرِيدُ & بَعْد (green!) · tenses 3/3 🟢 & nominal 3/3! · عَلَّمَ vs يَعْلَمْ (Form II taught vs Form I knows); أَعُودُ (return) vs أَعُوذُ (seek refuge); جَوْزَة (walnut) vs زَوْجَة (wife); ثَمَن (value) vs سِعْر (price tag) vs أُجْرَة (fare); صُدُور vs قُلُوب.\n\n`;
+  p += `     * Look-Alikes, Ch 4 Routine & Current Priorities (Fri 25 Dec Gentle Comeback — 6 units, 1 Cold Listen on 1:2 away from 100% Qur'ān A1 [15/18 ear words], Conv A1 at 9/26): سَأَلَ → يَسْأَلُ (asked/asks — Comeback #1!) · عِبَادَ اللَّه (O servants of Allah — Mosque Jumu'ah cue #2!) · كَيْفَ كَانَ يَوْمُكِ / يَوْمُكَ؟ (pronoun -ki vs -ka, Comeback #3 & #5!) · ما هٰذا؟ (#4) · فِيهَا سُرُرٌ مَّرۡفُوعَةٌ (88:13, Comeback #6!) · مِصْعَد (lift/elevator — latest slip!) vs طَابِق (floor) & سُلَّم (stairs) · يَوْمَ الجُمُعَةِ / يَوْمَ الثُّلَاثَاءِ (today IS Friday — drill Friday, Saturday & Tuesday!) · مَاذَا تَفْعَلُ اليَوْمَ؟ (green!) & سَأَذْهَبُ إِلَى الدَّرْسِ غَدًا (Ch 4 line 2) & قَرَأْتُ القُرْآنَ بَعْدَ الفَجْرِ · أُرَتِّبُ (I tidy/arrange — repeat slip!) · كَنَس (sweeping) · السَّاعَةُ الثَّانِيَةَ عَشْرَةَ (twelve o'clock) · ما رَأْيُك؟ (what do you think?) · هٰذا صَحِيح (that's right) · أَنَا جَوْعَانُ / أَنَا عَطْشَانُ / بِالهَنَاءِ وَالشِّفَاءِ · عُقَد (knots) · هَذَا الكِتَابُ لِي (mine -ī!) · صَحِيفَة / جَرِيدَة (newspaper) · أَعُودُ إِلَى البَيْتِ فِي المَسَاءِ (green!) · أَرَادَ → يُرِيدُ & بَعْد (green!) · tenses 3/3 🟢 & nominal 3/3! · عَلَّمَ vs يَعْلَمْ (Form II taught vs Form I knows); أَعُودُ (return) vs أَعُوذُ (seek refuge); جَوْزَة (walnut) vs زَوْجَة (wife); ثَمَن (value) vs سِعْر (price tag) vs أُجْرَة (fare); صُدُور vs قُلُوب.\n\n`;
 
   p += `3. Strict Voice Mode Rules:\n`;
   p += `   - Keep every reply strictly under 2 sentences in spoken Modern Standard Arabic (MSA) with full vowels (tashkeel).\n`;
